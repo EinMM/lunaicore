@@ -3,7 +3,7 @@ title: "Supported providers"
 description: "Luna works with the engines and services below."
 order: 12
 group: "engines"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 Luna works with the engines and services below.
 

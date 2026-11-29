@@ -3,7 +3,7 @@ title: "Hybrid (local + cloud)"
 description: "With Luna Engine as the engine and the cloud AI set up, Luna can use both."
 order: 11
 group: "engines"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## What is Hybrid?
 

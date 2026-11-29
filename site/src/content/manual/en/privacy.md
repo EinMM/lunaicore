@@ -3,7 +3,7 @@ title: "Privacy"
 description: "Where your data is, what Luna checks before anything goes to the cloud, and where to read the full policy."
 order: 13
 group: "privacy"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## Where is my data?
 

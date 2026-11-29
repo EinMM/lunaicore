@@ -3,7 +3,7 @@ title: "Cloud AI"
 description: "Luna can use Gemini or OpenAI with your own API key. Your key stays in Windows Credential Manager."
 order: 10
 group: "engines"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## How do I set up the cloud AI?
 

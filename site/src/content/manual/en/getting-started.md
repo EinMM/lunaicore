@@ -3,7 +3,7 @@ title: "Getting started"
 description: "Luna is a desktop assistant. She chats with you and, when you ask, works with files in her workspace and in folders you allow."
 order: 3
 group: "start"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## What is Luna?
 

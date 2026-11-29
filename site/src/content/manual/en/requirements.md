@@ -3,7 +3,7 @@ title: "System requirements"
 description: "What your PC needs for local models."
 order: 2
 group: "start"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 Luna itself is light, with a {{sizeMB}} MB installer. The numbers below are for running AI models on your own PC. Without a suitable graphics card, you can still use Luna with cloud AI.
 

@@ -3,7 +3,7 @@ title: "Local engine"
 description: "Luna Engine runs the model on your computer. Nothing is sent to the internet to answer you."
 order: 9
 group: "engines"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## What is Luna Engine?
 

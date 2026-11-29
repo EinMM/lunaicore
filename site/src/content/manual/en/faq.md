@@ -3,7 +3,7 @@ title: "Frequently asked questions"
 description: "Short answers about internet use, the cloud, Windows, the installer, your files and where to report a problem."
 order: 17
 group: "help"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## Does Luna need internet?
 

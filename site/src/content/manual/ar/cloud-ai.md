@@ -3,7 +3,7 @@ title: "الذكاء السحابي"
 description: "تستطيع لونا استخدام Gemini أو OpenAI بمفتاح API الخاص بك. ويبقى مفتاحك في مدير بيانات الاعتماد في Windows."
 order: 10
 group: "engines"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## كيف أُعِدّ الذكاء السحابي؟
 

@@ -3,7 +3,7 @@ title: "Files and permissions"
 description: "Luna works with files only in her workspace and in folders you allow, and asks you before she changes anything."
 order: 5
 group: "use"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## What is the workspace?
 

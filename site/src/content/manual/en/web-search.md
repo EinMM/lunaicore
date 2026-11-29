@@ -3,7 +3,7 @@ title: "Web search"
 description: "Luna can read a web page from a link you write, and search the web with your own key, only when you allow it."
 order: 7
 group: "use"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## What is web search?
 

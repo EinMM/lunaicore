@@ -3,7 +3,7 @@ title: "Settings"
 description: "Changes are applied only when you press Save; Cancel discards them."
 order: 8
 group: "use"
-verifiedFor: "0.2.0"
+verifiedFor: "0.3.0"
 ---
 ## How are settings saved?
 
