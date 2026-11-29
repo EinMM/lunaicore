@@ -19,7 +19,7 @@ Luna is a desktop assistant. She chats with you and, when you ask, works with fi
 
 - Questions and writing help.
 - File tasks: "List the files in my workspace", "Find a file named report", "Create a file named notes.txt containing: …".
-- Reading Word, Excel and PDF files (text only, no images).
+- Reading Word, Excel and PDF files (text only, no images; pictures are attached to a message instead).
 - "Remember that …" to save a short memory.
 - Questions about Luna herself: Luna answers from the user guide. To be sure the answer comes from the guide only, start your message with /help, for example: /help What is speed mode?
 

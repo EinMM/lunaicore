@@ -37,6 +37,10 @@ On your PC, in `%LOCALAPPDATA%\EinMM\LunaAI\data`. See [Privacy](/docs/desktop/p
 
 Only when you allow it. Luna can read a web page from a link you write, and search the web with your own key. A private conversation never uses the web. See [Web search](/docs/desktop/web-search/).
 
+## Does Luna look at pictures, and are they sent anywhere?
+
+You can attach up to 3 pictures to a message. With Luna Engine and a vision file that matches your chat model, they are read on your PC and nothing is sent anywhere. With a cloud model, a picture is sent only if you allow it for that conversation: the question is answered No unless you choose to allow it, and a private conversation never sends pictures. Only the pictures of the message you send go, and the answer is text only. Luna cannot check a picture for secrets, and the provider handles it under its own data terms. Pictures are not kept in saved chats: after a restart a chat shows a placeholder instead of the picture. See [Cloud AI](/docs/desktop/cloud-ai/) and [Local engine](/docs/desktop/local-engine/).
+
 ## Which models and providers does Luna support?
 
 See [Supported providers](/docs/desktop/providers/).

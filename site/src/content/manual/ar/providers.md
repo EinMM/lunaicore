@@ -21,6 +21,8 @@ verifiedFor: "0.2.0"
 - **Google Gemini**: اتصل بمفتاح Google AI API الخاص بك.
 - **OpenAI**: اتصل بمفتاح OpenAI API الخاص بك.
 
+تعمل الصور فقط مع نموذج سحابي تعرف لونا أنه يقرأ الصور، ومع أي نموذج آخر لا ترسلها لونا. انظر [الذكاء السحابي](/ar/docs/desktop/cloud-ai/).
+
 ## البحث في الويب
 
 اختياري. تدعم لونا Brave Search وTavily وMojeek، ولكل منها مفتاحه الخاص من الخدمة. انظر [البحث في الويب](/ar/docs/desktop/web-search/).

@@ -13,6 +13,8 @@ On this computer, in `%LOCALAPPDATA%\EinMM\LunaAI\data`: conversations, memories
 
 The [Privacy Policy](/legal/privacy/) lists every case. With Luna Engine, nothing is sent to answer you. Private conversations 🔒 never go to the cloud. For web search and reading web pages, see [Web search](/docs/desktop/web-search/). The page [Privacy & Security](/privacy-security/) gives an overview.
 
+A picture leaves your computer only if you send a message with pictures through the cloud and allow it for that conversation; a private conversation never sends pictures. With Luna Engine, pictures stay on your PC. See [Cloud AI](/docs/desktop/cloud-ai/).
+
 💡 Tip: for health, money or family matters, make the conversation private 🔒 before you start.
 
 ## Secrets

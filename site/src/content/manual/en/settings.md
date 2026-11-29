@@ -16,7 +16,7 @@ Changes are applied only when you press Save; Cancel discards them. While someth
 - **Model & engine**: Luna Engine, models, speed mode, sleep mode, meaning search, cloud AI, priority, Advanced.
 - **Knowledge**: About you, memories, document index.
 - **Data & privacy**: what Luna stores and where; Open data folder; the Web setting (Off, Ask first, Allowed); the Web search card (service, key, option to try your other services).
-- **About Luna**: version, open-source components, Copy system info (no paths or personal data).
+- **About Luna**: version, open-source components, Copy system info (no paths or personal data), and the Official page and Support page buttons, which ask before opening lunaicore.com.
 
 ## Date and time
 

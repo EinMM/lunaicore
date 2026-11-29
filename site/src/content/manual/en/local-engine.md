@@ -35,6 +35,10 @@ Luna Engine can sleep after a set idle time (5, 10, 30 or 60 minutes, or never),
 
 Settings → Model & engine → Meaning search: on the processor (recommended) or on the graphics card (faster, and it uses graphics card memory).
 
+## Pictures with a local model
+
+Attach up to 3 pictures (PNG, JPEG, WEBP or still GIF) to a message and ask about them. Luna Engine reads them on your PC when a vision file that matches your chat model is chosen in Settings → Model & engine; nothing is sent anywhere. Vision was measured with Gemma 4 12B and Gemma 4 E4B; other models are marked not tested. Pictures with the Vulkan engine are possible only if you choose that build yourself, and are marked "not tested on every device". Small vision models can misread numbers and small text, so check what matters. See [System requirements](/docs/desktop/requirements/) for the extra graphics memory.
+
 ## Advanced
 
 "How the engine runs": Automatic tries NVIDIA (CUDA), then Vulkan, then the CPU.

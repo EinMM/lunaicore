@@ -33,7 +33,7 @@ A whole drive, your user folder and anything above it, Windows, Program Files, P
 ## What can Luna do with files?
 
 - List a folder, show a folder tree, and show file, folder and workspace information.
-- Read files: text, Word, Excel and PDF (text only, no images).
+- Read files: text, Word, Excel and PDF (text only, no images; pictures are attached to a message instead).
 - Search for files by name or by text inside them, and show recent, large or empty items.
 - Create, write, rename, copy, move and delete files and folders, after your confirmation.
 - Convert, for example Excel to Word, by reading a file and creating a new one. It cannot write PDF files or images.

@@ -17,7 +17,15 @@ The "Where do I get a key?" link opens the provider's page in your browser after
 
 ## What is sent to the cloud?
 
-Your conversation text goes to the provider you chose. Under "What is sent to the cloud" you decide separately about your memories, "About you" and document parts; each is sent only if you turn it on. Before sending, Luna checks your message for things like passwords, codes or card numbers and asks you what to do. The [Privacy Policy](/legal/privacy/) describes what is sent and when.
+Your conversation text goes to the provider you chose. Under "What is sent to the cloud" you decide separately about your memories, "About you" and document parts; each is sent only if you turn it on. Before sending, Luna checks your message for things like passwords, codes or card numbers and asks you what to do. The [Privacy Policy](/legal/privacy/) describes what is sent and when. Pictures are a separate case: see "Can I send a picture to the cloud AI?" below. Luna cannot check a picture for secrets.
+
+## Can I send a picture to the cloud AI?
+
+Yes, but only when you allow it. A picture leaves your computer only when you send a message with pictures through the cloud: with Send while the cloud AI is chosen, or with ☁️ while Luna Engine is chosen. Luna asks first, and the answer is No unless you choose to allow it. The permission lasts for that conversation only. It ends when you close its tab, change the engine or the cloud provider, turn on 🔒 Private, or click "Images allowed" to withdraw it.
+
+Only the pictures of the message you are sending go, at most 3, and the message is answered with text only, without tools. Pictures work only with a model Luna knows can read images; with any other model Luna does not send them. A private conversation never sends pictures. Luna cannot check a picture for secrets, and the provider handles it under its own data terms. After a send, a mark under your message names the provider.
+
+No other button sends pictures: not 🧠, 🔎 or 🖥️, not a redo and not a suggestion. With a model on this computer, pictures stay on this computer.
 
 ## File tools with the cloud
 
@@ -33,4 +41,4 @@ Each cloud reply shows an estimated cost and the number of tokens, and Settings 
 
 ## How do I go back to my computer?
 
-Settings → Model & engine → Engine: choose Luna Engine.
+Settings → Model & engine → Engine: choose Luna Engine. With the Local priority she never sends a message to the cloud automatically; Balanced and Cloud first can (see [Hybrid](/docs/desktop/hybrid/)).

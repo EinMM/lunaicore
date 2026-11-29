@@ -19,11 +19,11 @@ With Luna Engine as the engine and the cloud AI set up, Luna can use both. The s
 
 ## Sensitive messages
 
-In Hybrid mode, messages Luna detects as sensitive stay on your PC. This detection helps, but it may not catch everything. A message counts as sensitive when, for example, it looks like it holds a password, it needs your memories while sending them is off, it has attachments without your file consent, or the conversation is private. Luna never sends a message she detected as sensitive to the cloud without your answer.
+In Hybrid mode, messages Luna detects as sensitive stay on your PC. This detection helps, but it may not catch everything. A message counts as sensitive when, for example, it looks like it holds a password, it needs your memories while sending them is off, it has attachments without your file consent, or the conversation is private. Luna never sends a message she detected as sensitive to the cloud without your answer. A message with pictures is never sent to the cloud automatically: only Send on the cloud engine or ☁️, after you allow it, can send one.
 
 ## Send one message to the cloud or to the computer
 
-- ☁️ **Send this to the cloud**: only this message goes to the cloud; the chosen engine does not change.
+- ☁️ **Send this to the cloud**: only this message goes to the cloud; the chosen engine does not change. If it has pictures, Luna asks you first.
 - 🖥️ **Send locally**: shown when messages go to the cloud; sends only this message to the local engine, and none of it goes to the cloud.
 
 ## Private conversations
