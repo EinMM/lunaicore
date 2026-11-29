@@ -1,17 +1,17 @@
 {
   "product": "desktop-windows",
   "channel": "stable",
-  "version": "0.2.0",
-  "release_date": "2026-11-20",
-  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.2.0",
+  "version": "0.3.0",
+  "release_date": "2026-11-29",
+  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.0",
   "notes": {
-    "ar": "تقرأ لونا صفحات الويب وتبحث فيه بمفتاحك أنت (بإذنك فقط)، وتعرض المصادر، مع رسائل أوضح وسياسة خصوصية محدّثة.",
-    "en": "Reads web pages and searches the web with your own key (only when you allow it), shows sources, clearer messages, and an updated Privacy Policy."
+    "ar": "صور في المحادثة (محلية، وسحابية فقط إذا سمحت)، وتلميحات لذاكرة بطاقة الرسومات، وصفحة دعم، والشروط وسياسة الخصوصية لتوافق عليها مرة واحدة.",
+    "en": "Pictures in the chat (local, and cloud only if you allow it), graphics-memory hints, a support page, and the Terms and Privacy Policy to accept once."
   },
   "installer": {
-    "name": "LunaSetup-0.2.0.exe",
-    "sha256": "a93372b7521a7c3c3916968cdf84eaf2e6292a1ac29d6decc5e7b3d703ea82d8",
-    "size": 56350290
+    "name": "LunaSetup-0.3.0.exe",
+    "sha256": "eec26006f88ad35d9588b16ec444964cbc4f9ccfadb16a3ed2d0b537f3c6f955",
+    "size": 56656044
   },
-  "signature": "Lec/O/VlQT0EpasMr2kcC2vXT0Tm/NMIQNg9aTS0gDP0UnwgwMTw2obW7MH8Q111pNO5Su5tXMoeOATiBCmJAA=="
+  "signature": "lBVzKfXCYXzDQqqiSxfVMuwwTXuQksaMDq3VvBGgI7XaJalRDCaq2SFSmqz4icBY6q2OyfSmusb8uM7OdwvoBw=="
 }
