@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "changelog:add": "node scripts/changelog-add.mjs",
-    "docs:check": "node scripts/check-docs.mjs"
+    "docs:check": "node scripts/check-docs.mjs",
+    "requirements:check": "node scripts/check-requirements.mjs"
   },
   "dependencies": {
     "astro": "7.4.13"
