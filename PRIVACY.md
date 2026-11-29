@@ -1,4 +1,4 @@
-<!-- luna-doc-version: 2026-11-17 -->
+<!-- luna-doc-version: 2026-11-29 -->
 # Privacy Policy · سياسة الخصوصية
 
 [English](#english) · [العربية](#arabic)
@@ -7,7 +7,7 @@
 
 ## English
 
-**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 17 November 2026
+**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 29 November 2026
 
 ### The short version
 
@@ -40,6 +40,7 @@ Luna can use **Google Gemini** or **OpenAI** with **your own API key**. Data is 
 
 What is sent: your message and the conversation context needed to answer it. Memories, "About you" and documents are sent **only if you turn on** the matching options in Settings. With the 🔎 web search, the provider's search service receives your question, plus your last two messages unless you choose "the question only" in Settings.
 
+- **Pictures** you attach are sent only when you send a message with pictures through the cloud (Send in **Cloud** mode, or ☁️) **and** have allowed it for that conversation. The question is answered No unless you choose to allow it, and you can withdraw the permission at any time. At most 3 pictures, only those of that message, and only to a cloud model Luna knows can read images; the message is answered with text only, without tools. Luna cannot check a picture for secrets. The provider handles pictures under its own data terms. Private conversations never send pictures. With a model on your PC, pictures stay on your PC.
 - **Private conversations 🔒 are never sent to the cloud.**
 - In Hybrid mode, messages Luna detects as sensitive stay on your PC. This detection helps, but it may not catch everything.
 
@@ -116,7 +117,7 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 ## العربية
 
-**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 17 نوفمبر 2026
+**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 29 نوفمبر 2026
 
 ### باختصار
 
@@ -149,6 +150,7 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 ما يُرسل: رسالتك وسياق المحادثة اللازم للإجابة عنها. أما الذكريات ومعلومات «عنك» والمستندات فلا تُرسل **إلا إذا فعّلت** الخيار الخاص بكل منها في الإعدادات. وعند البحث في الإنترنت بزر 🔎 تستلم خدمة البحث لدى المزوّد سؤالك، ومعه آخر رسالتين ما لم تختر «السؤال فقط» في الإعدادات.
 
+- **الصور** التي ترفقها لا تُرسل إلا عندما ترسل رسالة فيها صور عبر السحابة (زر الإرسال في الوضع **السحابي**، أو ☁️)، **وبعد** أن تسمح بذلك في تلك المحادثة. وجواب السؤال «لا» ما لم تسمح بنفسك، ويمكنك سحب الإذن في أي وقت. وحدّها ثلاث صور، ولا تُرسل إلا صور تلك الرسالة، ولا تُرسل إلا إلى نموذج سحابي تعرف لونا أنه يقرأ الصور؛ ويُجاب عن الرسالة بالنص دون استخدام الأدوات. ولا تستطيع لونا فحص الصورة بحثًا عن بيانات سرية. ويعالج المزوّد الصور وفق شروطه الخاصة بالبيانات. والمحادثات الخاصة لا ترسل الصور أبدًا. ومع نموذج على جهازك تبقى الصور على جهازك.
 - **المحادثات الخاصة 🔒 لا تُرسل إلى السحابة أبدًا.**
 - في الوضع الهجين، تبقى الرسائل التي تكتشف لونا أنها حساسة على جهازك. وهذا الاكتشاف يساعد، لكنه قد لا يلتقط كل شيء.
 
