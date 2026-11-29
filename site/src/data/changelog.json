@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.0",
+    "date": "2026-11-29",
+    "notes": {
+      "en": "Pictures in the chat (local, and cloud only if you allow it), graphics-memory hints, a support page, and the Terms and Privacy Policy to accept once.",
+      "ar": "صور في المحادثة (محلية، وسحابية فقط إذا سمحت)، وتلميحات لذاكرة بطاقة الرسومات، وصفحة دعم، والشروط وسياسة الخصوصية لتوافق عليها مرة واحدة."
+    }
+  },
+  {
     "version": "0.2.0",
     "date": "2026-11-20",
     "notes": {
