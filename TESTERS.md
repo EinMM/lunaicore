@@ -1,8 +1,8 @@
 # Luna — Beta Tester Guide
 
-> **Beta 0.1 — Foundation Beta** · Windows 11 recommended · Windows 10: not officially supported (cloud AI works) · [العربية](TESTERS.ar.md)
+> **Beta 0.3** · Windows 11 recommended · Windows 10: not officially supported (cloud AI works) · [العربية](TESTERS.ar.md)
 
-Thank you for helping test Luna! Luna is a desktop AI assistant for Windows that runs **locally on your PC** by default, with optional cloud models (OpenAI / Google Gemini) and optional web search, using your own API keys.
+Thank you for helping test Luna! Luna is a desktop AI assistant for Windows that runs **locally on your PC** unless you choose a cloud model, with optional cloud models (OpenAI / Google Gemini) and optional web search, using your own API keys.
 
 This is an **early Beta**. Things will break — that is exactly why you are here. This guide explains how to install Luna, what to test, what to avoid, and how to report what you find.
 
@@ -16,12 +16,11 @@ This is an **early Beta**. Things will break — that is exactly why you are her
 - **Your data stays on your PC.** Conversations, settings and memory are stored only on your machine. Nothing is sent anywhere unless *you* choose a cloud model or allow Luna to read a web page or search the web — except the optional update check, which you can turn off in Settings.
 - **Features may change** between Beta builds, and data from one Beta may not always carry over perfectly to the next.
 
-### Not included in this Beta (please don't report these as missing)
+### What this Beta does not do (please don't report these as missing)
 
-- Controlling other apps or the desktop (Desktop Agent)
-- Voice input / voice output
-- Running in the background (system tray)
-- Plugins / skills
+- Reading pictures inside files (Word, Excel, PDF): files are read as text only; pictures are attached to a message
+- More than 3 pictures per message; pictures are not kept in saved chats
+- Pictures with a cloud model Luna does not know can read images
 - Linux and macOS versions
 
 ---
@@ -33,7 +32,7 @@ This is an **early Beta**. Things will break — that is exactly why you are her
    `%LOCALAPPDATA%\Programs\Luna`
 3. Start Luna and follow the **welcome / setup screen**.
 4. Let Luna pick or download a local model suited to your PC.
-5. *(Optional)* If you have an NVIDIA GPU, you can download the **CUDA** engine from Settings for faster answers. CPU and Vulkan engines are included by default.
+5. *(Optional)* If you have an NVIDIA GPU, you can download the **CUDA** engine from Settings for faster answers. CPU and Vulkan engines are included with the installer.
 
 **Where your data lives:** `%LOCALAPPDATA%\EinMM\LunaAI\data\` (logs are in the `logs\` folder inside it). You can open it from **Settings → Data & privacy → Open data folder**.
 
@@ -86,6 +85,13 @@ You don't have to do everything. Pick what you can, but **sections A and B matte
 
 ### F. Free exploration
 Use Luna for your real daily tasks for a few days. Your honest impressions ("this felt confusing", "I expected X") are just as valuable as bug reports.
+
+### G. Pictures (only if you want to try them)
+- [ ] Attach a picture (up to 3) and ask about it. This needs a vision file that matches your chat model (Settings → Model & engine).
+- [ ] Ask about a number or small text in the picture and check the answer yourself: small vision models can misread numbers.
+- [ ] With a cloud model that can read images (your own key): the question appears and is answered No unless you allow it. Allow it only for a picture you are happy to send.
+- [ ] Turn on **private 🔒**: Luna must **never** send a picture to the cloud in it.
+- [ ] **Never put a private picture or a key in a GitHub issue.**
 
 ---
 
