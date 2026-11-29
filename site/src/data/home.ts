@@ -47,7 +47,6 @@ export const home = {
 
 // Names shown next to a badge (status.ts decides which badge). Same Latin names as the landing, in both languages.
 export const badgeNames = {
-  vision: "Luna Vision",
   "desktop-agent": "Desktop Agent",
 } as const;
 

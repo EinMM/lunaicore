@@ -9,7 +9,6 @@ export const badgeLabels = {
 } as const satisfies Record<BadgeKind, { en: string; ar: string }>;
 
 export const status = {
-  vision: "next",
   "desktop-agent": "soon",
 } as const satisfies Record<string, BadgeKind>;
 

@@ -22,7 +22,7 @@ export const privacy = {
     modesTitle: "Choose how Luna thinks.",
     modes: [
       { title: "Local", text: "In Local mode, AI processing runs on your PC. Luna Engine only accepts connections from your own computer (127.0.0.1)." },
-      { title: "Cloud", text: "Optional. Use your own API key, stored in Windows Credential Manager." },
+      { title: "Cloud", text: "Optional. Use your own API key, stored in Windows Credential Manager. A picture is sent to a cloud model only if you allow it for that conversation, and never in a private conversation 🔒." },
       { title: "Hybrid", text: "In Hybrid mode, messages Luna detects as sensitive stay on your PC. This detection helps, but it may not catch everything." },
     ],
     privateLine: "Private conversations 🔒 are never sent to the cloud.",
@@ -55,7 +55,7 @@ export const privacy = {
     modesTitle: "اختر كيف تعمل لونا.",
     modes: [
       { title: "محلي", text: "في الوضع المحلي تتم المعالجة على جهازك، ولا يقبل محرّك لونا الاتصال إلا من جهازك نفسه (127.0.0.1)." },
-      { title: "سحابي", text: "اختياري. استخدم مفتاح API الخاص بك، ويُحفظ في مدير بيانات اعتماد Windows." },
+      { title: "سحابي", text: "اختياري. استخدم مفتاح API الخاص بك، ويُحفظ في مدير بيانات اعتماد Windows. ولا تُرسل الصورة إلى نموذج سحابي إلا إذا سمحت بذلك لهذه المحادثة، ولا تُرسل أبدًا في محادثة خاصة 🔒." },
       { title: "هجين", text: "في الوضع الهجين، تبقى الرسائل التي تكتشف لونا أنها حساسة على جهازك. وهذا الاكتشاف يساعد، لكنه قد لا يلتقط كل شيء." },
     ],
     privateLine: "المحادثات الخاصة 🔒 لا تُرسل إلى السحابة أبدًا.",
