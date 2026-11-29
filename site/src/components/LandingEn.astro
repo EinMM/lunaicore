@@ -471,16 +471,16 @@ const { noindex = false, altHref, meta = defaultMeta } = Astro.props;
         <div class="section-heading">
           <div class="eyebrow" data-en="SYSTEM REQUIREMENTS" data-ar="متطلبات التشغيل">SYSTEM REQUIREMENTS</div>
           <h2 data-en="What your PC needs for local models." data-ar="ماذا يحتاج جهازك لتشغيل النماذج المحلية؟">What your PC needs for local models.</h2>
-          <p data-en={`Luna itself is light, with a ${release.sizeMB} MB installer. The numbers below are for running AI models on your own PC. Without a suitable graphics card, you can still use Luna with cloud AI.`} data-ar={`لونا نفسها خفيفة، وملف تثبيتها ${release.sizeMB} ميجابايت. الأرقام التالية خاصة بتشغيل نماذج الذكاء الاصطناعي على جهازك. وإن لم يكن لديك كرت شاشة مناسب، يمكنك استخدام لونا مع الذكاء السحابي.`}>Luna itself is light, with a {release.sizeMB} MB installer. The numbers below are for running AI models on your own PC. Without a suitable graphics card, you can still use Luna with cloud AI.</p>
+          <p data-en={`Luna itself is light, with a ${release.sizeMB} MB installer. The numbers below are for running AI models on your own PC. Without a suitable graphics card, you can still use Luna with cloud AI.`} data-ar={`لونا نفسها خفيفة، وملف تثبيتها ${release.sizeMB} ميجابايت. الأرقام التالية خاصة بتشغيل نماذج الذكاء الاصطناعي على جهازك. وإن لم يكن لديك بطاقة رسومات مناسبة، يمكنك استخدام لونا مع الذكاء السحابي.`}>Luna itself is light, with a {release.sizeMB} MB installer. The numbers below are for running AI models on your own PC. Without a suitable graphics card, you can still use Luna with cloud AI.</p>
         </div>
 
         <article class="compare-card req-summary">
           <dl>
             <dt data-en="Operating system" data-ar="نظام التشغيل">Operating system</dt>
             <dd data-en="Windows 11 is recommended. The installer allows Windows 10, but it is not officially supported." data-ar="يُوصى بنظام Windows 11. يسمح ملف التثبيت بالتثبيت على Windows 10، لكنه غير مدعوم رسميًا.">Windows 11 is recommended. The installer allows Windows 10, but it is not officially supported.</dd>
-            <dt data-en="Graphics card" data-ar="كرت الشاشة">Graphics card</dt>
-            <dd data-en="To run a model on your graphics card, Luna needs a dedicated card with enough memory: 6 GB for Qwen3.5 4B, 6 GB for Gemma 4 E2B and 10 GB for Gemma 4 12B." data-ar="لتشغيل نموذج على كرت الشاشة تحتاج لونا إلى كرت مخصص بذاكرة كافية: 6 جيجابايت لنموذج Qwen3.5 4B، و6 جيجابايت لنموذج Gemma 4 E2B، و10 جيجابايت لنموذج Gemma 4 12B.">To run a model on your graphics card, Luna needs a dedicated card with enough memory: 6 GB for Qwen3.5 4B, 6 GB for Gemma 4 E2B and 10 GB for Gemma 4 12B.</dd>
-            <dt data-en="No graphics card?" data-ar="بدون كرت شاشة؟">No graphics card?</dt>
+            <dt data-en="Graphics card" data-ar="بطاقة الرسومات">Graphics card</dt>
+            <dd data-en="To run a model on your graphics card, Luna needs a dedicated card with enough memory: 6 GB for Qwen3.5 4B, 6 GB for Gemma 4 E2B and 10 GB for Gemma 4 12B." data-ar="لتشغيل نموذج على بطاقة الرسومات تحتاج لونا إلى بطاقة مخصصة بذاكرة كافية: 6 جيجابايت لنموذج Qwen3.5 4B، و6 جيجابايت لنموذج Gemma 4 E2B، و10 جيجابايت لنموذج Gemma 4 12B.">To run a model on your graphics card, Luna needs a dedicated card with enough memory: 6 GB for Qwen3.5 4B, 6 GB for Gemma 4 E2B and 10 GB for Gemma 4 12B.</dd>
+            <dt data-en="No graphics card?" data-ar="بدون بطاقة رسومات؟">No graphics card?</dt>
             <dd data-en="CPU-only mode works for small models, but slowly. It needs a processor with AVX2, at least 4 physical cores, and about 8 GB of RAM or more." data-ar="يعمل وضع المعالج فقط مع النماذج الصغيرة لكنه بطيء. ويتطلب معالجًا يدعم AVX2 و4 أنوية فعلية على الأقل، ونحو 8 جيجابايت من الذاكرة (RAM) أو أكثر.">CPU-only mode works for small models, but slowly. It needs a processor with AVX2, at least 4 physical cores, and about 8 GB of RAM or more.</dd>
           </dl>
         </article>
