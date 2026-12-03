@@ -6,7 +6,7 @@
 
 Luna is a Windows desktop assistant that works with the files on your PC — and never changes them without asking you first. Chat in Arabic or English, and choose between local AI that runs on your own device and cloud AI from a provider you configure.
 
-**[Download Luna Beta 0.3](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.0/LunaSetup-0.3.0.exe)** · [Release notes](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.0) · [Project website](https://lunaicore.com/) · [Beta tester guide](TESTERS.md)
+**[Download Luna Beta 0.3](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.1/LunaSetup-0.3.1.exe)** · [Release notes](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.1) · [Project website](https://lunaicore.com/) · [Beta tester guide](TESTERS.md)
 
 ![Luna main chat window](assets/screenshots/Luna-AI-01-en.png)
 
@@ -16,6 +16,7 @@ Luna is a Windows desktop assistant that works with the files on your PC — and
 - **Choose your AI:** run a local model on your PC, or connect your own OpenAI or Gemini API key for cloud AI.
 - **The web, only when you allow it:** Luna reads an https page whose link you write, and searches the web with your own Brave, Tavily or Mojeek key. Choose Off, Ask first or Allowed in **Settings → Data & privacy → Web**; a private conversation never uses the web. An answer that used a search shows a Sources box, kept only while the chat is open.
 - **Look at pictures, when you ask:** attach up to 3 pictures to a message. With a vision file that matches your chat model, Luna Engine reads them on your PC; with a cloud model, a picture is sent only if you allow it for that conversation, and never in a private conversation.
+- **Quick Ask from the notification area:** open it from the icon near the clock, or with an optional shortcut you turn on in Settings. It answers on your computer, or in the cloud if you chose the cloud engine, and sends only the question you type.
 - **Chat in Arabic or English** through a modern desktop interface.
 - **Keep a personal memory:** you decide what Luna remembers, and you can review or delete it in Settings.
 - **Get help in the app:** type `/help` for the built-in guide.
@@ -26,6 +27,7 @@ Luna is a Windows desktop assistant that works with the files on your PC — and
 
 - **Local mode:** conversations, memories, and file content stay on your device.
 - **Cloud mode:** your conversation is sent to the cloud provider you selected. Depending on your privacy settings, selected memories or profile details may also be included. A picture goes to the cloud only if you allow it for that conversation (see the Privacy Policy).
+- **Quick Ask:** over the cloud it sends only the question you type, as text. Quick Ask never sends pictures.
 - **You stay in control:** document excerpts are sent only when you enable that option and give file consent. Cloud file tools run only after you allow them for that conversation.
 - **Your API keys** (cloud and web search keys) are stored in Windows Credential Manager, not in plain-text files.
 - **Web (optional):** a page address or a search phrase leaves your PC only when you allow it; the site or service you chose receives it (the Privacy Policy lists each case).
@@ -35,17 +37,17 @@ Luna is a Windows desktop assistant that works with the files on your PC — and
 
 ## Install Luna Beta 0.3
 
-1. Download [LunaSetup-0.3.0.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.0/LunaSetup-0.3.0.exe).
+1. Download [LunaSetup-0.3.1.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.1/LunaSetup-0.3.1.exe).
 2. **Recommended:** verify the download. Open PowerShell in your Downloads folder and run:
 
    ```powershell
-   Get-FileHash .\LunaSetup-0.3.0.exe -Algorithm SHA256
+   Get-FileHash .\LunaSetup-0.3.1.exe -Algorithm SHA256
    ```
 
    The result should match:
 
    ```
-   EEC26006F88AD35D9588B16EC444964CBC4F9CCFADB16A3ED2D0B537F3C6F955
+   B622A4C8E95FEC214EA78A9AA544BF8460B313B0038E3D9F6BB84C99A36746B6
    ```
 
 3. Run the installer and accept the Terms of Use and Privacy Policy pages. Administrator rights are not required.

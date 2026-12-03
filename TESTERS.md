@@ -21,6 +21,9 @@ This is an **early Beta**. Things will break — that is exactly why you are her
 - Reading pictures inside files (Word, Excel, PDF): files are read as text only; pictures are attached to a message
 - More than 3 pictures per message; pictures are not kept in saved chats
 - Pictures with a cloud model Luna does not know can read images
+- Quick Ask over the cloud takes typed text only (no attachments, pictures, screen capture, PDF or web) and does not use the cloud in a private conversation
+- Pages of a PDF that are only a picture: Luna does not read them itself; it shows a notice, and uses Tesseract only if you installed it yourself
+- Costs shown for cloud answers are approximate estimates
 - Linux and macOS versions
 
 ---
@@ -92,6 +95,16 @@ Use Luna for your real daily tasks for a few days. Your honest impressions ("thi
 - [ ] With a cloud model that can read images (your own key): the question appears and is answered No unless you allow it. Allow it only for a picture you are happy to send.
 - [ ] Turn on **private 🔒**: Luna must **never** send a picture to the cloud in it.
 - [ ] **Never put a private picture or a key in a GitHub issue.**
+
+### H. Notification area and Quick Ask
+- [ ] Find the Luna icon in the notification area, near the clock. Open Quick Ask from it.
+- [ ] In Settings, turn on the optional global shortcut (Ctrl+Alt+Space unless you choose another) and open Quick Ask with it. You can also turn on hiding on close.
+- [ ] Ask a question in Quick Ask. It answers on your computer, or in the cloud if you chose the cloud engine. Choose **Continue in Luna** and check that the exchange is saved as a normal conversation.
+- [ ] Under a local answer, press **Redo with the cloud** (your own key). Luna must ask about your monthly cap each time.
+- [ ] In a private 🔒 conversation, Quick Ask must not use the cloud. Over the cloud it takes typed text only.
+- [ ] Select part of your screen from the composer and review it as an image attachment before sending.
+- [ ] Open a PDF and review its text before inserting it into a draft. Check the numbers and the reading order. A page that is only a picture shows a notice.
+- [ ] **Never put a key or a private picture in a GitHub issue.**
 
 ---
 
