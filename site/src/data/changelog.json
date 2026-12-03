@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.1",
+    "date": "2026-12-04",
+    "notes": {
+      "en": "Quick Ask now works on your computer or in the cloud, and sends only the question you type. Luna has a notification-area icon with an optional global shortcut. You can review PDF text before inserting it into a draft, and select part of your screen as a draft image. The Terms and the Privacy Policy are updated. Luna shows them once for you to accept again.",
+      "ar": "يعمل السؤال السريع الآن على جهازك أو في السحابة، ولا يرسل إلا السؤال الذي تكتبه. وأصبحت للونا أيقونة في منطقة الإشعارات مع اختصار عام اختياري. وتستطيع مراجعة نص PDF قبل إدراجه في المسودة، وتحديد جزء من الشاشة كصورة في المسودة. حُدّثت الشروط وسياسة الخصوصية. تعرضها لونا مرة واحدة لتوافق عليها من جديد."
+    }
+  },
+  {
     "version": "0.3.0",
     "date": "2026-11-29",
     "notes": {
