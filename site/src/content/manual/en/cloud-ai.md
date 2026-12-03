@@ -3,7 +3,7 @@ title: "Cloud AI"
 description: "Luna can use Gemini or OpenAI with your own API key. Your key stays in Windows Credential Manager."
 order: 10
 group: "engines"
-verifiedFor: "0.3.0"
+verifiedFor: "0.3.1"
 ---
 ## How do I set up the cloud AI?
 
@@ -25,7 +25,11 @@ Yes, but only when you allow it. A picture leaves your computer only when you se
 
 Only the pictures of the message you are sending go, at most 3, and the message is answered with text only, without tools. Pictures work only with a model Luna knows can read images; with any other model Luna does not send them. A private conversation never sends pictures. Luna cannot check a picture for secrets, and the provider handles it under its own data terms. After a send, a mark under your message names the provider.
 
-No other button sends pictures: not 🧠, 🔎 or 🖥️, not a redo and not a suggestion. With a model on this computer, pictures stay on this computer.
+No other button sends pictures: not 🧠, 🔎 or 🖥️, not a redo and not a suggestion (Quick Ask never sends pictures either). With a model on this computer, pictures stay on this computer.
+
+## Quick Ask and the cloud
+
+Quick Ask answers on your computer, or in the cloud if you chose the cloud engine, and sends only the question you type, as text. It takes no attachments, pictures, screen capture, PDF or web, and it does not use the cloud in a private conversation 🔒. Under a local answer in Quick Ask, press **Redo with the cloud** to send that one question to your cloud provider; Luna asks about your monthly cap each time.
 
 ## File tools with the cloud
 

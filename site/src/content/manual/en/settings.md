@@ -3,7 +3,7 @@ title: "Settings"
 description: "Changes are applied only when you press Save; Cancel discards them."
 order: 8
 group: "use"
-verifiedFor: "0.3.0"
+verifiedFor: "0.3.1"
 ---
 ## How are settings saved?
 
@@ -17,6 +17,10 @@ Changes are applied only when you press Save; Cancel discards them. While someth
 - **Knowledge**: About you, memories, document index.
 - **Data & privacy**: what Luna stores and where; Open data folder; the Web setting (Off, Ask first, Allowed); the Web search card (service, key, option to try your other services).
 - **About Luna**: version, open-source components, Copy system info (no paths or personal data), and the Official page and Support page buttons, which ask before opening lunaicore.com.
+
+## Notification-area icon and shortcut
+
+Luna has an icon in the notification area, next to the clock. In **General → Tray and shortcut** you can turn on an optional global shortcut that opens Quick Ask (Ctrl+Alt+Space unless you choose another) and turn on hiding on close.
 
 ## Date and time
 

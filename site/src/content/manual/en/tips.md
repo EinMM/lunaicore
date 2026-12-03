@@ -24,6 +24,10 @@ verifiedFor: "0.2.0"
 - For a question about Luna herself, start your message with /help: the answer then comes from the built-in guide only.
 - Say plainly what you want, and name the file when you mean a file.
 
+## Quick Ask from the notification area
+
+Open Quick Ask from the Luna icon in the notification area, or turn on the optional shortcut in Settings → General. Type a question and press Enter.
+
 ## Privacy
 
 - Make a conversation private 🔒 before you talk about sensitive topics such as health, money or family: it never goes to the cloud.

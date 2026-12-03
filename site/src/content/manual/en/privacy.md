@@ -3,7 +3,7 @@ title: "Privacy"
 description: "Where your data is, what Luna checks before anything goes to the cloud, and where to read the full policy."
 order: 13
 group: "privacy"
-verifiedFor: "0.3.0"
+verifiedFor: "0.3.1"
 ---
 ## Where is my data?
 
@@ -11,9 +11,11 @@ On this computer, in `%LOCALAPPDATA%\EinMM\LunaAI\data`: conversations, memories
 
 ## What leaves my computer?
 
-The [Privacy Policy](/legal/privacy/) lists every case. With Luna Engine, nothing is sent to answer you. Private conversations 🔒 never go to the cloud. For web search and reading web pages, see [Web search](/docs/desktop/web-search/). The page [Privacy & Security](/privacy-security/) gives an overview.
+The [Privacy Policy](/legal/privacy/) lists every case. With Luna Engine, nothing is sent to answer you, unless you press **Redo with the cloud** under a Quick Ask answer. Private conversations 🔒 never go to the cloud. For web search and reading web pages, see [Web search](/docs/desktop/web-search/). The page [Privacy & Security](/privacy-security/) gives an overview.
 
 A picture leaves your computer only if you send a message with pictures through the cloud and allow it for that conversation; a private conversation never sends pictures. With Luna Engine, pictures stay on your PC. See [Cloud AI](/docs/desktop/cloud-ai/).
+
+Quick Ask over the cloud sends only the question you type, as text, with no attachments, pictures, screen capture, PDF or web page. A private conversation never goes to the cloud. Quick Ask saves the exchange in a normal conversation only if you choose **Continue in Luna**. See [Cloud AI](/docs/desktop/cloud-ai/).
 
 💡 Tip: for health, money or family matters, make the conversation private 🔒 before you start.
 

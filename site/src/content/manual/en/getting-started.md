@@ -3,7 +3,7 @@ title: "Getting started"
 description: "Luna is a desktop assistant. She chats with you and, when you ask, works with files in her workspace and in folders you allow."
 order: 3
 group: "start"
-verifiedFor: "0.3.0"
+verifiedFor: "0.3.1"
 ---
 ## What is Luna?
 
@@ -22,6 +22,10 @@ Luna is a desktop assistant. She chats with you and, when you ask, works with fi
 - Reading Word, Excel and PDF files (text only, no images; pictures are attached to a message instead).
 - "Remember that …" to save a short memory.
 - Questions about Luna herself: Luna answers from the user guide. To be sure the answer comes from the guide only, start your message with /help, for example: /help What is speed mode?
+
+## Where is Luna's icon?
+
+Luna has an icon in the notification area, next to the clock. Open Quick Ask from it, or with the optional shortcut you turn on in [Settings](/docs/desktop/settings/).
 
 ## The navigation rail
 
