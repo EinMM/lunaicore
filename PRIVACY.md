@@ -1,4 +1,4 @@
-<!-- luna-doc-version: 2026-11-29 -->
+<!-- luna-doc-version: 2026-12-04 -->
 # Privacy Policy · سياسة الخصوصية
 
 [English](#english) · [العربية](#arabic)
@@ -7,7 +7,7 @@
 
 ## English
 
-**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 29 November 2026
+**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 4 December 2026
 
 ### The short version
 
@@ -40,9 +40,10 @@ Luna can use **Google Gemini** or **OpenAI** with **your own API key**. Data is 
 
 What is sent: your message and the conversation context needed to answer it. Memories, "About you" and documents are sent **only if you turn on** the matching options in Settings. With the 🔎 web search, the provider's search service receives your question, plus your last two messages unless you choose "the question only" in Settings.
 
-- **Pictures** you attach are sent only when you send a message with pictures through the cloud (Send in **Cloud** mode, or ☁️) **and** have allowed it for that conversation. The question is answered No unless you choose to allow it, and you can withdraw the permission at any time. At most 3 pictures, only those of that message, and only to a cloud model Luna knows can read images; the message is answered with text only, without tools. Luna cannot check a picture for secrets. The provider handles pictures under its own data terms. Private conversations never send pictures. With a model on your PC, pictures stay on your PC.
+- **Pictures** you attach are sent only when you send a message with pictures through the cloud (Send in **Cloud** mode, or ☁️) **and** have allowed it for that conversation. The question is answered No unless you choose to allow it, and you can withdraw the permission at any time. At most 3 pictures, only those of that message, and only to a cloud model Luna knows can read images; the message is answered with text only, without tools. Luna cannot check a picture for secrets. The provider handles pictures under its own data terms. Private conversations never send pictures. With a model on your PC, pictures stay on your PC. Quick Ask never sends pictures.
 - **Private conversations 🔒 are never sent to the cloud.**
 - In Hybrid mode, messages Luna detects as sensitive stay on your PC. This detection helps, but it may not catch everything.
+- **Quick Ask:** when the cloud is the engine you chose, Quick Ask sends **only the question you type** to your provider. It never sends attachments, pictures, screen captures, PDF summaries, web pages, memories or "About you", and it uses no tools. In Hybrid mode Quick Ask answers on your PC; it goes to the cloud only if you press **Redo with the cloud** under an answer. Luna checks the question for secrets first and does not send it if it finds one. The private lock stops Quick Ask from sending anything to the cloud. If you reached your monthly cap, Quick Ask asks you before sending.
 
 The provider processes this data under **its own terms and privacy policy**, through your account with them, and may charge you for it. Luna shows approximate costs, but your provider's bill is what counts. See [Gemini API terms](https://ai.google.dev/gemini-api/terms) and [OpenAI policies](https://openai.com/policies/).
 
@@ -117,7 +118,7 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 ## العربية
 
-**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 29 نوفمبر 2026
+**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 4 ديسمبر 2026
 
 ### باختصار
 
@@ -150,9 +151,10 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 ما يُرسل: رسالتك وسياق المحادثة اللازم للإجابة عنها. أما الذكريات ومعلومات «عنك» والمستندات فلا تُرسل **إلا إذا فعّلت** الخيار الخاص بكل منها في الإعدادات. وعند البحث في الإنترنت بزر 🔎 تستلم خدمة البحث لدى المزوّد سؤالك، ومعه آخر رسالتين ما لم تختر «السؤال فقط» في الإعدادات.
 
-- **الصور** التي ترفقها لا تُرسل إلا عندما ترسل رسالة فيها صور عبر السحابة (زر الإرسال في الوضع **السحابي**، أو ☁️)، **وبعد** أن تسمح بذلك في تلك المحادثة. وجواب السؤال «لا» ما لم تسمح بنفسك، ويمكنك سحب الإذن في أي وقت. وحدّها ثلاث صور، ولا تُرسل إلا صور تلك الرسالة، ولا تُرسل إلا إلى نموذج سحابي تعرف لونا أنه يقرأ الصور؛ ويُجاب عن الرسالة بالنص دون استخدام الأدوات. ولا تستطيع لونا فحص الصورة بحثًا عن بيانات سرية. ويعالج المزوّد الصور وفق شروطه الخاصة بالبيانات. والمحادثات الخاصة لا ترسل الصور أبدًا. ومع نموذج على جهازك تبقى الصور على جهازك.
+- **الصور** التي ترفقها لا تُرسل إلا عندما ترسل رسالة فيها صور عبر السحابة (زر الإرسال في الوضع **السحابي**، أو ☁️)، **وبعد** أن تسمح بذلك في تلك المحادثة. وجواب السؤال «لا» ما لم تسمح بنفسك، ويمكنك سحب الإذن في أي وقت. وحدّها ثلاث صور، ولا تُرسل إلا صور تلك الرسالة، ولا تُرسل إلا إلى نموذج سحابي تعرف لونا أنه يقرأ الصور؛ ويُجاب عن الرسالة بالنص دون استخدام الأدوات. ولا تستطيع لونا فحص الصورة بحثًا عن بيانات سرية. ويعالج المزوّد الصور وفق شروطه الخاصة بالبيانات. والمحادثات الخاصة لا ترسل الصور أبدًا. ومع نموذج على جهازك تبقى الصور على جهازك. ولا يرسل السؤال السريع الصور أبدًا.
 - **المحادثات الخاصة 🔒 لا تُرسل إلى السحابة أبدًا.**
 - في الوضع الهجين، تبقى الرسائل التي تكتشف لونا أنها حساسة على جهازك. وهذا الاكتشاف يساعد، لكنه قد لا يلتقط كل شيء.
+- **السؤال السريع:** عندما تكون السحابة هي المحرّك الذي اخترته، يرسل السؤال السريع **السؤال الذي تكتبه فقط** إلى مزوّدك. ولا يرسل المرفقات ولا الصور ولا لقطات الشاشة ولا ملخصات PDF ولا صفحات الويب ولا الذكريات ولا معلومات «عنك»، ولا يستخدم الأدوات. وفي الوضع الهجين يجيب السؤال السريع على جهازك، ولا يذهب إلى السحابة إلا إذا ضغطت **أعد بالسحابة** تحت إجابة. وتفحص لونا السؤال بحثًا عن البيانات السرية قبل الإرسال، ولا ترسله إن وجدتها. ويمنع القفل الخاص السؤال السريع من إرسال أي شيء إلى السحابة. وإذا بلغت سقفك الشهري سألتك لونا قبل الإرسال.
 
 يعالج المزوّد هذه البيانات وفق **شروطه وسياسة الخصوصية الخاصة به**، ومن خلال حسابك لديه، وقد يحتسب عليك تكلفة ذلك. تعرض لونا تكلفة تقريبية، لكن العبرة بفاتورة المزوّد. راجع [شروط Gemini API](https://ai.google.dev/gemini-api/terms) و[سياسات OpenAI](https://openai.com/policies/).
 
