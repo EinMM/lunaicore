@@ -18,11 +18,11 @@ This is an **early Beta**. Things will break — that is exactly why you are her
 
 ### What this Beta does not do (please don't report these as missing)
 
-- Reading pictures inside files (Word, Excel, PDF): files are read as text only; pictures are attached to a message
+- Pictures inside Word and Excel files are not read: these files are read as text only; pictures are attached to a message
 - More than 3 pictures per message; pictures are not kept in saved chats
 - Pictures with a cloud model Luna does not know can read images
 - Quick Ask over the cloud takes typed text only (no attachments, pictures, screen capture, PDF or web) and does not use the cloud in a private conversation
-- Pages of a PDF that are only a picture: Luna does not read them itself; it shows a notice, and uses Tesseract only if you installed it yourself
+- Scanned PDF pages without Windows text recognition for their language (Arabic or English); tables, columns and handwriting on scanned pages are not read reliably
 - Costs shown for cloud answers are approximate estimates
 - Linux and macOS versions
 
@@ -103,7 +103,7 @@ Use Luna for your real daily tasks for a few days. Your honest impressions ("thi
 - [ ] Under a local answer, press **Redo with the cloud** (your own key). Luna must ask about your monthly cap each time.
 - [ ] In a private 🔒 conversation, Quick Ask must not use the cloud. Over the cloud it takes typed text only.
 - [ ] Select part of your screen from the composer and review it as an image attachment before sending.
-- [ ] Open a PDF and review its text before inserting it into a draft. Check the numbers and the reading order. A page that is only a picture shows a notice.
+- [ ] Open a PDF and review its text before inserting it into a draft. Check the numbers and the reading order. A page that is only a picture is read with Windows text recognition when it is installed; without it, Luna shows a notice.
 - [ ] **Never put a key or a private picture in a GitHub issue.**
 
 ---

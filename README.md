@@ -6,7 +6,7 @@
 
 Luna is a Windows desktop assistant that works with the files on your PC — and never changes them without asking you first. Chat in Arabic or English, and choose between local AI that runs on your own device and cloud AI from a provider you configure.
 
-**[Download Luna Beta 0.3](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.1/LunaSetup-0.3.1.exe)** · [Release notes](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.1) · [Project website](https://lunaicore.com/) · [Beta tester guide](TESTERS.md)
+**[Download Luna Beta 0.3](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.2/LunaSetup-0.3.2.exe)** · [Release notes](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.2) · [Project website](https://lunaicore.com/) · [Beta tester guide](TESTERS.md)
 
 ![Luna main chat window](assets/screenshots/Luna-AI-01-en.png)
 
@@ -37,17 +37,17 @@ Luna is a Windows desktop assistant that works with the files on your PC — and
 
 ## Install Luna Beta 0.3
 
-1. Download [LunaSetup-0.3.1.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.1/LunaSetup-0.3.1.exe).
+1. Download [LunaSetup-0.3.2.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.2/LunaSetup-0.3.2.exe).
 2. **Recommended:** verify the download. Open PowerShell in your Downloads folder and run:
 
    ```powershell
-   Get-FileHash .\LunaSetup-0.3.1.exe -Algorithm SHA256
+   Get-FileHash .\LunaSetup-0.3.2.exe -Algorithm SHA256
    ```
 
    The result should match:
 
    ```
-   B622A4C8E95FEC214EA78A9AA544BF8460B313B0038E3D9F6BB84C99A36746B6
+   6DCE11F983424B429BD8E34BD41534A686CF564CD933382452F0719C9D81140B
    ```
 
 3. Run the installer and accept the Terms of Use and Privacy Policy pages. Administrator rights are not required.

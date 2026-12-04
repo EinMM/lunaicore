@@ -116,7 +116,7 @@ const badgeKeys = Object.keys(status) as Array<keyof typeof status>;
           <article class="feature-card">
             <img class="feature-icon" src="/assets/icons/documents.svg" alt="" aria-hidden="true">
             <h3>Screen capture and PDF review</h3>
-            <p>Select part of the screen from the composer and review it as an image attachment before sending. Review the text of a PDF before inserting it into a draft, and check the numbers and the reading order. Pages that are only a picture are not read by Luna itself: Luna shows a notice for them, and uses Tesseract only if you installed it on your computer yourself.</p>
+            <p>Select part of the screen from the composer and review it as an image attachment before sending. Review the text of a PDF before inserting it into a draft, and check the numbers and the reading order. Pages that are only a picture are read on your computer with Windows text recognition, in Arabic and English; tables, columns and handwriting are not read reliably.</p>
           </article>
         </div>
       </div>

@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.2",
+    "date": "2026-12-05",
+    "notes": {
+      "en": "Luna now reads scanned PDF pages on your computer using Windows text recognition, in Arabic and English. Quick Ask says clearly when a PDF is made of pictures that Windows could not read. Luna also tells you when a scanned page holds a table, which it does not read.",
+      "ar": "تقرأ لونا الآن صفحات PDF الممسوحة على جهازك بميزة التعرّف على النص في Windows، بالعربية والإنجليزية. ويوضّح السؤال السريع حين يكون PDF مكوّنًا من صور لم يستطع Windows قراءتها. وتنبّهك لونا حين تحتوي الصفحة الممسوحة على جدول لا تقرؤه."
+    }
+  },
+  {
     "version": "0.3.1",
     "date": "2026-12-04",
     "notes": {

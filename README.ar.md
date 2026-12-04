@@ -8,7 +8,7 @@
 
 لونا مساعد ذكي لسطح المكتب على Windows، يعمل مع ملفاتك على جهازك، ولا يغيّر أي ملف قبل أن يستأذنك. تحدّث معها بالعربية أو الإنجليزية، واختر بين ذكاء محلي يعمل على جهازك أو ذكاء سحابي من مزوّد تختاره أنت.
 
-**[تنزيل Luna Beta 0.3](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.1/LunaSetup-0.3.1.exe)** · [ملاحظات الإصدار](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.1) · [موقع المشروع](https://lunaicore.com/) · [دليل المجرّبين](TESTERS.ar.md)
+**[تنزيل Luna Beta 0.3](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.2/LunaSetup-0.3.2.exe)** · [ملاحظات الإصدار](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.2) · [موقع المشروع](https://lunaicore.com/) · [دليل المجرّبين](TESTERS.ar.md)
 
 ![نافذة المحادثة الرئيسية في لونا](assets/screenshots/Luna-AI-01-ar.png)
 
@@ -39,13 +39,13 @@
 
 ## تثبيت Luna Beta 0.3
 
-1. نزّل الملف [LunaSetup-0.3.1.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.1/LunaSetup-0.3.1.exe).
+1. نزّل الملف [LunaSetup-0.3.2.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.2/LunaSetup-0.3.2.exe).
 2. **يُنصح به:** تحقّق من سلامة الملف. افتح PowerShell في مجلد التنزيلات وشغّل:
 
 </div>
 
 ```powershell
-Get-FileHash .\LunaSetup-0.3.1.exe -Algorithm SHA256
+Get-FileHash .\LunaSetup-0.3.2.exe -Algorithm SHA256
 ```
 
 <div dir="rtl">
@@ -55,7 +55,7 @@ Get-FileHash .\LunaSetup-0.3.1.exe -Algorithm SHA256
 </div>
 
 ```
-B622A4C8E95FEC214EA78A9AA544BF8460B313B0038E3D9F6BB84C99A36746B6
+6DCE11F983424B429BD8E34BD41534A686CF564CD933382452F0719C9D81140B
 ```
 
 <div dir="rtl">

@@ -3,7 +3,7 @@ title: "Files and permissions"
 description: "Luna works with files only in her workspace and in folders you allow, and asks you before she changes anything."
 order: 5
 group: "use"
-verifiedFor: "0.3.0"
+verifiedFor: "0.3.2"
 ---
 ## What is the workspace?
 
@@ -37,6 +37,10 @@ A whole drive, your user folder and anything above it, Windows, Program Files, P
 - Search for files by name or by text inside them, and show recent, large or empty items.
 - Create, write, rename, copy, move and delete files and folders, after your confirmation.
 - Convert, for example Excel to Word, by reading a file and creating a new one. It cannot write PDF files or images.
+
+## Reading image pages
+
+Luna uses the text recognition built into Windows, on your PC. It needs the text recognition feature for the language of the page. To add it, open Settings, then Time & language, then Language & region, add the language (Arabic or English) and keep Optical character recognition selected. Then open the PDF again. Tables, pages with columns and handwriting are not read reliably: check the result.
 
 ## Attaching files
 
