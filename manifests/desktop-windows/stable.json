@@ -1,17 +1,17 @@
 {
   "product": "desktop-windows",
   "channel": "stable",
-  "version": "0.3.1",
-  "release_date": "2026-12-04",
-  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.1",
+  "version": "0.3.2",
+  "release_date": "2026-12-05",
+  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.2",
   "notes": {
-    "ar": "يعمل السؤال السريع الآن على جهازك أو في السحابة، ولا يرسل إلا السؤال الذي تكتبه. وأصبحت للونا أيقونة في منطقة الإشعارات مع اختصار عام اختياري. وتستطيع مراجعة نص PDF قبل إدراجه في المسودة، وتحديد جزء من الشاشة كصورة في المسودة. حُدّثت الشروط وسياسة الخصوصية. تعرضها لونا مرة واحدة لتوافق عليها من جديد.",
-    "en": "Quick Ask now works on your computer or in the cloud, and sends only the question you type. Luna has a notification-area icon with an optional global shortcut. You can review PDF text before inserting it into a draft, and select part of your screen as a draft image. The Terms and the Privacy Policy are updated. Luna shows them once for you to accept again."
+    "ar": "تقرأ لونا الآن صفحات PDF الممسوحة على جهازك بميزة التعرّف على النص في Windows، بالعربية والإنجليزية. ويوضّح السؤال السريع حين يكون PDF مكوّنًا من صور لم يستطع Windows قراءتها. وتنبّهك لونا حين تحتوي الصفحة الممسوحة على جدول لا تقرؤه.",
+    "en": "Luna now reads scanned PDF pages on your computer using Windows text recognition, in Arabic and English. Quick Ask says clearly when a PDF is made of pictures that Windows could not read. Luna also tells you when a scanned page holds a table, which it does not read."
   },
   "installer": {
-    "name": "LunaSetup-0.3.1.exe",
-    "sha256": "b622a4c8e95fec214ea78a9aa544bf8460b313b0038e3d9f6bb84c99a36746b6",
-    "size": 56980493
+    "name": "LunaSetup-0.3.2.exe",
+    "sha256": "6dce11f983424b429bd8e34bd41534a686cf564cd933382452f0719c9d81140b",
+    "size": 57017279
   },
-  "signature": "N8oSmT7persyvrQQAxApIEPOqIHTHbFKl7IeIVryLFQlvPaQBrUpIdMN2fu3aetNJIy8uG6nTmIRgpJrayYbAw=="
+  "signature": "ThGAUF4epORey14vQc7eTj5zdNdgT7AFcIfqXdfX6B9KKEp5xH3DR/voAAZTUIG38YP9fsPwW6kHmtsaPM//AQ=="
 }
