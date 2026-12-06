@@ -1,4 +1,4 @@
-<!-- luna-doc-version: 2026-12-04 -->
+<!-- luna-doc-version: 2026-12-07 -->
 # Privacy Policy · سياسة الخصوصية
 
 [English](#english) · [العربية](#arabic)
@@ -7,7 +7,7 @@
 
 ## English
 
-**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 4 December 2026
+**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 7 December 2026
 
 ### The short version
 
@@ -26,9 +26,11 @@
 
 Luna reads or changes files **only in the folders you allow**, with the permission you set for each folder (read only or full access), and asks you to confirm every file operation.
 
+Luna can also, if you turn each ability on in Settings, open a document or picture in the app Windows has chosen for that file type (only a file in your workspace or in a folder you allow), or start one of four Windows programs: Notepad, Calculator, Paint or Snipping Tool. Both abilities are off until you turn them on, and Luna asks you before each use. Luna does not read the file it opens and does not observe a program it starts: it learns only whether the start worked. Luna looks for those four programs only; it does not list the programs installed on your PC. Once Luna hands a file or a program to Windows, Windows and that app handle it, and Luna cannot call it back.
+
 In **Local** mode, AI processing runs on your PC. Luna Engine only accepts connections from your own computer (`127.0.0.1`).
 
-Luna keeps a few technical log files on your PC to help solve problems. Some of them may contain parts of your messages. They are never sent anywhere automatically.
+Luna keeps a few technical log files on your PC to help solve problems. Some of them may contain parts of your messages. They are never sent anywhere automatically. The activity log, one of these files, records which tools ran: for opening a file it keeps only the file's name and type, never its folder, and for starting a program only the program's name from the fixed list. The diagnostic report does not include it.
 
 ### 2. What is sent to a cloud AI provider, and when
 
@@ -40,9 +42,15 @@ Luna can use **Google Gemini** or **OpenAI** with **your own API key**. Data is 
 
 What is sent: your message and the conversation context needed to answer it. Memories, "About you" and documents are sent **only if you turn on** the matching options in Settings. With the 🔎 web search, the provider's search service receives your question, plus your last two messages unless you choose "the question only" in Settings.
 
+In an ordinary message that goes to a cloud provider, Luna also sends its own instructions to the model, the current date and time with your time difference from UTC (not the name of your time zone), and a list of Luna's tools with a short description of each, including the tools that open a file or start a program if you turned them on, so that the model can ask to use one. What you type is sent as written, including any file path in it.
+
+Only after you allow tools for that conversation does Luna also send the names of the folders you allowed outside your workspace (names only, not their paths), and each tool request with its result. A request holds what the model wrote, as written, including any file name or path. The result of opening a file is the file's name without its folder, the result of starting a program is its name from the fixed list, and a refusal is a short reason: none of these holds a path. The results of other tools, such as searching your files outside the workspace, can hold full paths.
+
+A request to open a file or start a program can come from the cloud model. Luna still asks you each time, and nothing opens or starts without your Yes. Quick Ask, messages sent with pictures, and the 🧠 and 🔎 buttons use no tools and send none of these tool details.
+
 - **Pictures** you attach are sent only when you send a message with pictures through the cloud (Send in **Cloud** mode, or ☁️) **and** have allowed it for that conversation. The question is answered No unless you choose to allow it, and you can withdraw the permission at any time. At most 3 pictures, only those of that message, and only to a cloud model Luna knows can read images; the message is answered with text only, without tools. Luna cannot check a picture for secrets. The provider handles pictures under its own data terms. Private conversations never send pictures. With a model on your PC, pictures stay on your PC. Quick Ask never sends pictures.
 - **Private conversations 🔒 are never sent to the cloud.**
-- In Hybrid mode, messages Luna detects as sensitive stay on your PC. This detection helps, but it may not catch everything.
+- In Hybrid mode, messages Luna detects as sensitive stay on your PC. This detection helps, but it may not catch everything. Starting with version 0.3.3, when Luna answers on your PC and uses one of its tools, that turn is marked to stay on your PC, whether or not a cloud provider is set up at the time, including a turn that ends in an error or that you stop: it is left out of any later message to the cloud, apart from the newest message you choose to send yourself. Conversations saved by an earlier version may hold local tool turns that are not marked.
 - **Quick Ask:** when the cloud is the engine you chose, Quick Ask sends **only the question you type** to your provider. It never sends attachments, pictures, screen captures, PDF summaries, web pages, memories or "About you", and it uses no tools. In Hybrid mode Quick Ask answers on your PC; it goes to the cloud only if you press **Redo with the cloud** under an answer. Luna checks the question for secrets first and does not send it if it finds one. The private lock stops Quick Ask from sending anything to the cloud. If you reached your monthly cap, Quick Ask asks you before sending.
 
 The provider processes this data under **its own terms and privacy policy**, through your account with them, and may charge you for it. Luna shows approximate costs, but your provider's bill is what counts. See [Gemini API terms](https://ai.google.dev/gemini-api/terms) and [OpenAI policies](https://openai.com/policies/).
@@ -118,7 +126,7 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 ## العربية
 
-**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 4 ديسمبر 2026
+**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 7 ديسمبر 2026
 
 ### باختصار
 
@@ -137,9 +145,11 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 لا تقرأ لونا الملفات أو تعدّلها **إلا في المجلدات التي تسمح بها**، وبالصلاحية التي تحددها لكل مجلد (قراءة فقط أو وصول كامل)، وتطلب تأكيدك قبل كل عملية على الملفات.
 
+وتستطيع لونا أيضًا، إذا فعّلتَ كل قدرة من الإعدادات، فتح مستند أو صورة بالتطبيق الذي اختاره Windows لنوع ذلك الملف (ولا تفتح إلا ملفًا في مساحة العمل أو في مجلد سمحتَ به)، أو تشغيل أحد أربعة برامج من Windows: المفكرة والآلة الحاسبة والرسام وأداة القطع. وكلتا القدرتين مغلقتان حتى تفعّلهما، وتسألك لونا قبل كل استخدام. ولا تقرأ لونا الملف الذي تفتحه، ولا تراقب البرنامج الذي تشغّله: كل ما تعرفه هو هل بدأ أم لا. وتبحث لونا عن هذه البرامج الأربعة فقط، ولا تعرض قائمة بالبرامج المثبّتة على جهازك. وبعد أن تسلّم لونا الملف أو البرنامج إلى Windows يتولى Windows والتطبيق أمره، ولا تستطيع لونا استرجاعه.
+
 في الوضع **المحلي** تتم المعالجة على جهازك، ولا يقبل محرّك لونا الاتصال إلا من جهازك نفسه (`127.0.0.1`).
 
-تحتفظ لونا ببعض السجلات التقنية على جهازك للمساعدة في حل المشكلات، وقد يحتوي بعضها على أجزاء من رسائلك. ولا تُرسل هذه السجلات إلى أي جهة تلقائيًا.
+تحتفظ لونا ببعض السجلات التقنية على جهازك للمساعدة في حل المشكلات، وقد يحتوي بعضها على أجزاء من رسائلك. ولا تُرسل هذه السجلات إلى أي جهة تلقائيًا. ويسجّل سجل النشاط، وهو أحد هذه الملفات، الأدوات التي شُغّلت: فعند فتح ملف لا يحفظ إلا اسمه ونوعه دون مجلده، وعند تشغيل برنامج لا يحفظ إلا اسمه من القائمة الثابتة. ولا يتضمنه تقرير التشخيص.
 
 ### 2. ما يُرسل إلى مزوّد الذكاء الاصطناعي السحابي، ومتى
 
@@ -151,9 +161,15 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 ما يُرسل: رسالتك وسياق المحادثة اللازم للإجابة عنها. أما الذكريات ومعلومات «عنك» والمستندات فلا تُرسل **إلا إذا فعّلت** الخيار الخاص بكل منها في الإعدادات. وعند البحث في الإنترنت بزر 🔎 تستلم خدمة البحث لدى المزوّد سؤالك، ومعه آخر رسالتين ما لم تختر «السؤال فقط» في الإعدادات.
 
+وفي الرسالة العادية التي تذهب إلى مزوّد سحابي ترسل لونا أيضًا تعليماتها الخاصة إلى النموذج، والتاريخ والوقت الحاليين مع فرق توقيتك عن UTC (دون اسم منطقتك الزمنية)، وقائمة بأدوات لونا مع وصف قصير لكل أداة، ومنها أداتا فتح ملف وتشغيل برنامج إن فعّلتَهما، ليستطيع النموذج طلب استخدام إحداها. وما تكتبه أنت يُرسل كما هو، بما فيه أي مسار ملف.
+
+ولا تُرسل أسماء المجلدات التي سمحتَ بها خارج مساحة العمل (الأسماء فقط دون مساراتها)، ولا طلبات الأدوات ونتائجها، إلا بعد أن تسمح بالأدوات في تلك المحادثة. ويحوي الطلب ما كتبه النموذج كما هو، بما فيه أي اسم ملف أو مسار. ونتيجة فتح الملف هي اسمه دون مجلده، ونتيجة تشغيل البرنامج هي اسمه من القائمة الثابتة، والرفض يأتي بسبب قصير، ولا تحوي أي منها مسارًا. أما نتائج أدوات أخرى، مثل البحث في ملفاتك خارج مساحة العمل، فقد تحوي مسارات كاملة.
+
+وقد يأتي طلب فتح ملف أو تشغيل برنامج من النموذج السحابي، وتسألك لونا عنه في كل مرة، ولا يُفتح شيء ولا يبدأ برنامج دون موافقتك. أما السؤال السريع، والرسائل المرسلة مع صور، وزرّا 🧠 و🔎، فلا تستخدم أدوات ولا ترسل شيئًا من تفاصيل الأدوات هذه.
+
 - **الصور** التي ترفقها لا تُرسل إلا عندما ترسل رسالة فيها صور عبر السحابة (زر الإرسال في الوضع **السحابي**، أو ☁️)، **وبعد** أن تسمح بذلك في تلك المحادثة. وجواب السؤال «لا» ما لم تسمح بنفسك، ويمكنك سحب الإذن في أي وقت. وحدّها ثلاث صور، ولا تُرسل إلا صور تلك الرسالة، ولا تُرسل إلا إلى نموذج سحابي تعرف لونا أنه يقرأ الصور؛ ويُجاب عن الرسالة بالنص دون استخدام الأدوات. ولا تستطيع لونا فحص الصورة بحثًا عن بيانات سرية. ويعالج المزوّد الصور وفق شروطه الخاصة بالبيانات. والمحادثات الخاصة لا ترسل الصور أبدًا. ومع نموذج على جهازك تبقى الصور على جهازك. ولا يرسل السؤال السريع الصور أبدًا.
 - **المحادثات الخاصة 🔒 لا تُرسل إلى السحابة أبدًا.**
-- في الوضع الهجين، تبقى الرسائل التي تكتشف لونا أنها حساسة على جهازك. وهذا الاكتشاف يساعد، لكنه قد لا يلتقط كل شيء.
+- في الوضع الهجين، تبقى الرسائل التي تكتشف لونا أنها حساسة على جهازك. وهذا الاكتشاف يساعد، لكنه قد لا يلتقط كل شيء. ابتداءً من الإصدار 0.3.3، إذا أجابت لونا على جهازك واستخدمت إحدى أدواتها، يُعلَّم ذلك الدور بأنه يبقى على جهازك، سواء كان هناك مزوّد سحابي معدّ وقتها أم لا، بما فيه الدور الذي انتهى بخطأ أو أوقفتَه: فلا يدخل في أي رسالة لاحقة تُرسل إلى السحابة، عدا أحدث رسالة تقرر أنت إرسالها بنفسك. وقد تحوي المحادثات المحفوظة بإصدار أقدم أدوارًا محلية استخدمت أدوات ولم تُعلَّم.
 - **السؤال السريع:** عندما تكون السحابة هي المحرّك الذي اخترته، يرسل السؤال السريع **السؤال الذي تكتبه فقط** إلى مزوّدك. ولا يرسل المرفقات ولا الصور ولا لقطات الشاشة ولا ملخصات PDF ولا صفحات الويب ولا الذكريات ولا معلومات «عنك»، ولا يستخدم الأدوات. وفي الوضع الهجين يجيب السؤال السريع على جهازك، ولا يذهب إلى السحابة إلا إذا ضغطت **أعد بالسحابة** تحت إجابة. وتفحص لونا السؤال بحثًا عن البيانات السرية قبل الإرسال، ولا ترسله إن وجدتها. ويمنع القفل الخاص السؤال السريع من إرسال أي شيء إلى السحابة. وإذا بلغت سقفك الشهري سألتك لونا قبل الإرسال.
 
 يعالج المزوّد هذه البيانات وفق **شروطه وسياسة الخصوصية الخاصة به**، ومن خلال حسابك لديه، وقد يحتسب عليك تكلفة ذلك. تعرض لونا تكلفة تقريبية، لكن العبرة بفاتورة المزوّد. راجع [شروط Gemini API](https://ai.google.dev/gemini-api/terms) و[سياسات OpenAI](https://openai.com/policies/).

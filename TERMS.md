@@ -1,4 +1,4 @@
-<!-- luna-doc-version: 2026-12-04 -->
+<!-- luna-doc-version: 2026-12-07 -->
 # Terms of Use · شروط الاستخدام
 
 [English](#english) · [العربية](#arabic)
@@ -7,7 +7,7 @@
 
 ## English
 
-**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 4 December 2026
+**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 7 December 2026
 
 These terms are an agreement between you and **Hussain (EinMM)** ("the developer") about the use of Luna AI Desktop Assistant ("Luna"). By installing or using Luna, you accept them. If you don't accept them, don't install or use Luna.
 
@@ -40,7 +40,7 @@ AI answers can be **wrong, incomplete or out of date**. Check important informat
 
 ### 7. Files and actions on your PC
 
-Luna works only in the folders you allow and asks for confirmation before file operations. **You are responsible for the actions you confirm.** Review each request before approving it.
+Luna works with your files only in the folders you allow. It asks for your confirmation before file operations, before opening a file and before starting a program. Opening a file or starting a program hands it to Windows, and the app that runs it handles it from then on. **You are responsible for the actions you confirm.** Review each request before approving it.
 
 ### 8. Updates
 
@@ -84,7 +84,7 @@ See also: [Privacy Policy](PRIVACY.md) · [Security Policy](SECURITY.md)
 
 ## العربية
 
-**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 4 ديسمبر 2026
+**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 7 ديسمبر 2026
 
 هذه الشروط اتفاق بينك وبين **حسين (EinMM)** («المطوّر») بشأن استخدام Luna AI Desktop Assistant («لونا»). وبتثبيتك لونا أو استخدامك لها فإنك توافق على هذه الشروط. وإن لم توافق عليها، فلا تثبّت لونا ولا تستخدمها.
 
@@ -117,7 +117,7 @@ See also: [Privacy Policy](PRIVACY.md) · [Security Policy](SECURITY.md)
 
 ### 7. الملفات والإجراءات على جهازك
 
-لا تعمل لونا إلا في المجلدات التي تسمح بها، وتطلب تأكيدك قبل العمليات على الملفات. **وأنت مسؤول عن الإجراءات التي توافق عليها**، فراجع كل طلب قبل الموافقة عليه.
+لا تعمل لونا على ملفاتك إلا في المجلدات التي تسمح بها، وتطلب تأكيدك قبل العمليات على الملفات، وقبل فتح أي ملف، وقبل تشغيل أي برنامج. وفتح الملف أو تشغيل البرنامج يعني تسليمه إلى Windows، ويتولى التطبيق الذي يشغّله أمره بعد ذلك. **وأنت مسؤول عن الإجراءات التي توافق عليها**، فراجع كل طلب قبل الموافقة عليه.
 
 ### 8. التحديثات
 
