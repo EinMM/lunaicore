@@ -1,17 +1,17 @@
 {
   "product": "desktop-windows",
   "channel": "stable",
-  "version": "0.3.2",
-  "release_date": "2026-12-05",
-  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.2",
+  "version": "0.3.3",
+  "release_date": "2026-12-07",
+  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.3",
   "notes": {
-    "ar": "تقرأ لونا الآن صفحات PDF الممسوحة على جهازك بميزة التعرّف على النص في Windows، بالعربية والإنجليزية. ويوضّح السؤال السريع حين يكون PDF مكوّنًا من صور لم يستطع Windows قراءتها. وتنبّهك لونا حين تحتوي الصفحة الممسوحة على جدول لا تقرؤه.",
-    "en": "Luna now reads scanned PDF pages on your computer using Windows text recognition, in Arabic and English. Quick Ask says clearly when a PDF is made of pictures that Windows could not read. Luna also tells you when a scanned page holds a table, which it does not read."
+    "ar": "تستطيع لونا الآن إرفاق ملفات من أي مجلد، وفتح مستند بالتطبيق الذي يختاره Windows، وتشغيل المفكرة أو الآلة الحاسبة أو الرسام أو أداة القطع، ولا يحدث ذلك إلا بعد تأكيدك في كل مرة. وفي أيقونة لونا بمنطقة الإشعارات أمر الإيقاف أثناء عملها بالأدوات. حُدِّثت الشروط وسياسة الخصوصية، وستعرضها لونا مرة واحدة لتوافق عليها من جديد.",
+    "en": "Luna can now attach files from any folder, open a document in the app Windows chooses, and start Notepad, Calculator, Paint or Snipping Tool, only after you confirm each time. While Luna works with tools its tray icon has Stop Luna. The Terms and the Privacy Policy are updated: Luna shows them once for you to accept again."
   },
   "installer": {
-    "name": "LunaSetup-0.3.2.exe",
-    "sha256": "6dce11f983424b429bd8e34bd41534a686cf564cd933382452f0719c9d81140b",
-    "size": 57017279
+    "name": "LunaSetup-0.3.3.exe",
+    "sha256": "ba60201ea446537e3bfee7621655e350bc6a18515f64a0c2b03e2b18b787c7a7",
+    "size": 57283288
   },
-  "signature": "ThGAUF4epORey14vQc7eTj5zdNdgT7AFcIfqXdfX6B9KKEp5xH3DR/voAAZTUIG38YP9fsPwW6kHmtsaPM//AQ=="
+  "signature": "ecHUxe1T9W1sP5efA7z+7WBS67v91j+cWYN8TIflZTO0so2+0ODZ7NS0l+QHNPwt+dO4+JH3VK9VNoGr4d02Cg=="
 }
