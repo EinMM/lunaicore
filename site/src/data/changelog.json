@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.3",
+    "date": "2026-12-07",
+    "notes": {
+      "en": "Luna can now attach files from any folder, open a document in the app Windows chooses, and start Notepad, Calculator, Paint or Snipping Tool, only after you confirm each time. While Luna works with tools its tray icon has Stop Luna. The Terms and the Privacy Policy are updated: Luna shows them once for you to accept again.",
+      "ar": "تستطيع لونا الآن إرفاق ملفات من أي مجلد، وفتح مستند بالتطبيق الذي يختاره Windows، وتشغيل المفكرة أو الآلة الحاسبة أو الرسام أو أداة القطع، ولا يحدث ذلك إلا بعد تأكيدك في كل مرة. وفي أيقونة لونا بمنطقة الإشعارات أمر الإيقاف أثناء عملها بالأدوات. حُدِّثت الشروط وسياسة الخصوصية، وستعرضها لونا مرة واحدة لتوافق عليها من جديد."
+    }
+  },
+  {
     "version": "0.3.2",
     "date": "2026-12-05",
     "notes": {
