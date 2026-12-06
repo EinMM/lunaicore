@@ -12,7 +12,7 @@ Changes are applied only when you press Save; Cancel discards them. While someth
 ## The pages
 
 - **General**: interface language, appearance (theme, side panel), date and time, updates, first-run setup.
-- **Files & access**: workspace, external folders, Read only / Full access.
+- **Files & access**: workspace, external folders, Read only / Full access, and two switches, Let Luna open files and Let Luna open programs from a fixed list (both off until you turn them on).
 - **Model & engine**: Luna Engine, models, speed mode, sleep mode, meaning search, cloud AI, priority, Advanced.
 - **Knowledge**: About you, memories, document index.
 - **Data & privacy**: what Luna stores and where; Open data folder; the Web setting (Off, Ask first, Allowed); the Web search card (service, key, option to try your other services).

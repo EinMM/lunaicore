@@ -27,7 +27,7 @@ Compare the SHA-256 of the downloaded file with the one on [Installing Luna](/do
 
 ## Does Luna change my files without asking?
 
-No. Luna reads or changes files only in the folders you allow, and asks you to confirm every file operation. See [Files and permissions](/docs/desktop/files-and-permissions/).
+No. Luna reads or changes files only in the folders you allow, and asks you to confirm every file operation. A file you attach from another folder is copied into her workspace first; the original is never changed, moved or deleted. See [Files and permissions](/docs/desktop/files-and-permissions/).
 
 ## Where is my data?
 

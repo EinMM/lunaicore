@@ -6,13 +6,14 @@
 
 Luna is a Windows desktop assistant that works with the files on your PC — and never changes them without asking you first. Chat in Arabic or English, and choose between local AI that runs on your own device and cloud AI from a provider you configure.
 
-**[Download Luna Beta 0.3](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.2/LunaSetup-0.3.2.exe)** · [Release notes](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.2) · [Project website](https://lunaicore.com/) · [Beta tester guide](TESTERS.md)
+**[Download Luna Beta 0.3](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.3/LunaSetup-0.3.3.exe)** · [Release notes](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.3) · [Project website](https://lunaicore.com/) · [Beta tester guide](TESTERS.md)
 
 ![Luna main chat window](assets/screenshots/Luna-AI-01-en.png)
 
 ## What Luna can do
 
 - **Work with your files, safely:** ask Luna to read, create, or edit files inside a workspace you choose. Every change to a file needs your confirmation.
+- **Open a file or a simple program, only when you allow it:** Luna can open a document or a picture, or start Notepad, Calculator, Paint or Snipping Tool. Both are off until you turn them on in **Settings → Files & access**, and Luna asks before each use.
 - **Choose your AI:** run a local model on your PC, or connect your own OpenAI or Gemini API key for cloud AI.
 - **The web, only when you allow it:** Luna reads an https page whose link you write, and searches the web with your own Brave, Tavily or Mojeek key. Choose Off, Ask first or Allowed in **Settings → Data & privacy → Web**; a private conversation never uses the web. An answer that used a search shows a Sources box, kept only while the chat is open.
 - **Look at pictures, when you ask:** attach up to 3 pictures to a message. With a vision file that matches your chat model, Luna Engine reads them on your PC; with a cloud model, a picture is sent only if you allow it for that conversation, and never in a private conversation.
@@ -37,11 +38,11 @@ Luna is a Windows desktop assistant that works with the files on your PC — and
 
 ## Install Luna Beta 0.3
 
-1. Download [LunaSetup-0.3.2.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.2/LunaSetup-0.3.2.exe).
+1. Download [LunaSetup-0.3.3.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.3/LunaSetup-0.3.3.exe).
 2. **Recommended:** verify the download. Open PowerShell in your Downloads folder and run:
 
    ```powershell
-   Get-FileHash .\LunaSetup-0.3.2.exe -Algorithm SHA256
+   Get-FileHash .\LunaSetup-0.3.3.exe -Algorithm SHA256
    ```
 
    The result should match:

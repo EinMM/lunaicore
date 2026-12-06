@@ -3,7 +3,7 @@ title: "Cloud AI"
 description: "Luna can use Gemini or OpenAI with your own API key. Your key stays in Windows Credential Manager."
 order: 10
 group: "engines"
-verifiedFor: "0.3.1"
+verifiedFor: "0.3.3"
 ---
 ## How do I set up the cloud AI?
 
@@ -33,7 +33,7 @@ Quick Ask answers on your computer, or in the cloud if you chose the cloud engin
 
 ## File tools with the cloud
 
-The first time the cloud AI wants a file tool in a conversation, Luna asks you: "Allow for this conversation" or "No, conversation only". Write, delete and memory confirmations stay as they are. Reading the built-in user guide needs no permission: it holds no personal data.
+When the cloud AI answers, Luna sends it the list of her tools (their names and a short description of each) so it can ask for one. No file content goes with that list. The first time the cloud AI wants a file tool in a conversation, Luna asks you: "Allow for this conversation" or "No, conversation only". A tool request and its result, and the names of the folders you allowed outside your workspace, reach the provider only after you allow tools for that conversation. Write, delete and memory confirmations stay as they are. Reading this user guide needs no permission: it holds no personal data.
 
 ## How much does it cost?
 

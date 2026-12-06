@@ -65,6 +65,11 @@ You don't have to do everything. Pick what you can, but **sections A and B matte
 - [ ] Switch the folder to **Full access**. Ask Luna to create, rename, copy or move a file. Luna must **ask you to confirm every action**.
 - [ ] Try to add a forbidden location (e.g. your whole user folder `C:\Users\<you>`, a drive root like `C:\`, or a system folder). Luna should **refuse**.
 - [ ] Ask Luna to delete a file. It should go to the **Recycle Bin**, not be deleted permanently.
+- [ ] Attach a file from a folder you did **not** allow (for example Downloads). Luna should copy it into the Attachments folder of your workspace and read the copy; the original must stay unchanged.
+- [ ] After a fresh install, open **Settings → Files & access**: **Let Luna open files** and **Let Luna open programs from a fixed list** must both be off.
+- [ ] Turn on **Let Luna open files** and ask Luna to open a document from your test folder. She must **ask you each time**, naming the file and the app. Answer No once, then Yes.
+- [ ] Turn on **Let Luna open programs from a fixed list** and ask Luna to open Notepad (or Calculator, Paint, Snipping Tool). She must ask each time. A program that is not on the list must be refused.
+- [ ] While Luna works with tools, find her icon in the notification area: it says "Luna · working…" and its menu has **Stop Luna**. Choose it: the turn ends.
 
 ### D. Cloud & Hybrid (only if you have your own API key)
 - [ ] Add an OpenAI or Gemini key in Settings.
