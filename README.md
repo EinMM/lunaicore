@@ -48,7 +48,7 @@ Luna is a Windows desktop assistant that works with the files on your PC — and
    The result should match:
 
    ```
-   6DCE11F983424B429BD8E34BD41534A686CF564CD933382452F0719C9D81140B
+   ba60201ea446537e3bfee7621655e350bc6a18515f64a0c2b03e2b18b787c7a7
    ```
 
 3. Run the installer and accept the Terms of Use and Privacy Policy pages. Administrator rights are not required.
