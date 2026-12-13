@@ -1,17 +1,17 @@
 {
   "product": "desktop-windows",
   "channel": "stable",
-  "version": "0.3.3",
-  "release_date": "2026-12-07",
-  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.3",
+  "version": "0.3.4",
+  "release_date": "2026-12-13",
+  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.4",
   "notes": {
-    "ar": "تستطيع لونا الآن إرفاق ملفات من أي مجلد، وفتح مستند بالتطبيق الذي يختاره Windows، وتشغيل المفكرة أو الآلة الحاسبة أو الرسام أو أداة القطع، ولا يحدث ذلك إلا بعد تأكيدك في كل مرة. وفي أيقونة لونا بمنطقة الإشعارات أمر الإيقاف أثناء عملها بالأدوات. حُدِّثت الشروط وسياسة الخصوصية، وستعرضها لونا مرة واحدة لتوافق عليها من جديد.",
-    "en": "Luna can now attach files from any folder, open a document in the app Windows chooses, and start Notepad, Calculator, Paint or Snipping Tool, only after you confirm each time. While Luna works with tools its tray icon has Stop Luna. The Terms and the Privacy Policy are updated: Luna shows them once for you to accept again."
+    "ar": "أصبح للونا قائمة برامج تديرها من الإعدادات ← البرامج والصلاحيات: أضف برامجك الخاصة، وتتحقق لونا من الناشر والتوقيع قبل كل تشغيل. ولا تُرسل القائمة إلى نموذج الذكاء الاصطناعي. حُدِّثت سياسة الخصوصية وصار لشروط الاستخدام تاريخ جديد، وستعرضهما لونا مرة واحدة لتوافق عليهما.",
+    "en": "Luna now has a program list you manage in Settings, Programs and permissions: add your own programs, and Luna checks the publisher and signature before each start. The list is not sent to the AI model. The Privacy Policy is updated and the Terms of Use carry a new date: Luna shows them once for you to accept."
   },
   "installer": {
-    "name": "LunaSetup-0.3.3.exe",
-    "sha256": "ba60201ea446537e3bfee7621655e350bc6a18515f64a0c2b03e2b18b787c7a7",
-    "size": 57283288
+    "name": "LunaSetup-0.3.4.exe",
+    "sha256": "d3ed30f567625267423c51637812539191fcde3d6d10cc3bd74d6dd413efb99c",
+    "size": 57543129
   },
-  "signature": "ecHUxe1T9W1sP5efA7z+7WBS67v91j+cWYN8TIflZTO0so2+0ODZ7NS0l+QHNPwt+dO4+JH3VK9VNoGr4d02Cg=="
+  "signature": "pBQ23RqSqjYu3rg9dNZf4pxM3Aufab4KKx4YoWvkq4k00b2w0Tz6RqWW7hF1AUklliyzpm5phA222T5wY+V2CA=="
 }
