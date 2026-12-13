@@ -3,7 +3,7 @@ title: "Files and permissions"
 description: "Luna works with files only in her workspace and in folders you allow, and asks you before she changes anything."
 order: 5
 group: "use"
-verifiedFor: "0.3.3"
+verifiedFor: "0.3.4"
 ---
 ## What is the workspace?
 
@@ -37,7 +37,7 @@ A whole drive, your user folder and anything above it, Windows, Program Files, P
 - Search for files by name or by text inside them, and show recent, large or empty items.
 - Create, write, rename, copy, move and delete files and folders, after your confirmation.
 - Convert, for example Excel to Word, by reading a file and creating a new one. It cannot write PDF files or images.
-- Open a document or a picture, or start Notepad, Calculator, Paint or Snipping Tool, only when you turn it on and say Yes each time. See below.
+- Starting a program from your program list or opening a document or picture, after you enable the relevant setting and confirm each use. See below.
 
 ## Reading image pages
 
@@ -74,12 +74,9 @@ Good to know:
 - Luna judges a file by its last extension only: report.exe.pdf is a PDF by design, and report.pdf.exe is refused.
 
 ## Open a program
+Luna can start a program from your program list when you ask for it by one of its names, for example "open Notepad". The program starts empty. This ability is **off until you turn it on**, in Settings → Programs and permissions → Let Luna open programs. While it is off, Luna does not offer it and cannot use it. It exists on Windows only.
 
-Luna can start one of a few Windows programs for you when you ask for it by name, for example "open Notepad". The program starts empty. This ability is **off until you turn it on**, in Settings → Files & access → Let Luna open programs from a fixed list. While it is off, Luna does not offer it and cannot use it. It exists on Windows only.
-
-The list is fixed: Notepad, Calculator, Paint and Snipping Tool. Luna starts nothing else, and a name that is not on the list is refused.
-
-Before anything starts, Luna asks you. The question names the program, its publisher and where it comes from (part of Windows, or a Microsoft Store app), and you answer Yes or No. Your Yes works once. With the cloud AI the request can come from the cloud model instead of from you, and your Yes each time is the safeguard: nothing starts without it.
+Before anything starts, Luna asks you. The question names the program, its publisher (or says that it is unsigned) and where it is, and you answer Yes or No. Your Yes works once. With the cloud AI the request can come from the cloud model instead of from you, and your Yes each time is the safeguard: nothing starts without it.
 
 Luna passes the program no file, no option and no web address. To open a file, ask Luna to open that file (see "Open a file"): Windows chooses the app for it.
 
@@ -93,4 +90,17 @@ Limits, shared with opening files: at most three actions of this kind in one rep
 
 If a program is not installed on your PC, Luna tells you so.
 
-For how Luna reads a web page from a link you write, see [Web search](/docs/desktop/web-search/). For the policy on files, see the [Privacy Policy](/legal/privacy/).
+## Your program list
+Settings → Programs and permissions shows the programs Luna may open, 50 at most. It begins with Notepad, Calculator, Paint and Snipping Tool. You can turn a program off or remove it, and Restore built-in programs brings the Windows ones back. Luna does not search your PC for programs. The list stays on your PC and is not sent to the AI model or the cloud. A name you type in a message travels with that message. Windows 10, and editions without these four programs, have not been checked.
+
+## Adding a program
+Choose Add a program…, then pick the program file or a shortcut to it. Luna shows what it found and saves nothing until you choose Add. It refuses: system and command tools, and programs that can run commands; installers, updaters and uninstallers; programs that run in a command window; files that are not programs; an unsigned program in a folder any program can write to, or one too large to check; a shortcut that passes options or does not point to a readable program file (Store app shortcuts usually do not); and a file already in the list.
+
+## Changed and unsigned programs
+A signed program updated by the same publisher keeps working, and Luna's question says it was updated. If the publisher or product changes, or the signature stops being valid, the program shows Needs approval: choose Review, compare Stored with There now, and Approve only if you expected the change. An unsigned program can be added only from a protected folder such as Program Files; Luna keeps a fingerprint of its file and asks for approval again if it changes. A program that is gone shows Program not found.
+
+## Program names
+Names are the words you say to open a program, up to six each. Choose Names to change them. One word cannot mix two alphabets. If two programs answer to one name, Luna opens neither until you choose Open this one for that name. New names work from the next message. **If Luna already refused that name, start a new conversation.**
+
+## A damaged list
+If the list file is damaged or was changed outside Luna, Luna does not use it and the page says so. Choose Restore the last good copy, or Start a new list: it holds the Windows programs only, and the damaged file is kept aside.

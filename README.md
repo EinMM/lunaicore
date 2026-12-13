@@ -6,14 +6,16 @@
 
 Luna is a Windows desktop assistant that works with the files on your PC — and never changes them without asking you first. Chat in Arabic or English, and choose between local AI that runs on your own device and cloud AI from a provider you configure.
 
-**[Download Luna Beta 0.3](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.3/LunaSetup-0.3.3.exe)** · [Release notes](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.3) · [Project website](https://lunaicore.com/) · [Beta tester guide](TESTERS.md)
+**[Download Luna Beta 0.3.4](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.4/LunaSetup-0.3.4.exe)** · [Release notes](https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.4) · [Project website](https://lunaicore.com/) · [Beta tester guide](TESTERS.md)
 
 ![Luna main chat window](assets/screenshots/Luna-AI-01-en.png)
 
 ## What Luna can do
 
 - **Work with your files, safely:** ask Luna to read, create, or edit files inside a workspace you choose. Every change to a file needs your confirmation.
-- **Open a file or a simple program, only when you allow it:** Luna can open a document or a picture, or start Notepad, Calculator, Paint or Snipping Tool. Both are off until you turn them on in **Settings → Files & access**, and Luna asks before each use.
+- Luna can open a document or picture in another app, and start programs from your program list (it begins with Notepad,
+  Calculator, Paint and Snipping Tool; you can add your own), only when you turn those abilities on in Settings and confirm
+  each time. She does not read the file she opens or watch the program.
 - **Choose your AI:** run a local model on your PC, or connect your own OpenAI or Gemini API key for cloud AI.
 - **The web, only when you allow it:** Luna reads an https page whose link you write, and searches the web with your own Brave, Tavily or Mojeek key. Choose Off, Ask first or Allowed in **Settings → Data & privacy → Web**; a private conversation never uses the web. An answer that used a search shows a Sources box, kept only while the chat is open.
 - **Look at pictures, when you ask:** attach up to 3 pictures to a message. With a vision file that matches your chat model, Luna Engine reads them on your PC; with a cloud model, a picture is sent only if you allow it for that conversation, and never in a private conversation.
@@ -36,19 +38,19 @@ Luna is a Windows desktop assistant that works with the files on your PC — and
 
 ![Luna settings: choose local or cloud AI and your privacy options](assets/screenshots/Luna-AI-03-en.png)
 
-## Install Luna Beta 0.3
+## Install Luna Beta 0.3.4
 
-1. Download [LunaSetup-0.3.3.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.3/LunaSetup-0.3.3.exe).
+1. Download [LunaSetup-0.3.4.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.4/LunaSetup-0.3.4.exe).
 2. **Recommended:** verify the download. Open PowerShell in your Downloads folder and run:
 
    ```powershell
-   Get-FileHash .\LunaSetup-0.3.3.exe -Algorithm SHA256
+   Get-FileHash .\LunaSetup-0.3.4.exe -Algorithm SHA256
    ```
 
    The result should match:
 
    ```
-   ba60201ea446537e3bfee7621655e350bc6a18515f64a0c2b03e2b18b787c7a7
+   D3ED30F567625267423C51637812539191FCDE3D6D10CC3BD74D6DD413EFB99C
    ```
 
 3. Run the installer and accept the Terms of Use and Privacy Policy pages. Administrator rights are not required.
@@ -57,7 +59,7 @@ Luna is a Windows desktop assistant that works with the files on your PC — and
 
 ### Requirements
 
-- Windows 11 (64-bit) is recommended. Windows 10 is not officially supported in this beta — cloud AI works on it in our testing, but some features may not work as expected.
+- Recommended operating system: Windows 11 (64-bit). Luna Beta 0.3.4 has not been tested on Windows 10.
 - **For local AI:** a graphics card with at least 6 GB of its own memory is needed for the smallest local models, and about 10 GB for the larger Gemma 4 12B, plus several GB of free disk space for the model. Luna suggests a model that fits your hardware and downloads it only after you confirm.
 - **For cloud AI:** an internet connection and your own OpenAI or Gemini API key. This works on lighter hardware.
 - **For web search:** your own key from Brave, Tavily or Mojeek (optional).
@@ -78,4 +80,4 @@ This repository contains Luna’s public website and release files. It does not 
 
 ### Project status
 
-Luna Beta 0.3 is available for Windows 11. Features and availability may change as development continues.
+Luna Beta 0.3.4 is available for Windows 11. Features and availability may change as development continues.

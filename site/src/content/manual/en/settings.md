@@ -1,18 +1,19 @@
 ---
 title: "Settings"
-description: "Changes are applied only when you press Save; Cancel discards them."
+description: "Changes are applied only when you press Save; Cancel discards them. Programs and permissions changes are saved at once."
 order: 8
 group: "use"
-verifiedFor: "0.3.1"
+verifiedFor: "0.3.4"
 ---
 ## How are settings saved?
 
-Changes are applied only when you press Save; Cancel discards them. While something is not saved, "Unsaved changes" is shown, and leaving Settings asks whether to save, discard or stay. If a save is refused, nothing is changed.
+Changes are applied only when you press Save; Cancel discards them. The Programs and permissions page is different: its changes are saved at once. While something is not saved, "Unsaved changes" is shown, and leaving Settings asks whether to save, discard or stay. If a save is refused, nothing is changed.
 
 ## The pages
 
 - **General**: interface language, appearance (theme, side panel), date and time, updates, first-run setup.
-- **Files & access**: workspace, external folders, Read only / Full access, and two switches, Let Luna open files and Let Luna open programs from a fixed list (both off until you turn them on).
+- **Files & access**: workspace, external folders, Read only / Full access, and the Let Luna open files switch.
+- **Programs and permissions**: the Let Luna open programs switch and your program list (see Files and permissions).
 - **Model & engine**: Luna Engine, models, speed mode, sleep mode, meaning search, cloud AI, priority, Advanced.
 - **Knowledge**: About you, memories, document index.
 - **Data & privacy**: what Luna stores and where; Open data folder; the Web setting (Off, Ask first, Allowed); the Web search card (service, key, option to try your other services).

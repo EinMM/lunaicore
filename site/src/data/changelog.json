@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.4",
+    "date": "2026-12-13",
+    "notes": {
+      "en": "Luna now has a program list you manage in Settings, Programs and permissions: add your own programs, and Luna checks the publisher and signature before each start. The list is not sent to the AI model. The Privacy Policy is updated and the Terms of Use carry a new date: Luna shows them once for you to accept.",
+      "ar": "أصبح للونا قائمة برامج تديرها من الإعدادات ← البرامج والصلاحيات: أضف برامجك الخاصة، وتتحقق لونا من الناشر والتوقيع قبل كل تشغيل. ولا تُرسل القائمة إلى نموذج الذكاء الاصطناعي. حُدِّثت سياسة الخصوصية وصار لشروط الاستخدام تاريخ جديد، وستعرضهما لونا مرة واحدة لتوافق عليهما."
+    }
+  },
+  {
     "version": "0.3.3",
     "date": "2026-12-07",
     "notes": {

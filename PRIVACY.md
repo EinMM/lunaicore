@@ -1,4 +1,4 @@
-<!-- luna-doc-version: 2026-12-07 -->
+<!-- luna-doc-version: 2026-12-13 -->
 # Privacy Policy · سياسة الخصوصية
 
 [English](#english) · [العربية](#arabic)
@@ -7,7 +7,7 @@
 
 ## English
 
-**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 7 December 2026
+**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 13 December 2026
 
 ### The short version
 
@@ -19,18 +19,20 @@
 
 | Data | Where |
 |---|---|
-| Conversations, memories, "About you", the knowledge store (`luna_data.db`), settings, logs, and a small record of which version of these documents you accepted (version dates, acceptance day, Luna version) | `%LOCALAPPDATA%\EinMM\LunaAI\data` |
+| Conversations, memories, "About you", the knowledge store (`luna_data.db`), settings, your program list, logs, and a small record of which version of these documents you accepted (version dates, acceptance day, Luna version) | `%LOCALAPPDATA%\EinMM\LunaAI\data` |
 | Luna Engine and the AI models you download | `%LOCALAPPDATA%\EinMM\LunaAI` |
 | Your workspace files | `Documents\Luna Workspace`, or the folder you choose |
 | Cloud API keys and web search keys | Windows Credential Manager (never written to a file) |
 
 Luna reads or changes files **only in the folders you allow**, with the permission you set for each folder (read only or full access), and asks you to confirm every file operation.
 
-Luna can also, if you turn each ability on in Settings, open a document or picture in the app Windows has chosen for that file type (only a file in your workspace or in a folder you allow), or start one of four Windows programs: Notepad, Calculator, Paint or Snipping Tool. Both abilities are off until you turn them on, and Luna asks you before each use. Luna does not read the file it opens and does not observe a program it starts: it learns only whether the start worked. Luna looks for those four programs only; it does not list the programs installed on your PC. Once Luna hands a file or a program to Windows, Windows and that app handle it, and Luna cannot call it back.
+Luna can also, if you turn each ability on in Settings, open a document or picture in the app Windows has chosen for that file type (only a file in your workspace or in a folder you allow), or start a program from your program list. The list begins with four Windows programs (Notepad, Calculator, Paint and Snipping Tool); you can remove them, and add programs that you choose yourself. Both abilities are off until you turn them on, and Luna asks you before each use. Luna does not read the file it opens and does not observe a program it starts: it learns only whether the start worked. It passes a program no file and no option. Luna does not search your PC for programs, and it does not list the programs installed on your PC. Once Luna hands a file or a program to Windows, Windows and that app handle it, and Luna cannot call it back.
+
+Your program list stays on your PC, in Luna's data folder, with a safety copy. For a program you add it holds the names you gave it, the location of its file (and of the shortcut, if you chose one), and what Luna uses to recognise it again: publisher, product name, file size and time, and for an unsigned program a fingerprint of the file. Luna checks signatures with Windows on your PC, without going online. The list is not sent to the AI model or to any server. A program name that you type in a message travels with that message, like any other text. When you choose a file in the Windows file window, Windows may remember it in its own Recent items and last-used folder; Luna cannot prevent that.
 
 In **Local** mode, AI processing runs on your PC. Luna Engine only accepts connections from your own computer (`127.0.0.1`).
 
-Luna keeps a few technical log files on your PC to help solve problems. Some of them may contain parts of your messages. They are never sent anywhere automatically. The activity log, one of these files, records which tools ran: for opening a file it keeps only the file's name and type, never its folder, and for starting a program only the program's name from the fixed list. The diagnostic report does not include it.
+Luna keeps a few technical log files on your PC to help solve problems. Some of them may contain parts of your messages. They are never sent anywhere automatically. The activity log, one of these files, records which tools ran: for opening a file it keeps only the file's name and type, never its folder, and for starting a program only an internal code: for the four Windows programs it is a fixed short code, and for a program you added it is a random code, never its name or folder. The diagnostic report does not include it.
 
 ### 2. What is sent to a cloud AI provider, and when
 
@@ -44,7 +46,7 @@ What is sent: your message and the conversation context needed to answer it. Mem
 
 In an ordinary message that goes to a cloud provider, Luna also sends its own instructions to the model, the current date and time with your time difference from UTC (not the name of your time zone), and a list of Luna's tools with a short description of each, including the tools that open a file or start a program if you turned them on, so that the model can ask to use one. What you type is sent as written, including any file path in it.
 
-Only after you allow tools for that conversation does Luna also send the names of the folders you allowed outside your workspace (names only, not their paths), and each tool request with its result. A request holds what the model wrote, as written, including any file name or path. The result of opening a file is the file's name without its folder, the result of starting a program is its name from the fixed list, and a refusal is a short reason: none of these holds a path. The results of other tools, such as searching your files outside the workspace, can hold full paths.
+Only after you allow tools for that conversation does Luna also send the names of the folders you allowed outside your workspace (names only, not their paths), and each tool request with its result. A request holds what the model wrote, as written, including any file name or path. The result of opening a file is the file's name without its folder, the result of starting a program says only that it started, and a refusal is a short reason: none of these holds a path. The results of other tools, such as searching your files outside the workspace, can hold full paths.
 
 A request to open a file or start a program can come from the cloud model. Luna still asks you each time, and nothing opens or starts without your Yes. Quick Ask, messages sent with pictures, and the 🧠 and 🔎 buttons use no tools and send none of these tool details.
 
@@ -126,7 +128,7 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 ## العربية
 
-**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 7 ديسمبر 2026
+**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 13 ديسمبر 2026
 
 ### باختصار
 
@@ -138,18 +140,20 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 | البيانات | المكان |
 |---|---|
-| المحادثات، والذكريات، ومعلومات «عنك»، ومخزن المعرفة (`luna_data.db`)، والإعدادات، والسجلات، وسجل صغير بنسخة هذه الوثائق التي وافقت عليها (تواريخ النسخ، ويوم الموافقة، وإصدار لونا) | `%LOCALAPPDATA%\EinMM\LunaAI\data` |
+| المحادثات، والذكريات، ومعلومات «عنك»، ومخزن المعرفة (`luna_data.db`)، والإعدادات، وقائمة برامجك، والسجلات، وسجل صغير بنسخة هذه الوثائق التي وافقت عليها (تواريخ النسخ، ويوم الموافقة، وإصدار لونا) | `%LOCALAPPDATA%\EinMM\LunaAI\data` |
 | محرّك لونا ونماذج الذكاء الاصطناعي التي تنزّلها | `%LOCALAPPDATA%\EinMM\LunaAI` |
 | ملفات مجلد العمل | `Documents\Luna Workspace` أو المجلد الذي تختاره |
 | مفاتيح API للخدمات السحابية ومفاتيح البحث في الويب | مدير بيانات الاعتماد في Windows (ولا تُكتب في أي ملف) |
 
 لا تقرأ لونا الملفات أو تعدّلها **إلا في المجلدات التي تسمح بها**، وبالصلاحية التي تحددها لكل مجلد (قراءة فقط أو وصول كامل)، وتطلب تأكيدك قبل كل عملية على الملفات.
 
-وتستطيع لونا أيضًا، إذا فعّلتَ كل قدرة من الإعدادات، فتح مستند أو صورة بالتطبيق الذي اختاره Windows لنوع ذلك الملف (ولا تفتح إلا ملفًا في مساحة العمل أو في مجلد سمحتَ به)، أو تشغيل أحد أربعة برامج من Windows: المفكرة والآلة الحاسبة والرسام وأداة القطع. وكلتا القدرتين مغلقتان حتى تفعّلهما، وتسألك لونا قبل كل استخدام. ولا تقرأ لونا الملف الذي تفتحه، ولا تراقب البرنامج الذي تشغّله: كل ما تعرفه هو هل بدأ أم لا. وتبحث لونا عن هذه البرامج الأربعة فقط، ولا تعرض قائمة بالبرامج المثبّتة على جهازك. وبعد أن تسلّم لونا الملف أو البرنامج إلى Windows يتولى Windows والتطبيق أمره، ولا تستطيع لونا استرجاعه.
+وتستطيع لونا أيضًا، إذا فُعِّلت كل قدرة من الإعدادات، فتح مستند أو صورة بالتطبيق الذي اختاره Windows لنوع ذلك الملف (ولا تفتح إلا ملفًا في مساحة العمل أو في مجلد مسموح به)، أو تشغيل برنامج من قائمة برامجك. وتبدأ القائمة بأربعة برامج من Windows (المفكرة والآلة الحاسبة والرسام وأداة القطع)، ويمكن إزالة أي منها وإضافة برامج تختارها بنفسك. وكلتا القدرتين مغلقتان حتى تفعّلهما، وتسألك لونا قبل كل استخدام. ولا تقرأ لونا الملف الذي تفتحه، ولا تراقب البرنامج الذي تشغّله: كل ما تعرفه هو هل بدأ أم لا. ولا تمرّر إلى البرنامج أي ملف ولا أي خيار. ولا تبحث لونا في جهازك عن البرامج، ولا تعرض قائمة بالبرامج المثبّتة على جهازك. وبعد أن تسلّم لونا الملف أو البرنامج إلى Windows يتولى Windows والتطبيق أمره، ولا تستطيع لونا استرجاعه.
+
+تبقى قائمة برامجك على جهازك، في مجلد بيانات لونا، مع نسخة احتياطية. وهي تحفظ للبرنامج المضاف: الأسماء المعطاة له، وموضع ملفه (وموضع الاختصار إن اختير اختصار)، وما تتعرف به لونا عليه من جديد: الناشر واسم المنتج وحجم الملف وتاريخه، وبصمة الملف إن كان البرنامج غير موقَّع. وتتحقق لونا من التوقيع بوساطة Windows على جهازك، دون اتصال بالإنترنت. ولا تُرسل القائمة إلى نموذج الذكاء الاصطناعي ولا إلى أي خادم. أما اسم البرنامج الذي يُكتب في رسالة فيُرسل مع الرسالة كأي نص آخر. وعند اختيار ملف في نافذة الملفات في Windows قد يحتفظ Windows به في «العناصر الأخيرة» وفي آخر مجلد استُخدم، ولا تستطيع لونا منع ذلك.
 
 في الوضع **المحلي** تتم المعالجة على جهازك، ولا يقبل محرّك لونا الاتصال إلا من جهازك نفسه (`127.0.0.1`).
 
-تحتفظ لونا ببعض السجلات التقنية على جهازك للمساعدة في حل المشكلات، وقد يحتوي بعضها على أجزاء من رسائلك. ولا تُرسل هذه السجلات إلى أي جهة تلقائيًا. ويسجّل سجل النشاط، وهو أحد هذه الملفات، الأدوات التي شُغّلت: فعند فتح ملف لا يحفظ إلا اسمه ونوعه دون مجلده، وعند تشغيل برنامج لا يحفظ إلا اسمه من القائمة الثابتة. ولا يتضمنه تقرير التشخيص.
+تحتفظ لونا ببعض السجلات التقنية على جهازك للمساعدة في حل المشكلات، وقد يحتوي بعضها على أجزاء من رسائلك. ولا تُرسل هذه السجلات إلى أي جهة تلقائيًا. ويسجّل سجل النشاط، وهو أحد هذه الملفات، الأدوات التي شُغّلت: فعند فتح ملف لا يحفظ إلا اسمه ونوعه دون مجلده، وعند تشغيل برنامج لا يحفظ إلا رمزًا داخليًا: للبرامج الأربعة من Windows رمز ثابت قصير، وللبرنامج المضاف رمز عشوائي، ولا يكون الرمز اسم البرنامج ولا مجلده أبدًا. ولا يتضمنه تقرير التشخيص.
 
 ### 2. ما يُرسل إلى مزوّد الذكاء الاصطناعي السحابي، ومتى
 
@@ -163,7 +167,7 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 وفي الرسالة العادية التي تذهب إلى مزوّد سحابي ترسل لونا أيضًا تعليماتها الخاصة إلى النموذج، والتاريخ والوقت الحاليين مع فرق توقيتك عن UTC (دون اسم منطقتك الزمنية)، وقائمة بأدوات لونا مع وصف قصير لكل أداة، ومنها أداتا فتح ملف وتشغيل برنامج إن فعّلتَهما، ليستطيع النموذج طلب استخدام إحداها. وما تكتبه أنت يُرسل كما هو، بما فيه أي مسار ملف.
 
-ولا تُرسل أسماء المجلدات التي سمحتَ بها خارج مساحة العمل (الأسماء فقط دون مساراتها)، ولا طلبات الأدوات ونتائجها، إلا بعد أن تسمح بالأدوات في تلك المحادثة. ويحوي الطلب ما كتبه النموذج كما هو، بما فيه أي اسم ملف أو مسار. ونتيجة فتح الملف هي اسمه دون مجلده، ونتيجة تشغيل البرنامج هي اسمه من القائمة الثابتة، والرفض يأتي بسبب قصير، ولا تحوي أي منها مسارًا. أما نتائج أدوات أخرى، مثل البحث في ملفاتك خارج مساحة العمل، فقد تحوي مسارات كاملة.
+ولا تُرسل أسماء المجلدات التي سمحتَ بها خارج مساحة العمل (الأسماء فقط دون مساراتها)، ولا طلبات الأدوات ونتائجها، إلا بعد أن تسمح بالأدوات في تلك المحادثة. ويحوي الطلب ما كتبه النموذج كما هو، بما فيه أي اسم ملف أو مسار. ونتيجة فتح الملف هي اسمه دون مجلده، ونتيجة تشغيل البرنامج تقول فقط إنه بدأ، والرفض يأتي بسبب قصير، ولا تحوي أي منها مسارًا. أما نتائج أدوات أخرى، مثل البحث في ملفاتك خارج مساحة العمل، فقد تحوي مسارات كاملة.
 
 وقد يأتي طلب فتح ملف أو تشغيل برنامج من النموذج السحابي، وتسألك لونا عنه في كل مرة، ولا يُفتح شيء ولا يبدأ برنامج دون موافقتك. أما السؤال السريع، والرسائل المرسلة مع صور، وزرّا 🧠 و🔎، فلا تستخدم أدوات ولا ترسل شيئًا من تفاصيل الأدوات هذه.
 

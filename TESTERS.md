@@ -1,6 +1,6 @@
 # Luna — Beta Tester Guide
 
-> **Beta 0.3** · Windows 11 recommended · Windows 10: not officially supported (cloud AI works) · [العربية](TESTERS.ar.md)
+> **Beta 0.3.4** · Recommended: Windows 11 (64-bit) · Not tested on Windows 10 · [العربية](TESTERS.ar.md)
 
 Thank you for helping test Luna! Luna is a desktop AI assistant for Windows that runs **locally on your PC** unless you choose a cloud model, with optional cloud models (OpenAI / Google Gemini) and optional web search, using your own API keys.
 
@@ -30,7 +30,7 @@ This is an **early Beta**. Things will break — that is exactly why you are her
 
 ## 2. Installing Luna
 
-1. Download the latest installer from **[Releases](https://github.com/EinMM/lunaicore/releases)**.
+1. Download [LunaSetup-0.3.4.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.4/LunaSetup-0.3.4.exe). SHA-256: `d3ed30f567625267423c51637812539191fcde3d6d10cc3bd74d6dd413efb99c`.
 2. Run it and accept the Terms of Use and Privacy Policy pages. Luna installs **per user** (no administrator rights needed) into:
    `%LOCALAPPDATA%\Programs\Luna`
 3. Start Luna and follow the **welcome / setup screen**.
@@ -66,9 +66,9 @@ You don't have to do everything. Pick what you can, but **sections A and B matte
 - [ ] Try to add a forbidden location (e.g. your whole user folder `C:\Users\<you>`, a drive root like `C:\`, or a system folder). Luna should **refuse**.
 - [ ] Ask Luna to delete a file. It should go to the **Recycle Bin**, not be deleted permanently.
 - [ ] Attach a file from a folder you did **not** allow (for example Downloads). Luna should copy it into the Attachments folder of your workspace and read the copy; the original must stay unchanged.
-- [ ] After a fresh install, open **Settings → Files & access**: **Let Luna open files** and **Let Luna open programs from a fixed list** must both be off.
+- [ ] After a fresh install, verify **Let Luna open files** under **Settings → Files & access** and **Let Luna open programs** under **Settings → Programs and permissions** are both off.
 - [ ] Turn on **Let Luna open files** and ask Luna to open a document from your test folder. She must **ask you each time**, naming the file and the app. Answer No once, then Yes.
-- [ ] Turn on **Let Luna open programs from a fixed list** and ask Luna to open Notepad (or Calculator, Paint, Snipping Tool). She must ask each time. A program that is not on the list must be refused.
+- [ ] Turn on **Let Luna open programs**, add a program to your list, and ask Luna to open it. She must ask each time. A program outside the list must be refused.
 - [ ] While Luna works with tools, find her icon in the notification area: it says "Luna · working…" and its menu has **Stop Luna**. Choose it: the turn ends.
 
 ### D. Cloud & Hybrid (only if you have your own API key)

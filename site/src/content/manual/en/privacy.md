@@ -3,7 +3,7 @@ title: "Privacy"
 description: "Where your data is, what Luna checks before anything goes to the cloud, and where to read the full policy."
 order: 13
 group: "privacy"
-verifiedFor: "0.3.3"
+verifiedFor: "0.3.4"
 ---
 ## Where is my data?
 
@@ -21,6 +21,8 @@ Quick Ask over the cloud sends only the question you type, as text, with no atta
 
 💡 Tip: for health, money or family matters, make the conversation private 🔒 before you start.
 
+Your program list stays on this PC and is not sent to the AI model.
+
 ## Attached files
 
 A file you attach from another folder is copied into Luna's workspace on this computer. In a message sent to the cloud AI, an attachment appears as its file name only, never its folder and never the folder it was copied from. The content of a file goes to the cloud only if you allowed file tools for that conversation and Luna reads the file (see What leaves my computer?). The folder each copy came from is kept in a small index file beside the copies, on your computer, and is shown only as the tooltip of your sent message.
@@ -33,7 +35,7 @@ Before a cloud send, Luna checks your message for things like passwords, PINs, v
 
 ## Logs
 
-The activity log records which tools ran (for a file Luna opened, only its name and type; for a program she started, only its name from the list). The model error log keeps replies Luna could not understand, to help solve problems. Both stay on your computer and are never uploaded.
+The activity log records which tools ran (for a file Luna opened, only its name and type; for a program she started, only an internal code). The model error log keeps replies Luna could not understand, to help solve problems. Both stay on your computer and are never uploaded.
 
 ## Your API key
 

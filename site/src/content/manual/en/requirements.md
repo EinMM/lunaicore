@@ -9,7 +9,7 @@ Luna itself is light, with a {{sizeMB}} MB installer. The numbers below are for 
 
 ## Operating system
 
-Windows 11 is recommended. The installer allows Windows 10, but it is not officially supported. Luna is for 64-bit Windows.
+Recommended operating system: Windows 11 (64-bit).
 
 ## Graphics card
 

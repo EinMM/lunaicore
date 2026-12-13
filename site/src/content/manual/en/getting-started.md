@@ -3,7 +3,7 @@ title: "Getting started"
 description: "Luna is a desktop assistant. She chats with you and, when you ask, works with files in her workspace and in folders you allow."
 order: 3
 group: "start"
-verifiedFor: "0.3.3"
+verifiedFor: "0.3.4"
 ---
 ## What is Luna?
 
@@ -20,7 +20,7 @@ Luna is a desktop assistant. She chats with you and, when you ask, works with fi
 - Questions and writing help.
 - File tasks: "List the files in my workspace", "Find a file named report", "Create a file named notes.txt containing: …".
 - Reading Word, Excel and PDF files as text. For scanned PDF pages, the PDF review window and Quick Ask use Windows text recognition (OCR) when it is installed. Pictures are attached to a message instead.
-- Opening a document or a picture, or starting Notepad, Calculator, Paint or Snipping Tool. Both are off until you turn them on in Settings → Files & access; Luna asks before each use.
+- Starting a program from your program list or opening a document or picture, after you enable the relevant setting and confirm each use.
 - "Remember that …" to save a short memory.
 - Questions about Luna herself: Luna answers from the user guide. To be sure the answer comes from the guide only, start your message with /help, for example: /help What is speed mode?
 
