@@ -15,7 +15,7 @@ No. Cloud processing is optional and under your control. See [Cloud AI](/docs/de
 
 ## Does Luna work on Windows 10?
 
-Luna Beta 0.3.4 has not been tested on Windows 10.
+Luna Beta 0.3.5 has not been tested on Windows 10.
 
 ## Why does Windows show a SmartScreen warning?
 
