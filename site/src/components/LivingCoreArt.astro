@@ -1,0 +1,71 @@
+---
+interface Props { prefix: string }
+const { prefix } = Astro.props;
+const ref = (name: string) => "url(#" + prefix + "-" + name + ")";
+const id = (name: string) => prefix + "-" + name;
+---
+<svg class="core-art" viewBox="0 0 600 555" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id={id("ambient")}>
+      <stop stop-color="#8b5cf6" stop-opacity=".3"/><stop offset=".58" stop-color="#8b5cf6" stop-opacity=".1"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id={id("glass")} cx=".38" cy=".31" r=".7">
+      <stop stop-color="#c4b5fd" stop-opacity=".09"/><stop offset=".61" stop-color="#211c31" stop-opacity=".48"/><stop offset=".88" stop-color="#8b5cf6" stop-opacity=".15"/><stop offset="1" stop-color="#c4b5fd" stop-opacity=".27"/>
+    </radialGradient>
+    <linearGradient id={id("rim")} x2=".87" y2="1">
+      <stop stop-color="#f5f3ff" stop-opacity=".92"/><stop offset=".28" stop-color="#c4b5fd" stop-opacity=".48"/><stop offset=".64" stop-color="#8b5cf6" stop-opacity=".18"/><stop offset="1" stop-color="#c4b5fd" stop-opacity=".76"/>
+    </linearGradient>
+    <radialGradient id={id("energy")} cx=".51" cy=".5">
+      <stop stop-color="#c4b5fd" stop-opacity=".75"/><stop offset=".2" stop-color="#8b5cf6" stop-opacity=".57"/><stop offset=".58" stop-color="#8b5cf6" stop-opacity=".18"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id={id("nucleus")} cx=".39" cy=".34">
+      <stop stop-color="#f5f3ff"/><stop offset=".29" stop-color="#f5f3ff" stop-opacity=".98"/><stop offset=".62" stop-color="#c4b5fd" stop-opacity=".84"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id={id("reflection")}>
+      <stop stop-color="#f5f3ff" stop-opacity=".66"/><stop offset=".31" stop-color="#c4b5fd" stop-opacity=".29"/><stop offset="1" stop-color="#c4b5fd" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id={id("glint")} x2="1" y2="1">
+      <stop stop-color="#f5f3ff" stop-opacity="0"/><stop offset=".42" stop-color="#f5f3ff" stop-opacity=".8"/><stop offset="1" stop-color="#c4b5fd" stop-opacity="0"/>
+    </linearGradient>
+    <mask id={id("reflection-mask")} maskUnits="userSpaceOnUse" x="126" y="103" width="328" height="328">
+      <circle cx="290" cy="267" r="156" fill="#777" stroke="white" stroke-width="4"/>
+    </mask>
+  </defs>
+
+  <ellipse data-layer="ambient" cx="293" cy="270" rx="281" ry="263" fill={ref("ambient")}/>
+  <ellipse cx="290" cy="445" rx="135" ry="24" fill={ref("ambient")}/>
+  <g data-layer="orbit" fill="none" stroke="#c4b5fd">
+    <ellipse cx="290" cy="267" rx="239" ry="97" transform="rotate(-17 290 267)" stroke-opacity=".22"/>
+    <ellipse cx="290" cy="267" rx="211" ry="148" transform="rotate(29 290 267)" stroke-opacity=".14" stroke-dasharray="2 7"/>
+    <ellipse cx="290" cy="267" rx="245" ry="182" transform="rotate(-17 290 267)" stroke-opacity=".075"/>
+  </g>
+  <g class="connections" fill="none">
+    <path data-line="desktop" d="M386 164c62-28 111-55 178-55h15"/>
+    <path data-line="connected" d="M430 261c50 2 82 3 149 3"/>
+    <path data-line="future" d="M401 361c56 24 97 59 178 59"/>
+    <circle class="end" data-dot="desktop" cx="579" cy="109" r="5"/>
+    <circle class="end" data-dot="connected" cx="579" cy="264" r="4"/>
+    <circle class="end" data-dot="future" cx="579" cy="420" r="4"/>
+  </g>
+  <circle data-layer="shell" cx="290" cy="267" r="156" fill={ref("glass")} stroke={ref("rim")} stroke-width="1.7"/>
+  <circle cx="290" cy="267" r="150" fill="none" stroke="#c4b5fd" stroke-opacity=".16"/>
+  <g data-layer="energy">
+    <circle cx="290" cy="267" r="98" fill="none" stroke="#c4b5fd" stroke-opacity=".17"/>
+    <ellipse cx="290" cy="267" rx="116" ry="52" transform="rotate(-24 290 267)" fill="none" stroke="#c4b5fd" stroke-opacity=".19"/>
+  </g>
+  <g class="energy">
+    <circle cx="290" cy="267" r="147" fill={ref("energy")}/>
+    <circle cx="290" cy="267" r="54" fill={ref("nucleus")}/>
+  </g>
+  <g data-layer="nucleus">
+    <circle cx="290" cy="267" r="63" fill="none" stroke="#c4b5fd" stroke-opacity=".38" stroke-dasharray="2 8"/>
+    <circle cx="290" cy="267" r="14" fill="#f5f3ff" fill-opacity=".94"/>
+  </g>
+  <g data-layer="reflection" mask={ref("reflection-mask")}>
+    <ellipse class="reflection" cx="290" cy="226" rx="156" ry="103" fill={ref("reflection")}/>
+  </g>
+  <path d="M166 236a128 128 0 0 1 121-95m126 151a125 125 0 0 1-111 100" fill="none" stroke={ref("glint")} stroke-width="2" stroke-linecap="round"/>
+  <path d="M121 325c90 32 290-24 375-101" fill="none" stroke="#c4b5fd" stroke-opacity=".23" stroke-width="1"/>
+  <g fill="#c4b5fd"><circle cx="120" cy="325" r="3" opacity=".65"/><circle cx="498" cy="224" r="3" opacity=".6"/><circle cx="122" cy="142" r="2.2" opacity=".35"/></g>
+</svg>
+

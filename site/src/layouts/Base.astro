@@ -4,6 +4,10 @@
 import css from "../styles/site.css?raw";
 import js from "../scripts/site.js?raw";
 import Head from "../components/Head.astro";
+import navStyles from "../styles/lunar-navigation.css?raw";
+import navScript from "../scripts/lunar-navigation.js?raw";
+import footerStyles from "../styles/orbital-footer.css?raw";
+import footerWordmark from "../styles/orbital-wordmark.css?raw";
 import { entity } from "../data/entity";
 
 const { meta, lang, dir, bodyDir, assetPrefix = "", noindex = false } = Astro.props;
@@ -20,11 +24,12 @@ const styles = css.replaceAll('url("assets/', `url("${assetPrefix}assets/`);
   og={{ title: meta.ogTitle, description: meta.ogDescription, url: meta.ogUrl, locale: meta.ogLocale, imageAlt: meta.ogImageAlt }}
   noindex={noindex}
   iconPrefix={assetPrefix}
-  styles={styles}
+  styles={styles + "\n" + navStyles + "\n" + footerStyles + (lang === "ar" ? footerWordmark : "")}
 />
 <body dir={bodyDir}>
 <slot />
 
   <script is:inline set:html={js}></script>
+  <script is:inline set:html={navScript}></script>
 </body>
 </html>

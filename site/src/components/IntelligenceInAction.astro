@@ -1,0 +1,158 @@
+---
+import ReviewImage from "./ReviewImage.astro";
+
+interface Props { lang: "en" | "ar" }
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const features = [
+  { id: "vision", icon: "search", en: ["Vision", "See more in a photograph.", "Ask Luna to review the highlights, shadows, and textures in an image. In this wildlife example, Luna describes how light and shadow bring out detail in the scales.", "Luna’s Vision conversation with a wildlife photograph and a critique of the lighting and shadows."], ar: ["الرؤية", "اكتشف تفاصيل أكثر في صورك.", "اطلب من لونا تحليل الإضاءة والظلال والملمس في الصورة. في هذا المثال من الحياة البرية، تصف لونا كيف يُبرِز الضوء والظل تفاصيل الحراشف.", "محادثة لونا لتحليل صورة لحيوان بري، مع ملاحظات عن الإضاءة والظلال."] },
+  { id: "files", icon: "folder", en: ["Files", "Organize a project with your approval.", "Ask Luna to create a project folder in your workspace and review the operation before confirming.", "Luna’s confirmation dialog for creating a folder inside Luna Workspace."], ar: ["الملفات", "نظّم ملفات مشروعك بموافقتك.", "اطلب من لونا إنشاء مجلد للمشروع داخل مساحة عملك، وراجع العملية قبل تأكيدها.", "نافذة لونا لتأكيد إنشاء مجلد داخل مساحة العمل."] },
+  { id: "knowledge", icon: "documents", en: ["Personal Knowledge", "Find answers in your documents.", "Ask about a project and see which indexed documents Luna names as sources.", "Luna answers a question about Project Aurora and names the source documents for the date and budget figures."], ar: ["المعرفة الشخصية", "اعثر على الإجابات في مستنداتك.", "اسأل عن مشروعك واطّلع على المستندات المفهرسة التي تذكرها لونا كمصادر.", "لونا تجيب عن مشروع Aurora وتذكر المستندات التي استندت إليها لتحديد التاريخ ومبالغ الميزانية."] },
+  { id: "memory", icon: "memory", en: ["Memory", "Choose what Luna remembers.", "Ask Luna to remember a preference, then review what it proposes to save on this computer.", "Luna asks for confirmation before saving a report-format preference to memory."], ar: ["الذاكرة", "اختر ما تتذكّره لونا.", "اطلب من لونا تذكّر أحد تفضيلاتك، ثم راجع ما تقترح حفظه على هذا الجهاز.", "لونا تطلب تأكيد حفظ تفضيل يتعلق بتنسيق التقارير في الذاكرة."] },
+];
+const cards = [
+  { id: "engine", icon: "computer", en: ["Local AI Engine", "Run a compatible AI model on your Windows PC."], ar: ["محرك ذكاء محلي", "شغّل نموذج ذكاء اصطناعي متوافقًا على جهازك بنظام Windows."] },
+  { id: "web", icon: "globe", en: ["Web Intelligence", "Ask Luna to read a page you share or search using a service you configure."], ar: ["ذكاء الويب", "اطلب من لونا قراءة صفحة تشارك رابطها أو البحث عبر خدمة تضبطها."] },
+  { id: "language", icon: "languages", en: ["Native Bilingual", "English and Arabic, naturally.", "We plan to support more languages, guided by our community."], ar: ["دعم أصيل للغتين", "العربية والإنجليزية بتجربة طبيعية.", "نخطط لدعم لغات إضافية وفقًا لاحتياجات مجتمعنا."] },
+  { id: "key", icon: "settings", en: ["Bring Your Own Key", "Connect a supported cloud provider using your own API key."], ar: ["استخدم مفتاحك الخاص", "اربط مزوّدًا سحابيًا مدعومًا باستخدام مفتاح API الخاص بك."] },
+  { id: "offline", icon: "shield", en: ["Offline Intelligence", "Keep chatting offline after setting up a compatible model and selecting local mode. Cloud and web features require internet."], ar: ["ذكاء دون اتصال", "واصل المحادثة دون إنترنت بعد إعداد نموذج متوافق واختيار الوضع المحلي. تتطلّب ميزات السحابة والويب اتصالًا بالإنترنت."] },
+];
+const sectionLabel = ar ? "الذكاء في العمل" : "Intelligence in Action";
+const bentoLabel = ar ? "إمكانات لونا" : "Luna capabilities";
+const iconStyle = (icon: string) => "--ia-icon:url('/assets/icons/" + icon + ".svg')";
+---
+<section class="lunar-fusion intelligence" data-intelligence id="capabilities" aria-labelledby="ia-heading">
+  <div class="lf-container ia-container">
+    <p class="ia-eyebrow">{sectionLabel}</p>
+    <h2 class="lf-heading" id="ia-heading">{ar ? "ذكاء يتجاوز حدود المحادثة." : "Intelligence beyond conversation."}</h2>
+    <div class="ia-tabs" role="tablist" aria-label={sectionLabel} hidden>
+      {features.map(({ id, icon, [lang]: [title] }, index) => (
+        <button type="button" role="tab" id={"ia-tab-" + id} aria-controls={"ia-panel-" + id} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>
+          <span class="ia-icon" style={iconStyle(icon)} aria-hidden="true"></span>{title}
+        </button>
+      ))}
+    </div>
+    <div class="ia-panels">
+      {features.map(({ id, icon, [lang]: [title, headline, description, alt] }, index) => (
+        <section class="ia-panel" id={"ia-panel-" + id} data-ia-panel>
+          <div class="ia-description">
+            <p class="ia-feature"><span class="ia-icon" style={iconStyle(icon)} aria-hidden="true"></span>{title}</p>
+            <h3 class="lf-subheading">{headline}</h3>
+            <p class="ia-description-text">{description}</p>
+          </div>
+          <div class="ia-visual">
+            <ReviewImage {lang} defer={index !== 0} frames={[{ src:"/assets/screenshots/luna-showcase-" + id + "-" + lang + ".webp", width:1920, height:1032, alt }]} />
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <section class="ia-bento" aria-label={bentoLabel} data-ia-bento>
+      {cards.map(({ id, icon, [lang]: [title, description, note] }) => (
+        <article class:list={["ia-card", "ia-card--" + id]}>
+          <span class="ia-icon" style={iconStyle(icon)} aria-hidden="true"></span>
+          {id === "engine" && <div class="ia-engine-art" aria-hidden="true"><span></span></div>}
+          <h3>{title}</h3>
+          <p>{description}</p>
+          {note && <p class="ia-note">{note}</p>}
+        </article>
+      ))}
+    </section>
+  </div>
+</section>
+
+<script is:inline>
+  // Classic inline script on purpose: the compact layout must exist before first paint
+  // and before the browser resolves a #fragment. Plain JS only (is:inline skips TypeScript).
+  (() => {
+    for (const showcase of document.querySelectorAll("[data-intelligence]")) {
+      const list = showcase.querySelector("[role=tablist]");
+      const tabs = [...list?.querySelectorAll("[role=tab]") ?? []];
+      const panels = [...showcase.querySelectorAll("[data-ia-panel]")];
+      if (!list || tabs.length !== panels.length) continue;
+      const select = (index) => {
+        tabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.tabIndex = selected ? 0 : -1;
+          tab.setAttribute("aria-selected", String(selected));
+          const panel = panels[i];
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("aria-labelledby", tab.id);
+          panel.tabIndex = selected ? 0 : -1;
+          panel.hidden = panel.inert = !selected;
+          if (!selected) return;
+          for (const image of panel.querySelectorAll("img[data-review-src]")) {
+            image.src = image.dataset.reviewSrc;
+            image.removeAttribute("data-review-src");
+          }
+        });
+      };
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => select(index));
+        tab.addEventListener("keydown", (event) => {
+          const next = getComputedStyle(showcase).direction === "rtl" ? -1 : 1;
+          const target = { ArrowLeft: index - next, ArrowRight: index + next, Home: 0, End: tabs.length - 1 }[event.key];
+          if (target === void 0) return;
+          event.preventDefault();
+          const destination = (target + tabs.length) % tabs.length;
+          select(destination);
+          tabs[destination].focus();
+        });
+      });
+      select(0);
+      showcase.dataset.ready = "";
+      list.hidden = false;
+    }
+  })();
+</script>
+<script is:inline>
+  // Separate on purpose: if the controller above failed, still show every screenshot.
+  for (const showcase of document.querySelectorAll("[data-intelligence]:not([data-ready])")) {
+    for (const image of showcase.querySelectorAll("img[data-review-src]")) {
+      image.src = image.dataset.reviewSrc;
+      image.removeAttribute("data-review-src");
+    }
+  }
+</script>
+
+<style>
+  .intelligence { scroll-margin-block-start: 88px; padding-block: var(--lf-space-section); background: radial-gradient(ellipse at 85% 28%, #211936 0%, transparent 49%), var(--lf-midnight); }
+  .ia-container { max-inline-size: 85rem; }
+  .ia-eyebrow { margin: 0 0 .55rem; color: var(--lf-lunar-glow); font-weight: 700; font-size: var(--lf-supporting); }
+  .ia-tabs:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .35rem; margin-block: clamp(1.5rem, 3vw, 2.6rem) var(--lf-gap); border-block-end: 1px solid var(--lf-border); }
+  .ia-tabs button { display: flex; align-items: center; justify-content: center; gap: .55rem; min-block-size: 48px; padding: .5rem .35rem; font: 700 var(--lf-supporting)/1.35 var(--lf-font); color: var(--lf-secondary); border: 0; border-block-end: 3px solid transparent; background: transparent; cursor: pointer; transition: background-color 200ms, color 200ms; }
+  .ia-tabs button:hover { background: var(--lf-hover); }
+  .ia-tabs button[aria-selected="true"] { background: #8b5cf61a; color: var(--lf-moonlight); border-block-end-color: var(--lf-lunar-glow); }
+  .ia-icon { display: inline-block; flex: 0 0 auto; inline-size: 1.15rem; block-size: 1.15rem; background: currentColor; mask: var(--ia-icon) center / contain no-repeat; }
+  .ia-panel { min-inline-size: 0; display: grid; grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); gap: var(--lf-gap); align-items: center; padding: clamp(1rem, 3.3vw, 3rem); border: 1px solid var(--lf-border); border-radius: var(--lf-radius-panel); background: radial-gradient(ellipse at 75% 20%, #312447 0%, transparent 58%), var(--lf-void); }
+  .ia-panel + .ia-panel { margin-block-start: var(--lf-gap); }
+  [data-ready] .ia-panels { display: grid; }
+  [data-ready] .ia-panel { grid-area: 1 / 1; margin: 0; }
+  [data-ready] .ia-panel[hidden] { display: grid !important; visibility: hidden; opacity: 0; }
+  [data-ready] .ia-panel:not([hidden]) .ia-description { animation: ia-enter 210ms var(--lf-motion-ease); }
+  .ia-feature { display: flex; align-items: center; gap: .55rem; margin: 0 0 .7rem; font-size: var(--lf-supporting); font-weight: 700; color: var(--lf-lunar-glow); }
+  .ia-description-text { color: var(--lf-secondary); max-inline-size: 42ch; margin: .8rem 0 0; }
+  .ia-visual { min-inline-size: 0; min-block-size: 100%; display: grid; align-content: center; }
+  .ia-visual :global(.frames) { aspect-ratio: 1920 / 1032; }
+  .ia-visual :global(.frames img) { box-shadow: var(--lf-shadow); border: 1px solid var(--lf-border); box-sizing: border-box; }
+  .ia-bento { background: transparent; display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: var(--lf-gap); margin-block-start: clamp(1.5rem,4vw,3.5rem); }
+  .ia-card { position: relative; isolation: isolate; overflow: hidden; grid-column: span 3; min-inline-size: 0; padding: clamp(1.1rem, 2.6vw, 2.1rem); border: 1px solid var(--lf-border); border-radius: var(--lf-radius-panel); background: var(--lf-surface); }
+  .ia-card .ia-icon { color: var(--lf-lunar-glow); margin-block-end: .55rem; inline-size: 1.4rem; block-size: 1.4rem; }
+  .ia-card h3 { margin: 0 0 .45rem; }
+  .ia-card p { margin: 0; color: var(--lf-secondary); }
+  .ia-card .ia-note { margin-block-start: .55rem; font-size: var(--lf-supporting); color: var(--lf-muted); }
+  .ia-card--engine { grid-column: span 6; grid-row: span 2; min-block-size: 18rem; display: grid; align-content: end; background: radial-gradient(ellipse at 70% 24%, #392955, transparent 64%), var(--lf-surface); }
+  .ia-card--offline { grid-column: span 3; }
+  .ia-engine-art { position: absolute; z-index: -1; inset-block-start: 1rem; inset-inline-end: clamp(1rem, 5vw, 4rem); inline-size: clamp(5rem, 15vw, 11rem); aspect-ratio: 1; display: grid; place-items: center; border-radius: 26%; border: 1px solid #8b5cf664; transform: rotate(16deg); box-shadow: inset 0 0 18px #8b5cf626, 0 0 30px #8b5cf622; }
+  .ia-engine-art span { inline-size: 68%; aspect-ratio: 1; border-radius: 24%; border: 1px solid #c4b5fd60; background: repeating-linear-gradient(90deg, transparent 0 11px, #8b5cf629 11px 12px), repeating-linear-gradient(0deg, transparent 0 11px, #8b5cf629 11px 12px), #312447; }
+  @keyframes ia-enter { from { opacity: .8; transform: translateY(4px); } }
+  @media (max-width: 960px) {
+    .ia-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ia-card, .ia-card--offline { grid-column: auto; }
+    .ia-card--engine { grid-column: 1 / -1; grid-row: auto; min-block-size: 10rem; }
+  }
+  @media (max-width: 700px) { .ia-panel { grid-template-columns: minmax(0,1fr); align-content: start; } .ia-visual { min-block-size: auto; } .ia-tabs:not([hidden]) { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 540px) { .ia-bento { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .ia-tabs button { transition: none; } [data-ready] .ia-panel:not([hidden]) .ia-description { animation: none; } }
+</style>
+

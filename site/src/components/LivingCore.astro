@@ -1,0 +1,225 @@
+---
+import LivingCoreArt from "./LivingCoreArt.astro";
+import { routes } from "../data/routes";
+interface Props { lang: "en" | "ar" }
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const product = "Luna AI Desktop Assistant";
+const ids = ["desktop", "connected", "future"] as const;
+const copy = {
+  en: {
+    heading: "One core. Endless possibilities.",
+    subtitle: "A shared foundation for an evolving ecosystem of intelligent experiences.",
+    lead: ["Starting with ", ", we're building toward a future where intelligence extends beyond a single application."],
+    controls: "Living Core views",
+    unified: "Unified Core",
+    pause: "Pause pulse",
+    resume: "Resume pulse",
+    reduced: "Motion reduced",
+    link: "Explore Desktop Assistant",
+    overview: "A shared foundation for today’s Windows assistant and future possibilities.",
+    items: [
+      [product, "Available now", "Windows", "The current Windows product from Luna AI Core."],
+      ["Connected Experiences", "Future vision", "", "A vision for intelligence that feels connected across experiences."],
+      ["Future Possibilities", "Future vision", "", "An open direction for the ecosystem to grow over time."],
+    ],
+  },
+  ar: {
+    heading: "نواة واحدة. إمكانيات بلا حدود.",
+    subtitle: "أساس مشترك لمنظومة متنامية من التجارب الذكية.",
+    lead: ["انطلاقاً من ", "، نبني مستقبلاً يتجاوز فيه الذكاء الاصطناعي حدود التطبيق الواحد."],
+    controls: "حالات النواة",
+    unified: "النواة الموحّدة",
+    pause: "أوقف النبض مؤقتًا",
+    resume: "استأنف النبض",
+    reduced: "الحركة مخفّضة",
+    link: "استكشف مساعد سطح المكتب",
+    overview: "أساس مشترك لمساعد ويندوز المتوفر اليوم وللإمكانيات المستقبلية.",
+    items: [
+      [product, "متوفر الآن", "Windows", "المنتج الحالي من لونا لنظام ويندوز."],
+      ["تجارب مترابطة", "رؤية مستقبلية", "", "رؤية لذكاء يربط بين التجارب المختلفة."],
+      ["آفاق مستقبلية", "رؤية مستقبلية", "", "مجال مفتوح لنمو المنظومة بمرور الوقت."],
+    ],
+  },
+};
+const icons = {
+  desktop: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/>',
+  connected: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="12" cy="19" r="2"/><path d="m7 6 10 1m1 2-5 8m-7-9 5 9"/>',
+  future: '<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/><circle cx="12" cy="12" r="4"/>',
+};
+
+
+const t = copy[lang];
+---
+<section class="lunar-fusion living-core" id="living-core" dir={ar ? "rtl" : "ltr"} aria-labelledby="living-core-heading">
+  <div class="lf-container living-core-inner">
+      <header class="intro">
+        <p class="eyebrow" lang="en" dir="ltr">LUNA AI CORE</p>
+        <h2 class="lf-heading" id="living-core-heading">{t.heading}</h2>
+        <p class="subtitle">{t.subtitle}</p>
+        <p class="lead">{t.lead[0]}<bdi lang="en" dir="ltr">{product}</bdi>{t.lead[1]}</p>
+      </header>
+      <div data-living-core class="ecosystem" aria-label={t.controls} data-mode="unified" data-pulsing="false">
+        <div class="showcase">
+          <figure class="art" aria-hidden="true"><LivingCoreArt prefix={"home-living-"+lang}/></figure>
+          <div class="options">
+            <div class="overview">
+              <div class="toolbar">
+                <span class="static-overview">{t.unified}</span>
+                <button class="reset enhance" data-select="unified" type="button" aria-pressed="true" aria-describedby="state-overview" hidden>{t.unified}</button>
+                <button class="motion enhance" type="button" data-pause={t.pause} data-resume={t.resume} data-reduced={t.reduced} hidden>{t.pause}</button>
+              </div>
+              <div id="state-overview" class="overview-text">
+                <span data-summary="unified">{t.overview}</span>
+                {t.items.map((item,i)=><span data-summary={ids[i]} hidden>{item[3]}</span>)}
+              </div>
+            </div>
+            <ul class="cards" role="list">
+              {t.items.map(([title,status,platform,description],i)=>
+                <li class="card" data-card={ids[i]}>
+                  <h3>
+                    <span class="static-title">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[ids[i]]}/>
+                      {i===0?<bdi lang="en" dir="ltr">{title}</bdi>:<span>{title}</span>}
+                    </span>
+                    <button class="enhance card-button" type="button" data-select={ids[i]} aria-pressed="false" aria-describedby={"detail-"+ids[i]} hidden>
+                      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[ids[i]]}/>
+                      {i===0?<bdi lang="en" dir="ltr">{title}</bdi>:<span>{title}</span>}
+                      <span class="selected-mark" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <p class="status">{status}{platform&&<><span aria-hidden="true"> · </span><bdi lang="en" dir="ltr">{platform}</bdi></>}</p>
+                  <p class="detail" id={"detail-"+ids[i]}>{description}</p>
+                  {i===0&&<a class="product-link" data-product href={routes.productsDesktop[lang]}>{t.link}<span aria-hidden="true">{ar?"↖":"↗"}</span></a>}
+                </li>
+              )}
+            </ul>
+          </div>
+        </div>
+      </div>
+  </div>
+</section>
+<style>
+.living-core { background: radial-gradient(ellipse at 35% 49%, #211c31 0%, #101019 44%, #08080d 85%); }
+.living-core[dir="rtl"] { background: radial-gradient(ellipse at 65% 49%, #211c31 0%, #101019 44%, #08080d 85%); }
+.living-core-inner { padding-block: clamp(3rem, 7vw, 6rem); }
+.intro { margin-inline: auto; max-inline-size: 58rem; text-align: center; }
+.eyebrow { margin: 0 0 .62rem; color: var(--lf-lunar-glow); font: 700 .82rem/1.5 "Lunar Inter",system-ui,sans-serif; letter-spacing: .13em; }
+.intro .lf-heading { font-size: clamp(2.15rem,5.2vw,4.75rem); text-wrap: balance; }
+.subtitle { margin: .78rem 0 0; color: var(--lf-text); font-size: clamp(1.02rem,1.7vw,1.28rem); text-wrap: balance; }
+.lead { margin: .52rem auto 0; color: var(--lf-secondary); max-inline-size: 56ch; text-wrap: pretty; font-size: .98rem; }
+.ecosystem { margin: clamp(.75rem,3.7vw,3rem) auto 0; max-inline-size: 74rem; }
+.showcase { display: grid; grid-template-columns: minmax(0,1fr); align-items: center; }
+.art { margin: 0; min-inline-size: 0; width: min(100%,33rem); justify-self: center; }
+.living-core :global(.core-art) { display: block; width: 100%; height: auto; aspect-ratio: 600/555; }
+.living-core[dir="rtl"] :global(.core-art) { transform: scaleX(-1); }
+.options { min-inline-size: 0; }
+.overview { padding: .8rem .9rem; border: 1px solid var(--lf-border); border-radius: var(--lf-radius-control); background: var(--lf-midnight); margin-block-end: .7rem; }
+.toolbar { position: relative; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.static-overview { position: absolute; inset-inline-start: 0; color: var(--lf-text); font-size: .86rem; font-weight: 700; }
+.toolbar button { border: 1px solid var(--lf-control-border); min-block-size: 44px; padding: .3rem .76rem; border-radius: var(--lf-radius-control); background: #191625; color: var(--lf-text); font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.toolbar .enhance[hidden] { display: inline-block; visibility: hidden; }
+[data-ready] .static-overview { display: none; }
+.toolbar .reset[aria-pressed="true"] { border-color: var(--lf-lunar-glow); background: #2e2542; }
+.toolbar .motion { margin-inline-start: auto; color: var(--lf-secondary); }
+.toolbar .motion[aria-disabled="true"] { cursor: default; }
+.overview-text { display: grid; margin-block-start: .46rem; color: var(--lf-secondary); font-size: .85rem; line-height: 1.5; }
+.overview-text span { grid-area: 1/1; }
+.overview-text span[hidden] { display: block !important; visibility: hidden; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0,1fr); gap: .68rem; }
+.card { min-inline-size: 0; border: 1px solid var(--lf-control-border); border-radius: 19px; padding: .7rem clamp(.82rem,1.45vw,1.25rem) .8rem; background: linear-gradient(148deg,#211c31,#191625 76%); transition: border-color 210ms,box-shadow 210ms; }
+.card[data-card="desktop"] { border-color: #a592cb; background: linear-gradient(145deg,#2e2542,#191625 78%); }
+.card:has([aria-pressed="true"]) { border-color: var(--lf-lunar-glow); box-shadow: inset 0 0 0 1px #c4b5fd7a,0 0 26px #8b5cf620; }
+.card h3 { margin: 0; font-size: clamp(1rem,1.4vw,1.24rem); line-height: 1.36; }
+.card-button,.static-title { display: grid; grid-template-columns: 1.36rem minmax(0,1fr) .66rem; gap: .56rem; align-items: center; text-align: start; min-block-size: 44px; inline-size: 100%; overflow-wrap: anywhere; }
+.card-button { border: 0; padding: 0; color: inherit; background: none; font: inherit; cursor: pointer; }
+.enhance[hidden],[data-ready] .static-title { display: none; }
+.card h3 svg { inline-size: 1.22rem; block-size: 1.22rem; fill: none; stroke: var(--lf-lunar-glow); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.selected-mark { inline-size: .53rem; block-size: .53rem; border: 1px solid var(--lf-lunar-glow); border-radius: 50%; }
+[aria-pressed="true"] .selected-mark { background: var(--lf-lunar-glow); }
+.status,.detail { margin: .08rem 0 0; font-size: .84rem; line-height: 1.53; overflow-wrap: anywhere; }
+.status { color: var(--lf-lunar-glow); font-weight: 700; }
+.detail { margin-block-start: .34rem; color: var(--lf-secondary); }
+.card:has([aria-pressed="true"]) .detail { color: var(--lf-text); }
+.product-link { display: inline-flex; align-items: center; min-block-size: 44px; gap: .55rem; color: var(--lf-lunar-glow); text-underline-offset: .22rem; font-size: .88rem; font-weight: 700; }
+:where(button,a):focus-visible { outline: 2px solid var(--lf-focus); outline-offset: 3px; border-radius: .35rem; }
+.living-core :global(.connections path) { stroke: #c4b5fd; stroke-width: 1.35; opacity: .4; transition: opacity 350ms,stroke 350ms; stroke-dasharray: 2 6; }
+.living-core :global(.connections [data-line="desktop"]) { stroke-dasharray: none; opacity: .75; }
+.living-core :global(.end) { fill: #191625; stroke: #c4b5fd; stroke-opacity: .66; }
+[data-mode="desktop"] :global([data-line="desktop"]),[data-mode="connected"] :global([data-line="connected"]),[data-mode="future"] :global([data-line="future"]) { opacity: 1; stroke: #f5f3ff; }
+[data-mode="desktop"] :global([data-dot="desktop"]),[data-mode="connected"] :global([data-dot="connected"]),[data-mode="future"] :global([data-dot="future"]) { fill: #c4b5fd; }
+.living-core :global(.reflection) { transform: translate(var(--reflection-x,0px),var(--reflection-y,0px)); transition: transform 450ms ease-in-out; }
+[data-mode="desktop"] { --reflection-x: 85px; --reflection-y: -54px; }
+[data-mode="connected"] { --reflection-x: 96px; --reflection-y: 28px; }
+[data-mode="future"] { --reflection-x: 66px; --reflection-y: 104px; }
+.living-core :global(.energy) { animation: living-core-interior 6s ease-in-out infinite paused; }
+[data-pulsing="true"] :global(.energy) { animation-play-state: running; }
+[data-entrance] .art { animation: living-core-enter 800ms var(--lf-motion-ease) both; }
+@keyframes living-core-interior { 0%,100% {opacity:.46} 50% {opacity:1} }
+@keyframes living-core-enter { from {opacity:.78} to {opacity:1} }
+@media (min-width:768px) and (max-width:1023px) { .cards { grid-template-columns: repeat(2,minmax(0,1fr)); } .card[data-card="desktop"] { grid-column: 1/-1; } }
+@media (min-width:1024px) {
+  .showcase { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .75rem; }
+  .art { width: 100%; }
+}
+@media (min-width:1280px) { .showcase { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 1.35rem; } }
+@media (max-width:767px) { .art { width: min(100%,22rem); } .living-core :global(.connections path) { stroke-width: 1.05; } }
+@media (prefers-reduced-motion:reduce) {
+  .living-core :global(.energy),[data-entrance] .art { animation: none !important; }
+  .living-core :global(.reflection),.living-core :global(.connections path),.card { transition: none !important; }
+}
+
+
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>("[data-living-core]");
+  if (root) {
+    const controls = [...root.querySelectorAll<HTMLButtonElement>("[data-select]")];
+    const motion = root.querySelector<HTMLButtonElement>(".motion")!;
+    const art = root.querySelector<HTMLElement>(".art")!;
+    const overview = root.querySelector<HTMLElement>("#state-overview")!;
+    const summaries = overview.querySelectorAll<HTMLElement>("[data-summary]");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = false;
+    let paused = false;
+    let entered = false;
+
+    const syncMotion = () => {
+      root.dataset.pulsing = String(inView && !document.hidden && !paused && !reduced.matches);
+      motion.textContent = reduced.matches ? motion.dataset.reduced! : paused ? motion.dataset.resume! : motion.dataset.pause!;
+      motion.setAttribute("aria-disabled", String(reduced.matches));
+      if (inView && !document.hidden && !entered && !reduced.matches) {
+        entered = true;
+        root.dataset.entrance = "";
+      }
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting && entry.intersectionRatio > 0;
+        syncMotion();
+      }, {threshold:[0,.01]}).observe(art);
+      motion.hidden = false;
+    }
+    motion.addEventListener("click", () => {
+      if (reduced.matches) return;
+      paused = !paused;
+      syncMotion();
+    });
+    document.addEventListener("visibilitychange", syncMotion);
+    reduced.addEventListener("change", syncMotion);
+    syncMotion();
+
+    for (const button of controls) {
+      button.addEventListener("click", () => {
+        const choice = button.dataset.select!;
+        const next = root.dataset.mode === choice ? "unified" : choice;
+        root.dataset.mode = next;
+        for (const summary of summaries) summary.hidden = summary.dataset.summary !== next;
+        for (const control of controls) control.setAttribute("aria-pressed", String(control.dataset.select === next));
+      });
+      button.hidden = false;
+    }
+    root.dataset.ready = "";
+  }
+</script>
+

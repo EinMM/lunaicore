@@ -8,8 +8,8 @@ export const home = {
     description: "Luna AI Core makes AI software you control. Start with Luna: chat in English or Arabic, work with your files, and choose local or cloud AI.",
     heading: "AI that stays yours.",
     line: "Luna AI Core makes AI software you control. Start with Luna: chat in English or Arabic, work with your files, and choose local or cloud AI.",
-    buttonProduct: "Luna",
-    buttonDownload: "Download",
+    buttonProduct: "Explore Luna",
+    buttonDownload: "Download for Windows",
     card: {
       eyebrow: "MEET LUNA",
       title: "Luna Desktop",
@@ -28,8 +28,8 @@ export const home = {
     description: "تصنع Luna AI Core برامج ذكاء اصطناعي تتحكم فيها أنت. ابدأ مع لونا: محادثة بالعربية أو الإنجليزية، وعمل مع ملفاتك، واختيار بين الذكاء المحلي والسحابي.",
     heading: "ذكاء اصطناعي يبقى بيدك.",
     line: "تصنع Luna AI Core برامج ذكاء اصطناعي تتحكم فيها أنت. ابدأ مع لونا: محادثة بالعربية أو الإنجليزية، وعمل مع ملفاتك، واختيار بين الذكاء المحلي والسحابي.",
-    buttonProduct: "لونا",
-    buttonDownload: "تحميل",
+    buttonProduct: "استكشف لونا",
+    buttonDownload: "تحميل لـWindows",
     card: {
       eyebrow: "تعرّف على لونا",
       title: entity.productName.ar,

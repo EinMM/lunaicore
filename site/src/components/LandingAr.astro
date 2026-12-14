@@ -1,4 +1,8 @@
 ---
+import Footer from "./Footer.astro";
+import LunarNavigation from "./LunarNavigation.astro";
+import { routes } from "../data/routes";
+import SocialLinks from "./SocialLinks.astro";
 import Base from "../layouts/Base.astro";
 import { release } from "../data/release";
 import { meta as defaultMeta } from "../i18n/ar";
@@ -10,32 +14,10 @@ const { noindex = false, altHref, meta = defaultMeta } = Astro.props;
 
   <a class="skip-link" href="#main" data-en="Skip to content" data-ar="تخطَّ إلى المحتوى">تخطَّ إلى المحتوى</a>
   <div class="progress" aria-hidden="true"><span></span></div>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="#" aria-label="Luna">
-        <img src="/assets/logo/luna-logo-flat.png" alt="Luna">
-      </a>
-
-      <nav class="nav-links" aria-label="الرئيسية"
-           data-aria-en="Main" data-aria-ar="الرئيسية">
-        <a href="#meet" data-en="Meet Luna" data-ar="تعرّف على لونا">تعرّف على لونا</a>
-        <a href="#features" data-en="Why Luna" data-ar="لماذا لونا">لماذا لونا</a>
-        <a href="#showcase" data-en="Showcase" data-ar="استعراض البرنامج">استعراض البرنامج</a>
-        <a href="#privacy" data-en="Privacy" data-ar="الخصوصية">الخصوصية</a>
-        <a href="#providers" data-en="Providers" data-ar="المزوّدون">المزوّدون</a>
-        <a href="#faq" data-en="FAQ" data-ar="الأسئلة الشائعة">الأسئلة الشائعة</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a class="lang-button" id="languageToggle" href={altHref} hreflang="en" lang="en">English</a>
-        <a class="button" href={release.downloadUrl}
-           data-en="Download" data-ar="تحميل">تحميل</a>
-        <button class="menu-button" id="menuButton" type="button"
-                aria-expanded="false" aria-controls="drawer" aria-label="فتح القائمة"
-                data-aria-en="Open menu" data-aria-ar="فتح القائمة"><i></i><i></i><i></i></button>
-      </div>
-    </div>
-  </header>
+  <LunarNavigation lang="ar" context="start" path={routes.start.ar} alt={altHref} />
+  <div class="ln-section-bar">
+    <button class="ln-sections" id="menuButton" type="button" aria-expanded="false" aria-controls="drawer">أقسام الصفحة</button>
+  </div>
 
   <!-- Section rail (wide screens) -->
   <nav class="rail" id="rail" aria-label="أقسام الصفحة"
@@ -45,10 +27,11 @@ const { noindex = false, altHref, meta = defaultMeta } = Astro.props;
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer" aria-label="القائمة" data-aria-en="Menu" data-aria-ar="القائمة">
     <div class="drawer-head">
-      <img src="/assets/logo/luna-logo-flat.png" alt="Luna">
+      <img src="/assets/logo/luna-core.png" alt="Luna">
       <button class="drawer-close" id="drawerClose" type="button" aria-label="إغلاق القائمة"
               data-aria-en="Close menu" data-aria-ar="إغلاق القائمة">&times;</button>
     </div>
+
 
     <nav aria-label="أقسام الصفحة" data-aria-en="Page sections" data-aria-ar="أقسام الصفحة">
       <ol class="drawer-list" id="drawerList"></ol>
@@ -57,7 +40,7 @@ const { noindex = false, altHref, meta = defaultMeta } = Astro.props;
     <div class="drawer-foot">
       <div class="social-wrap">
         <p class="drawer-label" data-en="Follow Luna" data-ar="تابع لونا">تابع لونا</p>
-        <div class="social" data-social-list></div>
+        <SocialLinks includeProjectLinks />
       </div>
       <a class="button" href={release.downloadUrl}
          data-en="Download for Windows" data-ar="تحميل لنظام Windows">تحميل لنظام Windows</a>
@@ -66,8 +49,8 @@ const { noindex = false, altHref, meta = defaultMeta } = Astro.props;
 
   <main id="main">
     <!-- 01 HERO -->
-    <section class="hero" id="top">
-      <img class="hero-mark" src="/assets/logo/luna-logo-neon.png" alt="" aria-hidden="true">
+    <section class="hero" id="top" tabindex="-1">
+      <img class="hero-mark" src="/assets/logo/luna-core.png" alt="" aria-hidden="true">
       <div class="container">
         <div class="hero-content">
           <div class="eyebrow"
@@ -97,9 +80,9 @@ const { noindex = false, altHref, meta = defaultMeta } = Astro.props;
                data-en="Discover Luna"
                data-ar="اكتشف لونا">اكتشف لونا</a>
           <div class="social-wrap hero-social">
-            <div class="social" data-social-list role="group"
+            <SocialLinks includeProjectLinks role="group"
                  aria-label="وسائل التواصل الاجتماعي"
-                 data-aria-en="Social media" data-aria-ar="وسائل التواصل الاجتماعي"></div>
+                 data-aria-en="Social media" data-aria-ar="وسائل التواصل الاجتماعي" />
           </div>
           </div>
 
@@ -542,48 +525,11 @@ const { noindex = false, altHref, meta = defaultMeta } = Astro.props;
         </div>
         <div class="social-wrap cta-social">
           <p class="drawer-label" data-en="Follow Luna" data-ar="تابع لونا">تابع لونا</p>
-          <div class="social" data-social-list></div>
+          <SocialLinks includeProjectLinks />
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 11 FOOTER -->
-  <footer>
-    <div class="container footer-inner">
-      <span class="footer-brand"><img class="footer-logo" src="/assets/logo/luna-logo-mono.png" alt="" aria-hidden="true">© <span id="year"></span> Luna AI Core</span>
-      <span data-en="Built by Hussain (EinMM)"
-            data-ar="تطوير حسين (EinMM)">تطوير حسين (EinMM)</span>
-      <a href="https://github.com/EinMM/lunaicore">GitHub ↗</a>
-    </div>
-
-    <div class="container footer-follow social-wrap">
-      <p class="drawer-label" data-en="Follow Luna" data-ar="تابع لونا">تابع لونا</p>
-      <div class="social" data-social-list></div>
-    </div>
-
-    <nav class="container footer-links" aria-label="المساعدة والملاحظات"
-         data-aria-en="Help and feedback" data-aria-ar="المساعدة والملاحظات">
-      <a href="https://github.com/EinMM/lunaicore/blob/main/TESTERS.ar.md"
-         data-href-en="https://github.com/EinMM/lunaicore/blob/main/TESTERS.md"
-         data-href-ar="https://github.com/EinMM/lunaicore/blob/main/TESTERS.ar.md"
-         data-en="Tester guide" data-ar="دليل المجرّبين">دليل المجرّبين</a>
-      <a href="https://github.com/EinMM/lunaicore/issues/new?template=bug_report.yml"
-         data-en="Report a problem" data-ar="الإبلاغ عن مشكلة">الإبلاغ عن مشكلة</a>
-      <a href="https://github.com/EinMM/lunaicore/issues/new?template=feature_request.yml"
-         data-en="Suggest a feature" data-ar="اقتراح ميزة">اقتراح ميزة</a>
-      <a href="https://github.com/EinMM/lunaicore/issues"
-         data-en="All reports" data-ar="جميع البلاغات">جميع البلاغات</a>
-      <a href="https://github.com/EinMM/lunaicore/blob/main/SECURITY.md"
-         data-en="Security policy" data-ar="سياسة الأمان">سياسة الأمان</a>
-      <a href="https://github.com/EinMM/lunaicore/blob/main/PRIVACY.md#arabic"
-         data-href-en="https://github.com/EinMM/lunaicore/blob/main/PRIVACY.md#english"
-         data-href-ar="https://github.com/EinMM/lunaicore/blob/main/PRIVACY.md#arabic"
-         data-en="Privacy policy" data-ar="سياسة الخصوصية">سياسة الخصوصية</a>
-      <a href="https://github.com/EinMM/lunaicore/blob/main/TERMS.md#arabic"
-         data-href-en="https://github.com/EinMM/lunaicore/blob/main/TERMS.md#english"
-         data-href-ar="https://github.com/EinMM/lunaicore/blob/main/TERMS.md#arabic"
-         data-en="Terms of use" data-ar="شروط الاستخدام">شروط الاستخدام</a>
-    </nav>
-  </footer>
+  <Footer lang="ar" context="inner" />
 </Base>

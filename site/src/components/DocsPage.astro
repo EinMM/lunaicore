@@ -2,6 +2,7 @@
 // One docs page: breadcrumb, sidebar (a <details> menu on phones, no script), the Markdown body with the
 // release facts filled in, the "verified for" line (the page's own version) and previous / next links.
 import Page from "../layouts/Page.astro";
+import { documentationAnchorPairs } from "../data/navigation";
 import { release } from "../data/release";
 import { SITE } from "../i18n/page";
 import { docsUi, DOCS_BASE, DESKTOP_BASE, manualPages, sidebar, slugOf, pathOf } from "../data/docs";
@@ -14,7 +15,8 @@ const slug = slugOf(entry);
 
 const pages = await manualPages(l);
 const otherPages = await manualPages(other);
-if (!otherPages.some((page) => slugOf(page) === slug)) {
+const twin = otherPages.find((page) => slugOf(page) === slug);
+if (!twin) {
   throw new Error(`docs: "${entry.id}" has no ${other} twin (src/content/manual/${other}/${slug}.md)`);
 }
 const nav = sidebar(pages, l);
@@ -45,8 +47,10 @@ const jsonLd = JSON.stringify({
   ],
 }, null, 2);
 const altPath = pathOf(other, slug);
+const authoredIds = (value: string) => [...value.matchAll(/\bid="([^"\s:]+)"/g)].map(match => match[1]);
+const articleAnchors = documentationAnchorPairs(l, slug, authoredIds(html), authoredIds(twin.rendered?.html ?? ""));
 ---
-<Page lang={l} title={entry.data.title + t.titleSuffix} description={entry.data.description} path={path} altPath={altPath} jsonLd={jsonLd}>
+<Page lang={l} title={entry.data.title + t.titleSuffix} description={entry.data.description} path={path} altPath={altPath} jsonLd={jsonLd} {articleAnchors}>
   <div class="container docs">
     <nav class="docs-crumbs" aria-label={t.breadcrumbAria}>
       <ol>

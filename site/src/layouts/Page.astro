@@ -4,20 +4,30 @@
 // the landing script assumes landing-only elements, and tracking is not carried to subpages.
 import css from "../styles/site.css?raw";
 import prose from "../styles/prose.css?raw";
+import downloadsArFonts from "../styles/downloads-ar-fonts.css?raw";
+import downloadsEnFonts from "../styles/downloads-en-fonts.css?raw";
 import Head from "../components/Head.astro";
-import Header from "../components/Header.astro";
+import footerStyles from "../styles/orbital-footer.css?raw";
+import footerWordmark from "../styles/orbital-wordmark.css?raw";
+import LunarNavigation from "../components/LunarNavigation.astro";
+import navStyles from "../styles/lunar-navigation.css?raw";
+import navScript from "../scripts/lunar-navigation.js?raw";
+import foundation from "../styles/lunar-fusion.css?raw";
+import lunarHome from "../styles/lunar-home.css?raw";
 import Footer from "../components/Footer.astro";
 import { ui, SITE } from "../i18n/page";
 import { altPathFor } from "../data/routes";
 
 // altPath: derived from data/routes.ts; only a page outside the route list (the 404) passes its own.
 // noindex: for the 404 page only (no canonical or hreflang; robots noindex instead).
-const { lang, title, description, path, noindex = false, jsonLd, siteName } = Astro.props;
+const { lang, title, description, path, noindex = false, jsonLd, siteName, articleAnchors } = Astro.props;
 const altPath = Astro.props.altPath ?? altPathFor(path);
 const t = ui[lang as "en" | "ar"];
 const enPath = lang === "en" ? path : altPath;
 const arPath = lang === "ar" ? path : altPath;
-const styles = css.replaceAll('url("assets/', 'url("/assets/') + "\n" + prose;
+const isHome = path === "/" || path === "/ar/";
+const navContext = isHome ? "home" : /^\/(?:ar\/)?docs(?:\/|$)/.test(path) ? "docs" : "inner";
+const styles = css.replaceAll('url("assets/', 'url("/assets/') + "\n" + prose + (isHome ? "\n" + foundation + "\n" + lunarHome : "");
 ---
 <!DOCTYPE html>
 <html lang={t.lang} dir={t.dir}>
@@ -32,15 +42,17 @@ const styles = css.replaceAll('url("assets/', 'url("/assets/') + "\n" + prose;
   siteName={siteName}
   og={{ title, description, url: `${SITE}${path}`, locale: t.ogLocale }}
   iconPrefix="/"
-  styles={styles}
+  styles={(isHome ? styles.replaceAll("font-display: swap", "font-display: optional") : styles) + "\n" + navStyles + "\n" + footerStyles + (lang === "ar" && !isHome ? footerWordmark : "") + (path === "/ar/downloads/" ? "\n" + downloadsArFonts : path === "/downloads/" ? "\n" + downloadsEnFonts : "")}
 />
-<body dir={t.dir}>
-  <Header lang={lang} path={path} altPath={altPath} />
+<body dir={t.dir} id="top" tabindex="-1">
+  <a class="skip-link" href="#main">{t.skip}</a>
+  <LunarNavigation lang={lang} context={navContext} path={path} alt={altPath} {articleAnchors} />
 
   <main id="main" class="page-main">
     <slot />
   </main>
 
-  <Footer lang={lang} />
+  <Footer lang={lang} context={isHome ? "home" : "inner"} />
+  <script is:inline type={isHome ? "module" : undefined} set:html={navScript}></script>
 </body>
 </html>

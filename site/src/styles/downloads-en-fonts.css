@@ -1,0 +1,28 @@
+/* Local Arial fallback metrics for the English Downloads page and installation copy. */
+@font-face {
+  font-family: "Downloads English Fallback";
+  src: local("Arial");
+  font-weight: 400;
+  size-adjust: 105.5998%;
+  ascent-override: 94.6972%;
+  descent-override: 23.6743%;
+  line-gap-override: 0%;
+}
+
+main {
+  font-family: Inter,"Downloads English Fallback",sans-serif;
+}
+
+@font-face {
+  font-family: "Downloads Install Fallback";
+  src: local("Arial");
+  font-weight: 400;
+  size-adjust: 106.3041%;
+  ascent-override: 94.0697%;
+  descent-override: 23.5174%;
+  line-gap-override: 0%;
+}
+
+main .narrow.prose.page-block {
+  font-family: Inter,"Downloads Install Fallback","Downloads English Fallback",sans-serif;
+}

@@ -1,71 +1,81 @@
 ---
-// The Luna AI Core home body, one language. Text from data/home.ts; the sections below the cards are components.
-import HomeSteps from "./HomeSteps.astro";
-import HomePrinciples from "./HomePrinciples.astro";
-import HomeVision from "./HomeVision.astro";
-import HomeFaq from "./HomeFaq.astro";
-import HomeBand from "./HomeBand.astro";
-import { home } from "../data/home";
+import HomeHero from "./HomeHero.astro";
+import MeetLuna from "./MeetLuna.astro";
+import QuickAsk from "./QuickAsk.astro";
+import IntelligenceInAction from "./IntelligenceInAction.astro";
+import IntelligenceModes from "./IntelligenceModes.astro";
+import PrivacyByDesign from "./PrivacyByDesign.astro";
+import LivingCore from "./LivingCore.astro";
+import LunarHorizon from "./LunarHorizon.astro";
+import { homeMore } from "../data/home";
 import { routes } from "../data/routes";
 
+interface Props { lang: "en" | "ar" }
 const { lang } = Astro.props;
-const t = home[lang as "en" | "ar"];
-const l = lang as "en" | "ar";
-const icons = ["computer", "folder", "shield"];
+const m = homeMore[lang];
+const copy = lang === "ar" ? {
+  start: "ابدأ مع لونا",
+  docs: "دليل الاستخدام",
+} : {
+  start: "Get started with Luna",
+  docs: "User guide",
+};
 ---
-<section>
-  <div class="container narrow page-block">
-    <h1>{t.heading}</h1>
-    <p>{t.line}</p>
-    <div class="page-actions">
-      <a class="button" href={routes.productsDesktop[l]}><span>{t.buttonProduct}</span></a>
-      <a class="button secondary" href={routes.downloads[l]}><span>{t.buttonDownload}</span></a>
-    </div>
-  </div>
-</section>
 
-<section class="section-texture home-block" id="product">
-  <div class="container split">
-    <div>
-      <div class="eyebrow">{t.card.eyebrow}</div>
-      <h2>{t.card.title}</h2>
-      <p>{t.card.text}</p>
-      <div class="page-actions">
-        <a class="button" href={routes.productsDesktop[l]}><span>{t.card.link}</span></a>
-      </div>
-    </div>
-    <img class="product-image" loading="lazy" decoding="async" src="/assets/screenshots/luna-main-interface.webp" alt={t.card.imageAlt}>
-  </div>
-</section>
+<div class="redesign-home">
+  <HomeHero lang={lang} />
+  <MeetLuna lang={lang} />
+  <QuickAsk lang={lang} />
 
-<section class="home-block">
-  <div class="container">
-    <div class="feature-grid">
-      {t.teasers.map((item, i) => (
-        <article class="feature-card">
-          <img class="feature-icon" src={`/assets/icons/${icons[i]}.svg`} alt="" aria-hidden="true">
-          <h3>{item.title}</h3>
-          <p>{item.text}</p>
-        </article>
+  <IntelligenceInAction lang={lang} />
+  <IntelligenceModes lang={lang} />
+
+  <PrivacyByDesign lang={lang} />
+  <LivingCore lang={lang} />
+
+  <section class="container home-section" id="how" aria-labelledby="getting-started">
+    <div class="section-heading">
+      <h2 id="getting-started">{copy.start}</h2>
+      <a class="home-link" href={routes.docsDesktop[lang]}>{copy.docs}<span aria-hidden="true">↗</span></a>
+    </div>
+    <ol class="start-grid">
+      {m.how.steps.map(({ title, text }, index) => (
+        <li class="home-panel"><span class="step-index" aria-hidden="true">{index + 1}</span><h3>{title}</h3><p>{text}</p></li>
       ))}
-    </div>
-  </div>
-</section>
+    </ol>
+  </section>
 
-<HomeSteps lang={l} />
-<HomePrinciples lang={l} />
-<HomeVision lang={l} />
-<HomeFaq lang={l} />
-<HomeBand lang={l} />
+  <section class="container home-section faq-layout" id="faq" aria-labelledby="questions-heading">
+    <h2 id="questions-heading">{m.faq.title}</h2>
+    <div>
+      {m.faq.items.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+
+  <LunarHorizon lang={lang} />
+</div>
 
 <style>
-  /* .page-main section { padding: 0 } (prose.css) leaves these blocks without vertical space: give the home blocks their own. Scoped to the home only. */
-  .home-block {
-    padding-block: 56px;
-  }
-  @media (max-width: 850px) {
-    .home-block {
-      padding-block: 40px;
-    }
+  :global(.page-main:has(.redesign-home)) { padding-block: 0; }
+  :global(.page-main:has(.redesign-home .horizon) + footer) { border-block-start-color: transparent; }
+  .redesign-home { background: #0b0b14; color: #f5f2fb; }
+  .redesign-home .home-section { padding-block: clamp(48px, 8vw, 108px); }
+  .section-heading { margin-block-end: 28px; }
+  .redesign-home h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.7rem); line-height: 1.15; text-wrap: balance; }
+  .redesign-home h3 { margin: 0 0 8px; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+  .home-panel p, details p { color: #c9c2d8; line-height: 1.7; }
+  .home-panel { min-inline-size: 0; border: 1px solid #38304a; border-radius: 22px; background: #161323; }
+  .home-link { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; margin-block-start: 8px; color: #ddc8ff; text-decoration: underline; text-underline-offset: 4px; }
+  .home-link:focus-visible, summary:focus-visible { outline: 2px solid #e2caff; outline-offset: 4px; }
+  .faq-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(24px, 6vw, 82px); }
+  .start-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; }
+  .step-index { display: inline-grid; place-items: center; inline-size: 36px; block-size: 36px; margin-block-end: 14px; border-radius: 50%; background: #302045; color: #e0caff; }
+  .redesign-home .faq-layout { padding-block-start: 20px; }
+  details { border-block-end: 1px solid #3b304d; }
+  summary { padding-block: 16px; cursor: pointer; font-weight: 650; }
+  details p { padding-block-end: 16px; }
+
+  @media (max-width: 760px) {
+    .start-grid, .faq-layout { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

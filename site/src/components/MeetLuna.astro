@@ -1,0 +1,51 @@
+---
+import ReviewImage from "./ReviewImage.astro";
+import FusionButton from "./lunar-fusion/FusionButton.astro";
+import { routes } from "../data/routes";
+
+interface Props { lang: "en" | "ar" }
+const { lang } = Astro.props;
+const copy = lang === "ar" ? {
+  intro: "تعرّف على لونا",
+  title: "مكان واحد لأسئلتك وملفاتك.",
+  description: "لونا مساعدة ذكية لسطح المكتب على ويندوز. ناقش أفكارك بالعربية أو الإنجليزية، واطرح أسئلة عن مستنداتك، واعمل داخل المجلدات التي تختارها.",
+  link: "استكشف لونا للكمبيوتر",
+  image: "واجهة لونا العربية تعرض محادثة تجريبية مع قائمة المحادثات وحقل الكتابة",
+  caption: "محادثة في تطبيق لونا لسطح المكتب.",
+} : {
+  intro: "Meet Luna",
+  title: "A workspace for your questions and files.",
+  description: "Luna is an AI desktop assistant for Windows. Think through ideas in English or Arabic, ask questions about your documents, and work in the folders you choose.",
+  link: "Explore Luna Desktop",
+  image: "Luna’s English desktop interface showing a sample conversation, conversation list, and composer",
+  caption: "A conversation in Luna Desktop.",
+};
+---
+<section class="lunar-fusion lf-meet" id="product" aria-labelledby="meet-luna-heading">
+  <div class="lf-container lf-meet-grid">
+    <div>
+      <p class="lf-kicker">{copy.intro}</p>
+      <h2 class="lf-heading" id="meet-luna-heading">{copy.title}</h2>
+      <p class="lf-meet-description">{copy.description}</p>
+      <FusionButton href={routes.productsDesktop[lang]} variant="secondary">{copy.link}</FusionButton>
+    </div>
+    <figure>
+      <ReviewImage {lang} frames={[{ src: `/assets/screenshots/meet-luna-${lang}.webp`, width: 1282, height: 832, alt: copy.image }]} />
+      <figcaption>{copy.caption}</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  section.lf-meet { padding-block: var(--lf-space-section); background: var(--lf-midnight); }
+  .lf-meet-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(1.5rem, 6vw, 6rem); max-inline-size: 80rem; }
+  .lf-kicker { color: var(--lf-lunar-glow); font-size: var(--lf-supporting); margin: 0 0 .7rem; font-weight: 700; }
+  .lf-meet-description { color: var(--lf-secondary); max-inline-size: 44ch; margin: 1.1rem 0 1.5rem; }
+  figure { margin: 0; position: relative; isolation: isolate; }
+  figure::before { content: ""; position: absolute; inset: -10% -6% 0%; background: radial-gradient(ellipse at 50% 53%, #8b5cf64d 0%, #8b5cf628 44%, #8b5cf60d 62%, transparent 76%); pointer-events: none; z-index: -1; }
+  figure :global(.frames img) { box-shadow: 0 22px 42px #08080da6, 0 5px 14px #08080d82; }
+  figcaption { color: var(--lf-muted); margin-block-start: .65rem; font-size: .82rem; }
+  @media (max-width: 800px) {
+    .lf-meet-grid { grid-template-columns: minmax(0, 1fr); }
+    figure::before { inset-inline: max(-6%, -1 * var(--lf-gutter)); }
+  }
+</style>

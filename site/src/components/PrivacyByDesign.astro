@@ -1,0 +1,224 @@
+---
+import { routes } from "../data/routes";
+import type { Lang } from "../i18n/page";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ids = ["private", "files", "consent", "memory"] as const;
+const copy = {
+  en: {
+    eyebrow: "Privacy by Design",
+    heading: "Your data. Your decisions.",
+    support: "Intelligence built around your boundaries.",
+    visual: "A shield surrounded by four symbolic privacy pillars.",
+    pillars: [
+      ["Private Conversations", "Keep private conversations on your device, away from cloud processing."],
+      ["Controlled File Access", "Decide which folders Luna can access through defined permissions.", "You can also attach a file directly from another folder. Luna copies it into your workspace without changing the original."],
+      ["Explicit Consent", "Review and approve actions that require your permission before they proceed."],
+      ["Memory on Your Terms", "Choose what Luna remembers through explicit requests and confirmation."],
+    ],
+    link: "Explore Privacy & Security",
+  },
+  ar: {
+    eyebrow: "الخصوصية من أساس التصميم",
+    heading: "بياناتك. قراراتك.",
+    support: "ذكاء اصطناعي يحترم حدودك.",
+    visual: "درع تحيط به أربع ركائز ترمز إلى ضوابط الخصوصية.",
+    pillars: [
+      ["محادثات خاصة", "احتفظ بمحادثاتك الخاصة على جهازك، بعيداً عن المعالجة السحابية."],
+      ["وصول منضبط للملفات", "حدد المجلدات التي يمكن للونا الوصول إليها من خلال صلاحيات واضحة.", "وتقدر أيضاً ترفق ملفاً بنفسك من مجلد آخر. تنسخه لونا إلى مساحة العمل دون تعديل الملف الأصلي."],
+      ["موافقة صريحة", "راجع الإجراءات التي تتطلب إذنك ووافق عليها قبل تنفيذها."],
+      ["ذاكرة بشروطك", "اختر ما تتذكره لونا عنك من خلال طلباتك الصريحة وموافقتك."],
+    ],
+    link: "استكشف الخصوصية والأمان",
+  },
+};
+
+const icons = {
+  unified: '<path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/><path d="m8.5 12 2.4 2.4 4.8-5"/>',
+  private: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
+  files: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8.5 13h7m-3.5-2v4"/>',
+  consent: '<circle cx="12" cy="12" r="8.5"/><path d="m8 12 2.5 2.5 5-5"/>',
+  memory: '<path d="M8 4h8v16l-4-3-4 3Z"/><path d="M10.5 9h3"/>',
+};
+
+
+const text = copy[lang];
+const ar = lang === "ar";
+---
+
+<section class="lunar-fusion privacy-section" id="principles" tabindex="-1" aria-labelledby="privacy-heading" dir={ar ? "rtl" : "ltr"} data-shield data-mode="unified">
+  <div class="lf-container privacy-content">
+      <header class="intro">
+        <p class="eyebrow">{text.eyebrow}</p>
+        <h2 class="lf-heading" id="privacy-heading">{text.heading}</h2>
+        <p class="support">{text.support}</p>
+      </header>
+      <div class="orbit">
+        <figure class="visual" role="img" aria-label={text.visual}>
+          <svg class="orbital" viewBox="0 0 520 540" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="ambient"><stop stop-color="#8b5cf6" stop-opacity=".29"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+              <linearGradient id="path-light"><stop stop-color="#c4b5fd"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+              <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c4b5fd" fill-opacity=".15"/></pattern>
+              <radialGradient id="dot-light"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+              <mask id="dot-mask"><rect width="520" height="540" fill="url(#dot-light)"/></mask>
+            </defs>
+            <ellipse cx="260" cy="268" rx="249" ry="256" fill="url(#ambient)"/>
+            <rect width="520" height="540" fill="url(#dots)" mask="url(#dot-mask)"/>
+            <ellipse cx="260" cy="266" rx="220" ry="132" transform="rotate(-19 260 266)" class="orbit-ring"/>
+            <ellipse cx="260" cy="266" rx="185" ry="195" transform="rotate(24 260 266)" class="orbit-ring faint"/>
+            <path data-path="private" class="connection" d="M0 135H60Q78 135 92 153L160 243"/>
+            <path data-path="files" class="connection" d="M520 135H460Q442 135 428 153L360 243"/>
+            <path data-path="consent" class="connection" d="M0 405H60Q78 405 92 387L167 290"/>
+            <path data-path="memory" class="connection" d="M520 405H460Q442 405 428 387L353 290"/>
+          </svg>
+          <svg class="glass" viewBox="0 0 320 350" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="rim" x2="1" y2="1"><stop stop-color="#f5f3ff"/><stop offset=".28" stop-color="#c4b5fd"/><stop offset=".67" stop-color="#8b5cf6" stop-opacity=".6"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+              <linearGradient id="pane" x2="1" y2="1"><stop stop-color="#c4b5fd" stop-opacity=".24"/><stop offset=".5" stop-color="#211c31" stop-opacity=".82"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".15"/></linearGradient>
+              <linearGradient id="reflection" x2="1" y2="1"><stop stop-color="#f5f3ff" stop-opacity=".18"/><stop offset=".78" stop-color="#c4b5fd" stop-opacity="0"/></linearGradient>
+              <radialGradient id="core"><stop stop-color="#c4b5fd" stop-opacity=".23"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+              <path id="lunar-shield-face" d="M160 29c40 25 77 38 119 48v81c0 83-48 133-119 166C89 291 41 241 41 158V77c42-10 79-23 119-48Z"/>
+              <mask id="lunar-shield-light-mask" maskUnits="userSpaceOnUse" x="35" y="24" width="250" height="304">
+                <use href="#lunar-shield-face" fill="#828282" stroke="white" stroke-width="2"/>
+              </mask>
+              <radialGradient id="lunar-shield-light">
+                <stop stop-color="#f5f3ff" stop-opacity=".58"/>
+                <stop offset=".55" stop-color="#c4b5fd" stop-opacity=".21"/>
+                <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <path class="shield-shadow" d="M160 20c44 28 83 40 128 49v89c0 91-53 143-128 176C85 301 32 249 32 158V69c45-9 84-21 128-49Z"/>
+            <use href="#lunar-shield-face" fill="url(#pane)" stroke="url(#rim)" stroke-width="2"/>
+            <path d="M160 43c37 23 72 34 107 44v69c0 75-42 120-107 153C95 276 53 231 53 156V87c35-10 70-21 107-44Z" fill="none" stroke="#c4b5fd" stroke-opacity=".35"/>
+            <path d="M160 43c33 21 63 32 98 41L61 202c-5-15-8-31-8-46V87c35-10 70-21 107-44Z" fill="url(#reflection)"/>
+            <circle cx="160" cy="165" r="95" fill="url(#core)"/>
+            <g mask="url(#lunar-shield-light-mask)">
+              <ellipse class="adaptive-light" cx="160" cy="171" rx="154" ry="138" fill="url(#lunar-shield-light)"/>
+            </g>
+            <circle cx="160" cy="165" r="54" fill="#191625" fill-opacity=".75" stroke="#c4b5fd" stroke-opacity=".55"/>
+            <circle cx="160" cy="165" r="64" fill="none" stroke="#c4b5fd" stroke-opacity=".25" stroke-dasharray="1 6"/>
+            {["unified", ...ids].map(id => <svg class="central-icon" data-icon={id} x="128" y="133" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" set:html={icons[id]} />)}
+          </svg>
+        </figure>
+        <ol class="pillars" role="list">
+          {text.pillars.map(([title, description, clarification], index) => (
+            <li class="pillar" data-pillar={ids[index]}>
+              <h3>
+                <span class="static-title"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[ids[index]]} />{title}</span>
+                <button type="button" data-toggle={ids[index]} aria-pressed="false" aria-describedby={`description-${ids[index]}${clarification ? " clarification-files" : ""}`} hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[ids[index]]} />
+                  <span>{title}</span>
+                  <span class="indicator" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <p id={`description-${ids[index]}`}>{description}</p>
+              {clarification && <p class="clarification" id="clarification-files">{clarification}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="link-row"><a class="privacy-link" data-privacy-link href={routes.privacySecurity[lang]}>{text.link}<span aria-hidden="true">{ar ? "↖" : "↗"}</span></a></div>
+  </div>
+</section>
+
+<style>
+.privacy-section { background: radial-gradient(ellipse at 50% 35%, #211c31 0%, #101019 43%, #08080d 83%); }
+.privacy-content { padding-block: clamp(2rem,5vw,4.7rem) clamp(2.6rem,6vw,5rem); }
+.intro { text-align: center; margin-inline: auto; }
+.eyebrow { margin: 0 0 .55rem; color: var(--lf-lunar-glow); font-size: .88rem; font-weight: 700; }
+.intro .lf-heading { font-size: clamp(2.2rem,5.65vw,5.1rem); text-wrap: balance; }
+.support { color: var(--lf-secondary); margin: .76rem 0 0; font-size: clamp(1rem,1.65vw,1.23rem); }
+.orbit { display: grid; grid-template-columns: minmax(0,1fr); gap: .85rem; align-items: stretch; margin: clamp(.6rem,2.8vw,2.35rem) auto 0; isolation: isolate; }
+.visual { grid-area: 1 / 1; position: relative; min-inline-size: 0; min-block-size: clamp(178px,44vw,280px); margin: 0; display: grid; place-items: center; overflow: clip; }
+.orbital { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.privacy-section[dir="rtl"] .orbital { transform: scaleX(-1); }
+.orbit-ring { fill: none; stroke: #c4b5fd; stroke-opacity: .23; stroke-width: 1; stroke-dasharray: 2 7; }
+.orbit-ring.faint { stroke-opacity: .13; }
+.connection { fill: none; stroke: #a18ac9; stroke-width: 1.3; stroke-dasharray: 2 5; opacity: .44; vector-effect: non-scaling-stroke; transition: stroke 300ms,opacity 300ms; }
+.glass { position: relative; inline-size: clamp(150px,38vw,235px); block-size: auto; overflow: visible; }
+.shield-shadow { fill: #211c31; fill-opacity: .6; stroke: #8b5cf6; stroke-opacity: .35; stroke-width: 1; filter: drop-shadow(0 6px 11px #8b5cf63d); }
+.adaptive-light {
+  transform: translate(calc(var(--light-x, 0px) * var(--light-inline-sign, 1)), var(--light-y, 0px));
+  transition: transform 450ms ease-in-out;
+}
+.privacy-section[dir="rtl"] { --light-inline-sign: -1; }
+[data-mode="private"] { --light-x: -74px; --light-y: -72px; }
+[data-mode="files"] { --light-x: 74px; --light-y: -72px; }
+[data-mode="consent"] { --light-x: -74px; --light-y: 72px; }
+[data-mode="memory"] { --light-x: 74px; --light-y: 72px; }
+.central-icon { color: var(--lf-text); opacity: 0; transition: opacity 240ms var(--lf-motion-ease); }
+[data-mode="unified"] [data-icon="unified"], [data-mode="private"] [data-icon="private"], [data-mode="files"] [data-icon="files"], [data-mode="consent"] [data-icon="consent"], [data-mode="memory"] [data-icon="memory"] { opacity: 1; }
+[data-mode="private"] [data-path="private"], [data-mode="files"] [data-path="files"], [data-mode="consent"] [data-path="consent"], [data-mode="memory"] [data-path="memory"] { stroke: url(#path-light); stroke-dasharray: none; opacity: 1; }
+.pillars { display: contents; list-style: none; margin: 0; padding: 0; }
+.pillar { position: relative; min-inline-size: 0; border: 1px solid var(--lf-control-border); border-radius: var(--lf-radius-panel); padding: .82rem clamp(.86rem,1.45vw,1.28rem) 1rem; color: var(--lf-text); background: linear-gradient(145deg,#211c31,#191625 70%); box-shadow: var(--lf-edge); transition: border-color 200ms,box-shadow 200ms,background-color 200ms; }
+.pillar:has([aria-pressed="true"]) { border-color: var(--lf-lunar-glow); box-shadow: inset 0 0 0 1px #c4b5fd70,0 8px 24px #8b5cf61f; }
+.pillar h3 { margin: 0; color: var(--lf-text); font-size: clamp(1.03rem,1.4vw,1.25rem); font-weight: 700; line-height: 1.35; }
+.pillar p { margin: .45rem 0 0; color: var(--lf-secondary); font-size: clamp(.9rem,1.12vw,1rem); line-height: 1.53; overflow-wrap: anywhere; }
+.privacy-section:lang(ar) .pillar p { line-height: 1.65; }
+.pillar .clarification { margin-block-start: .65rem; border-inline-start: 2px solid var(--lf-control-border); padding-inline-start: .65rem; color: var(--lf-secondary); font-size: .87rem; }
+.pillar:has([aria-pressed="true"]) p { color: var(--lf-text); }
+.pillar:has([aria-pressed="true"]) .clarification { border-color: var(--lf-lunar-glow); }
+.pillar h3 button, .static-title { display: grid; grid-template-columns: 1.75rem minmax(0,1fr) .66rem; column-gap: .55rem; align-items: center; min-block-size: 44px; inline-size: 100%; text-align: start; overflow-wrap: anywhere; }
+.pillar h3 button { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.pillar h3 button[hidden], [data-ready] .static-title { display: none; }
+.pillar h3 button svg, .static-title svg { inline-size: 1.55rem; block-size: 1.55rem; fill: none; stroke: var(--lf-lunar-glow); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.indicator { inline-size: .55rem; block-size: .55rem; border-radius: 50%; border: 1px solid var(--lf-lunar-glow); }
+[aria-pressed="true"] .indicator { background: var(--lf-lunar-glow); }
+.link-row { display: flex; justify-content: center; margin-block-start: clamp(1.35rem,3.5vw,2.55rem); }
+.privacy-link { display: inline-flex; align-items: center; min-block-size: 44px; gap: .6rem; color: var(--lf-lunar-glow); font-size: 1rem; font-weight: 700; text-decoration: underline; text-underline-offset: .34rem; }
+:where(.pillar button,.privacy-link):focus-visible { outline: 2px solid var(--lf-focus); outline-offset: 4px; border-radius: .35rem; }
+@media (min-width:768px) {
+  .orbit { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .visual { grid-column: 1 / -1; min-block-size: 278px; }
+  .orbital { inline-size: min(100%,520px); inset-inline: 0; margin-inline: auto; }
+}
+@media (min-width:1024px) {
+  .orbit { grid-template-columns: minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr); grid-template-rows: repeat(2,minmax(0,1fr)); gap: .85rem 0; }
+  .visual { grid-area: 1 / 2 / 3 / 3; min-block-size: 450px; }
+  .orbital { inline-size: 100%; }
+  .glass { inline-size: 88%; max-inline-size: 330px; }
+  .pillar { align-self: center; }
+  [data-pillar="private"] { grid-area: 1 / 1; }
+  [data-pillar="files"] { grid-area: 1 / 3; }
+  [data-pillar="consent"] { grid-area: 2 / 1; }
+  [data-pillar="memory"] { grid-area: 2 / 3; }
+}
+@media (min-width:1280px) {
+  .orbit { grid-template-columns: minmax(0,1fr) minmax(0,1.52fr) minmax(0,1fr); }
+  .visual { min-block-size: clamp(452px,36vw,530px); }
+  .glass { inline-size: 75%; }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  main { padding-block-start: 1.3rem; }
+  .visual { min-block-size: 195px; }
+  .glass { max-inline-size: 165px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .adaptive-light { transition: none !important; }
+  .pillar, .connection, .central-icon { transition: none; }
+}
+@media (forced-colors:active) {
+  .pillar:has([aria-pressed="true"]) { border: 2px solid Highlight; padding-block-start: calc(.82rem - 1px); padding-block-end: calc(1rem - 1px); padding-inline: calc(clamp(.86rem,1.45vw,1.28rem) - 1px); }
+  [aria-pressed="true"] .indicator { background: Highlight; forced-color-adjust: none; }
+}
+
+
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-shield]");
+  if (section) {
+    const buttons = [...section.querySelectorAll<HTMLButtonElement>("[data-toggle]")];
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const selected = button.getAttribute("aria-pressed") === "true" ? "unified" : button.dataset.toggle;
+        section.dataset.mode = selected;
+        for (const option of buttons) option.setAttribute("aria-pressed", String(option.dataset.toggle === selected));
+      });
+      button.hidden = false;
+    }
+    section.dataset.ready = "";
+  }
+</script>

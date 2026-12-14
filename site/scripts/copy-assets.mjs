@@ -12,5 +12,10 @@ if (!fs.existsSync(source)) {
   process.exit(1);
 }
 fs.rmSync(target, { recursive: true, force: true });
-fs.cpSync(source, target, { recursive: true });
+const showcaseOriginal = /^screenshots\/luna-showcase-(vision|files|knowledge|memory)-(en|ar)\.png$/;
+fs.cpSync(source, target, {
+  recursive: true,
+  // Keep the reviewed originals in the checkout and ship the matching WebP derivatives.
+  filter: (file) => !showcaseOriginal.test(path.relative(source, file).split(path.sep).join("/")),
+});
 console.log(`copy-assets: ${source} -> ${target}`);

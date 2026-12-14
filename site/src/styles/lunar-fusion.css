@@ -1,0 +1,141 @@
+@font-face {
+  font-family: "Lunar Inter";
+  src: url("/assets/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Lunar Plex Arabic";
+  src: url("/assets/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Lunar Plex Arabic";
+  src: url("/assets/fonts/IBMPlexSansArabic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: optional;
+}
+
+/* Opt in on the local showcase, and on the homepage only when integrated. */
+.lunar-fusion {
+  color-scheme: dark;
+  --lf-void: #08080d;
+  --lf-midnight: #101019;
+  --lf-lunar-surface: #191625;
+  --lf-core-violet: #8b5cf6;
+  --lf-lunar-glow: #c4b5fd;
+  --lf-moonlight: #f5f3ff;
+  --lf-text: var(--lf-moonlight);
+  --lf-secondary: #d6cee6;
+  --lf-muted: #aaa1b7;
+  --lf-surface: var(--lf-lunar-surface);
+  --lf-elevated: #211c31;
+  --lf-border: #423852;
+  --lf-control-border: #77688d;
+  --lf-hover: #2e2542;
+  --lf-focus: #ded0ff;
+  --lf-ambient: #8b5cf623;
+  --lf-success: #a3e6bf;
+  --lf-warning: #f6d295;
+  --lf-error: #ffb4bd;
+  --lf-radius-control: 12px;
+  --lf-radius-panel: 24px;
+  --lf-shadow: 0 16px 48px #0006;
+  --lf-edge: inset 0 1px #c4b5fd21;
+  --lf-content: 90rem;
+  --lf-gutter: clamp(1rem, 5vw, 4rem);
+  --lf-space-section: clamp(3.5rem, 8vw, 9rem);
+  --lf-space-panel: clamp(1.25rem, 3vw, 2.5rem);
+  --lf-gap: clamp(1rem, 2vw, 1.75rem);
+  --lf-display: clamp(2.5rem, 6.7vw, 6rem);
+  --lf-heading: clamp(1.9rem, 4vw, 3.5rem);
+  --lf-subheading: clamp(1.35rem, 2.4vw, 2.25rem);
+  --lf-body: clamp(1rem, 1.4vw, 1.125rem);
+  --lf-supporting: .875rem;
+  --lf-font: "Lunar Inter", system-ui, sans-serif;
+  --lf-body-leading: 1.65;
+  --lf-heading-leading: 1.1;
+  --lf-tracking: -.035em;
+  --lf-motion-quick: 160ms;
+  --lf-motion-enter: 420ms;
+  --lf-motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --lf-motion-distance: 8px;
+  background: var(--lf-void);
+  color: var(--lf-text);
+  font: 400 var(--lf-body)/var(--lf-body-leading) var(--lf-font);
+}
+
+.lunar-fusion:lang(ar) {
+  --lf-font: "Lunar Plex Arabic", system-ui, sans-serif;
+  --lf-display: clamp(2.35rem, 5.9vw, 5.5rem);
+  --lf-body-leading: 1.8;
+  --lf-heading-leading: 1.3;
+  --lf-tracking: normal;
+}
+
+.lunar-fusion .lf-container {
+  box-sizing: border-box;
+  max-inline-size: var(--lf-content);
+  margin-inline: auto;
+  padding-inline: var(--lf-gutter);
+}
+
+.lunar-fusion .lf-display,
+.lunar-fusion .lf-heading,
+.lunar-fusion .lf-subheading {
+  margin: 0;
+  font-size: var(--lf-heading);
+  line-height: var(--lf-heading-leading);
+  letter-spacing: var(--lf-tracking);
+  text-wrap: balance;
+}
+
+.lunar-fusion .lf-display { font-size: var(--lf-display); }
+.lunar-fusion .lf-subheading { font-size: var(--lf-subheading); }
+.lunar-fusion .lf-muted { color: var(--lf-muted); font-size: var(--lf-supporting); }
+.lunar-fusion :focus-visible { outline: 2px solid var(--lf-focus); outline-offset: 4px; }
+
+.lunar-fusion .lf-enter {
+  animation: lf-enter var(--lf-motion-enter) var(--lf-motion-ease) both;
+}
+
+@keyframes lf-enter { from { transform: translateY(var(--lf-motion-distance)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lunar-fusion { --lf-motion-quick: 0ms; --lf-motion-enter: 0ms; --lf-motion-distance: 0px; }
+  .lunar-fusion .lf-enter { animation: none; }
+}
+
+.lunar-fusion .lf-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  min-block-size: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: var(--lf-radius-control);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--lf-motion-quick) var(--lf-motion-ease);
+}
+
+.lunar-fusion .lf-button--primary { background: var(--lf-lunar-glow); color: var(--lf-void); }
+.lunar-fusion .lf-button--primary:hover { background: var(--lf-moonlight); }
+.lunar-fusion .lf-button--secondary { background: var(--lf-surface); border-color: var(--lf-control-border); color: var(--lf-text); }
+.lunar-fusion .lf-button--secondary:hover { background: var(--lf-hover); }
+
+.lunar-fusion .lf-surface {
+  padding: var(--lf-space-panel);
+  border: 1px solid var(--lf-border);
+  border-radius: var(--lf-radius-panel);
+  background: var(--lf-surface);
+}
+
+.lunar-fusion .lf-surface--elevated {
+  background: radial-gradient(ellipse at 85% 0%, var(--lf-ambient), transparent 70%), var(--lf-elevated);
+  box-shadow: var(--lf-shadow), var(--lf-edge);
+}

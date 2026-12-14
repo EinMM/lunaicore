@@ -14,7 +14,7 @@ import { release, formatDate } from "../data/release";
   </div>
 </div>
 
-<div class="container narrow prose page-block">
+<div class="container narrow prose page-block install-copy">
   <slot name="install" />
 </div>
 
@@ -67,3 +67,12 @@ import { release, formatDate } from "../data/release";
     </div>
   </div>
 </section>
+
+<style>
+  .req-summary dt { color: var(--muted); }
+
+  /* The first installation step includes the full installer checksum. */
+  .install-copy :global(ol > li:first-child > code) {
+    overflow-wrap: anywhere;
+  }
+</style>

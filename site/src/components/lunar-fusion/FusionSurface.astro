@@ -1,0 +1,5 @@
+---
+interface Props { variant?: "base" | "elevated" }
+const { variant = "base" } = Astro.props;
+---
+<div class:list={["lf-surface", { "lf-surface--elevated": variant === "elevated" }]}><slot /></div>

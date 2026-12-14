@@ -1,0 +1,37 @@
+[
+  {
+    "id": "github",
+    "text": "GitHub",
+    "href": "https://github.com/EinMM/lunaicore"
+  },
+  {
+    "id": "instagram",
+    "text": "Instagram",
+    "href": "https://www.instagram.com/lunaicore/"
+  },
+  {
+    "id": "x",
+    "text": "X",
+    "href": "https://x.com/lunaicore"
+  },
+  {
+    "id": "tiktok",
+    "text": "TikTok",
+    "href": "https://www.tiktok.com/@lunaicore"
+  },
+  {
+    "id": "youtube",
+    "text": "YouTube",
+    "href": "https://www.youtube.com/@LunAICore"
+  },
+  {
+    "id": "facebook",
+    "text": "Facebook",
+    "href": "https://www.facebook.com/LunaicoreHQ"
+  },
+  {
+    "id": "threads",
+    "text": "Threads",
+    "href": "https://www.threads.com/@lunaicore"
+  }
+]

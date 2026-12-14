@@ -1,4 +1,4 @@
-// Header nav and footer links of the subpage layout, EN + AR. Header: Luna, Docs, Privacy, Download. Footer: Release notes
+// Header nav and footer links of the subpage layout, EN + AR. Header: Home, Luna Desktop, Docs, Privacy, Downloads. Footer: Release notes
 // first, then Privacy & Security, the GitHub help links and the three policies. GitHub blob links stay as they are for now.
 import { routes } from "./routes";
 
@@ -6,16 +6,18 @@ const REPO = "https://github.com/EinMM/lunaicore";
 
 export const nav = {
   en: [
-    { href: routes.productsDesktop.en, text: "Luna" },
+    { href: routes.home.en, text: "Home" },
+    { href: routes.productsDesktop.en, text: "Luna Desktop" },
     { href: routes.docs.en, text: "Docs" },
     { href: routes.privacySecurity.en, text: "Privacy" },
-    { href: routes.downloads.en, text: "Download" },
+    { href: routes.downloads.en, text: "Downloads" },
   ],
   ar: [
-    { href: routes.productsDesktop.ar, text: "لونا" },
+    { href: routes.home.ar, text: "الرئيسية" },
+    { href: routes.productsDesktop.ar, text: "لونا للكمبيوتر" },
     { href: routes.docs.ar, text: "الوثائق" },
     { href: routes.privacySecurity.ar, text: "الخصوصية" },
-    { href: routes.downloads.ar, text: "تحميل" },
+    { href: routes.downloads.ar, text: "التنزيلات" },
   ],
 } as const;
 

@@ -1,0 +1,150 @@
+---
+import Art from "./LunarHorizonArt.astro";
+import { release } from "../data/release";
+import { routes } from "../data/routes";
+import "./horizon.css";
+interface Props { lang: "en" | "ar" }
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const text = ar ? {
+  title: "أفق جديد للذكاء الاصطناعي.",
+  lead: "ابدأ تجربتك مع لونا. ذكاء اصطناعي على سطح مكتبك، بطريقتك الخاصة.",
+  download: "تحميل لنظام Windows",
+  beta: "أحدث إصدار تجريبي موثق",
+  requirements: "متطلبات النظام",
+  notes: "ملاحظات الإصدار",
+  start: "دليل البدء",
+} : {
+  title: "A new horizon for intelligence.",
+  lead: "Begin your experience with Luna. AI on your desktop, on your own terms.",
+  download: "Download for Windows",
+  beta: "Latest verified Beta",
+  requirements: "System requirements",
+  notes: "Release notes",
+  start: "Getting started",
+};
+const manual = routes.docsDesktop[lang];
+
+---
+<section class="horizon lunar-fusion" id="download" aria-labelledby="horizon-title">
+  <Art />
+  <button type="button" class="horizon-stellar-control" data-stellar-control hidden
+    data-pause={ar ? "إيقاف حركة النجوم" : "Pause star animation"}
+    data-resume={ar ? "استئناف حركة النجوم" : "Resume star animation"}
+    data-reduced={ar ? "حركة النجوم متوقفة حسب تفضيل تقليل الحركة" : "Star animation disabled by reduced motion"}>
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" width="17" height="17" fill="currentColor">
+      <path data-pause-icon d="M6 4h3v12H6zm5 0h3v12h-3z" />
+      <path data-play-icon d="M7 4l9 6-9 6z" />
+    </svg>
+  </button>
+  <div class="horizon-editorial">
+    <p class="horizon-eyebrow" lang="en" dir="ltr">LUNA AI DESKTOP ASSISTANT</p>
+    <h2 id="horizon-title" data-horizon-title>{text.title}</h2>
+    <p class="horizon-lead" data-horizon-lead>{text.lead}</p>
+    <div class="horizon-launch" data-horizon-launch>
+      <a class="horizon-download" href={routes.downloads[lang]}>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor" width="19" height="19"><path d="M3 4.8 10.8 3.7v7.8H3zm8.8-1.2L21 2.3v9.2h-9.2zM3 12.5h7.8v7.8L3 19.2zm8.8 0H21v9.2l-9.2-1.3z"/></svg>
+        <span>{text.download}</span>
+      </a>
+      <p class="horizon-spec"><span>{text.beta} <bdi>{release.version}</bdi></span><span>{ar ? <>يُوصى بنظام <bdi dir="ltr">Windows 11</bdi> ‏<bdi dir="ltr">(64-bit)</bdi></> : "Windows 11 (64-bit) recommended"}</span></p>
+      <ul class="horizon-related">
+        <li><a href={manual + "requirements/"}>{text.requirements}</a></li>
+        <li><a href={routes.changelog[lang]}>{text.notes}</a></li>
+        <li><a href={manual + "install/"}>{text.start}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script>
+  const section = document.querySelector<HTMLElement>(".horizon");
+  const control = section?.querySelector<HTMLButtonElement>("[data-stellar-control]");
+  const cue = section?.querySelector("[data-horizon-title]");
+  const dawn = section?.querySelector(".horizon-dawn");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+
+  if (section && control && cue && dawn && "IntersectionObserver" in window) {
+    const scene = section;
+    const button = control;
+    const sky = dawn;
+    let inView = false;
+    let pausedByUser = false;
+    let entranceObserver: IntersectionObserver | undefined;
+    let entranceDone = motion.matches || !!location.hash || navigation?.type === "back_forward";
+
+    const updateStellar = () => {
+      if (!entranceDone || motion.matches) scene.removeAttribute("data-stellar");
+      else scene.dataset.stellar = inView && !document.hidden && !pausedByUser ? "running" : "paused";
+
+      const label = motion.matches ? button.dataset.reduced : pausedByUser ? button.dataset.resume : button.dataset.pause;
+      if (label) {
+        button.setAttribute("aria-label", label);
+        button.title = label;
+      }
+      button.setAttribute("aria-disabled", String(motion.matches));
+      button.dataset.showPlay = String(pausedByUser || motion.matches);
+    };
+
+    const finishEntrance = () => {
+      entranceObserver?.disconnect();
+      scene.removeAttribute("data-entrance");
+      entranceDone = true;
+      updateStellar();
+    };
+
+    if (!entranceDone) {
+      entranceObserver = new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (!motion.matches && !location.hash && !scene.contains(document.activeElement)) {
+          scene.dataset.entrance = "played";
+        } else {
+          finishEntrance();
+        }
+      }, { threshold: 0.2 });
+      entranceObserver.observe(cue);
+    }
+
+    sky.addEventListener("animationend", event => {
+      if (event.animationName === "lh-light") {
+        entranceDone = true;
+        updateStellar();
+      }
+    });
+    scene.addEventListener("focusin", () => {
+      if (!entranceDone && document.activeElement !== button) finishEntrance();
+    });
+    window.addEventListener("hashchange", () => {
+      if (!entranceDone) finishEntrance();
+    });
+    window.addEventListener("pagehide", () => {
+      inView = false;
+      finishEntrance();
+    });
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) {
+        const bounds = scene.getBoundingClientRect();
+        inView = bounds.bottom > 0 && bounds.top < innerHeight;
+        updateStellar();
+      }
+    });
+    motion.addEventListener("change", () => {
+      if (motion.matches && !entranceDone) finishEntrance();
+      else updateStellar();
+    });
+    document.addEventListener("visibilitychange", updateStellar);
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      updateStellar();
+    }).observe(scene);
+
+    button.addEventListener("click", () => {
+      if (motion.matches) return;
+      pausedByUser = !pausedByUser;
+      updateStellar();
+    });
+    updateStellar();
+    button.hidden = false;
+  }
+</script>

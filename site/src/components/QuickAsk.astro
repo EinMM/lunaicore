@@ -1,0 +1,184 @@
+---
+import ReviewImage from "./ReviewImage.astro";
+interface Props { lang: "en" | "ar" }
+const { lang } = Astro.props;
+const ar = lang === "ar";
+const copy = ar ? {
+  title: "الذكاء على بُعد اختصار.", support: "واصل عملك، ودع لونا تأتي إليك.",
+  preview: "عرض توضيحي بالصور", guide: "دليل الاستخدام", links: ["إعدادات الاختصار", "الخصوصية وسجل المحادثات"],
+  captions: ["نافذة Quick Ask بجانب محرر VS Code في مثال لترتيب مهام بايثون.", "مسألة ترتيب المهام نفسها في واجهة محادثات لونا."],
+  states: [
+    ["وصول فوري", "افتح لونا من منطقة الإشعارات، أو فعّل اختصار لوحة المفاتيح في الإعدادات.", "حقل كتابة السؤال في نافذة Quick Ask العربية"],
+    ["إجابات سريعة", "اطرح سؤالًا نصيًا دون فتح نافذة لونا الرئيسية. تصل الإجابة عبر المحرك المحلي أو السحابي الذي اخترته.", "إجابة لونا بالعربية عن معنى كلمة Terra"],
+    ["واصل عملك", "افتح Quick Ask من اختصار لوحة المفاتيح بينما تعمل في تطبيق آخر.", "لوحة Quick Ask العربية تعرض سؤالًا عن ترتيب المهام وإجابة بجانب كود بايثون"],
+    ["تابع في لونا", "اختر المتابعة في لونا لمواصلة العمل في واجهة المحادثات الرئيسية.", "واجهة لونا العربية تعرض سؤال جدولة المهام وردًا مع صورة مرفقة"],
+  ],
+} : {
+  title: "Intelligence. One shortcut away.", support: "Stay in your workflow. Let Luna come to you.",
+  preview: "Screenshot walkthrough", guide: "Usage guide", links: ["Shortcut settings", "Privacy and conversation history"],
+  captions: ["Quick Ask beside VS Code during a Python task-scheduling example.", "The same scheduling question in Luna’s desktop conversation view."],
+  states: [
+    ["Instant Access", "Open Luna from the notification area, or enable its keyboard shortcut in Settings.", "The question field in the English Quick Ask window"],
+    ["Quick Answers", "Ask a text question without opening Luna’s main window. Get the answer through the local or cloud engine you selected.", "Luna’s answer in English explaining the meaning of Terra"],
+    ["Stay in Flow", "Open Quick Ask with its keyboard shortcut while you work in another app.", "English Quick Ask overlay showing a task-scheduling question and answer beside Python code"],
+    ["Continue in Luna", "Choose Continue in Luna to pick up in the main conversation workspace.", "English Luna conversation view showing the scheduling question, a reply, and an attached image"],
+  ],
+};
+const windowAlt = ar ? "الجزء العلوي من نافذة Quick Ask العربية والسؤال المكتوب عن معنى Terra" : "Top of the English Quick Ask window with a typed question about the meaning of Terra";
+const windowFrame = (capture: string, alt: string) => ({
+  src: `/assets/screenshots/quick-ask-${capture}-${lang}.webp`, width: 640, height: 146, alt,
+});
+const workflow = ar ? { width: 1909, height: 1034 } : { width: 1928, height: 1032 };
+const conversation = ar ? { width: 1599, height: 1032 } : { width: 1597, height: 1032 };
+const images = [
+  [windowFrame("window", copy.states[0][2])],
+  [windowFrame("question", windowAlt), { src: `/assets/screenshots/quick-ask-answer-${lang}.webp`, width: 588, height: ar ? 80 : 96, alt: copy.states[1][2] }],
+  [{ src: `/assets/screenshots/quick-ask-workflow-${lang}.webp`, ...workflow, alt: copy.states[2][2] }],
+  [{ src: `/assets/screenshots/quick-ask-continue-${lang}.webp`, ...conversation, alt: copy.states[3][2] }],
+];
+const guideRoutes = ["settings", "privacy"];
+const order = [1, 0, 2, 3];
+---
+<section class="lunar-fusion quick-ask" id="quick-ask" aria-labelledby="quick-ask-heading" data-quick-ask>
+  <div class="lf-container qa-inner">
+    <p class="qa-kicker" lang="en" dir="ltr">Luna Quick Ask</p>
+    <h2 class="lf-heading" id="quick-ask-heading">{copy.title}</h2>
+    <p class="qa-lead">{copy.support}</p>
+    <div class="qa-tabs" role="tablist" aria-label="Luna Quick Ask" hidden>
+      {copy.states.map(([label], index) => (
+        <button type="button" role="tab" id={`qa-tab-${index}`} aria-controls={`qa-panel-${index}`} aria-selected={index === 1} tabindex={index === 1 ? 0 : -1}>{label}</button>
+      ))}
+    </div>
+    <div class="qa-panels">
+      {order.map((index) => {
+        const [title, description] = copy.states[index];
+        const frames = images[index];
+        return (
+          <section class="qa-panel" id={`qa-panel-${index}`} data-panel={index}>
+            <div class="qa-copy">
+              <p class="qa-kicker">{copy.preview}</p>
+              <h3 class="lf-subheading">{title}</h3>
+              <p>{description}</p>
+            </div>
+            <div class="qa-media">
+              <ReviewImage {lang} {frames} hold={index !== 1} />
+              {index >= 2 && <div class="qa-caption">
+                <p>{copy.captions[index - 2]}</p>
+                <a class="qa-guide" href={`${ar ? "/ar" : ""}/docs/desktop/${guideRoutes[index - 2]}/`}>{copy.links[index - 2]}</a>
+              </div>}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  // Classic inline script on purpose: the compact layout must exist before first paint
+  // and before the browser resolves a #fragment. Plain JS only (is:inline skips TypeScript).
+  (() => {
+    const release = (root) => {
+      for (const image of root.querySelectorAll("img[data-hold-src]")) {
+        image.loading = "eager";
+        image.src = image.dataset.holdSrc;
+        image.removeAttribute("data-hold-src");
+      }
+    };
+    for (const showcase of document.querySelectorAll("[data-quick-ask]")) {
+      let select2 = function(index) {
+        tabs.forEach((tab, i) => {
+          tab.tabIndex = i === index ? 0 : -1;
+          tab.setAttribute("aria-selected", String(i === index));
+        });
+        panels.forEach((panel) => {
+          const i = Number(panel.dataset.panel);
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("aria-labelledby", tabs[i].id);
+          panel.hidden = i !== index;
+          panel.inert = i !== index;
+          panel.tabIndex = i === index ? 0 : -1;
+          if (i === index) release(panel);
+        });
+      };
+      var select = select2;
+      const list = showcase.querySelector("[role=tablist]");
+      if (!list) continue;
+      const tabs = [...list.querySelectorAll("[role=tab]")];
+      const panels = [...showcase.querySelectorAll("[data-panel]")];
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => select2(index));
+        tab.addEventListener("keydown", (event) => {
+          const forward = getComputedStyle(showcase).direction === "rtl" ? -1 : 1;
+          const target = {
+            Home: 0,
+            End: tabs.length - 1,
+            ArrowLeft: index - forward,
+            ArrowRight: index + forward
+          }[event.key];
+          if (target === void 0) return;
+          event.preventDefault();
+          const next = (target + tabs.length) % tabs.length;
+          select2(next);
+          tabs[next].focus();
+        });
+      });
+      select2(1);
+      list.hidden = false;
+      showcase.dataset.ready = "";
+      // Fetch the other tabs' screenshots once the tabs are actually on screen, so switching has no wait.
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver((entries, observer) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          release(showcase);
+        }, { rootMargin: "400px 0px" }).observe(list);
+      } else release(showcase);
+    }
+  })();
+</script>
+<script is:inline>
+  // Separate on purpose: if the controller above failed, still show every screenshot.
+  for (const showcase of document.querySelectorAll("[data-quick-ask]:not([data-ready])")) {
+    for (const image of showcase.querySelectorAll("img[data-hold-src]")) {
+      image.src = image.dataset.holdSrc;
+      image.removeAttribute("data-hold-src");
+    }
+  }
+</script>
+
+<style>
+  section.quick-ask { padding-block: var(--lf-space-section); background: radial-gradient(ellipse at 75% 58%, #142443 0%, transparent 54%), radial-gradient(ellipse at 20% 85%, #2a1b43 0%, transparent 64%), var(--lf-void); border-block: 1px solid var(--lf-border); }
+  .qa-inner { max-inline-size: 80rem; }
+  .qa-kicker { color: var(--lf-lunar-glow); font-size: var(--lf-supporting); font-weight: 700; margin: 0 0 .6rem; inline-size: fit-content; }
+  .qa-lead, .qa-copy > p:last-child { color: var(--lf-secondary); }
+  .qa-lead { margin: .65rem 0 1.5rem; }
+  .qa-tabs:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .4rem; margin-block-end: .75rem; }
+  .qa-tabs button { min-block-size: 48px; font: inherit; font-size: .9rem; color: var(--lf-secondary); background: var(--lf-surface); border: 1px solid var(--lf-control-border); border-radius: var(--lf-radius-control); padding: .4rem .25rem; cursor: pointer; transition: background-color 180ms ease, color 180ms ease; }
+  .qa-tabs button:hover { background: var(--lf-hover); }
+  .qa-tabs button[aria-selected="true"] { color: var(--lf-void); background: var(--lf-lunar-glow); font-weight: 700; }
+  .qa-panel:not([hidden]) { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: var(--lf-gap); align-items: center; min-block-size: 17rem; box-sizing: border-box; padding: var(--lf-space-panel); border: 1px solid var(--lf-control-border); border-radius: var(--lf-radius-panel); background: linear-gradient(130deg,#1a1628ed,#131a2be6); box-shadow: var(--lf-shadow), var(--lf-edge); }
+  .qa-copy > p:last-child { margin-block-end: 0; }
+  .qa-media { display: grid; place-items: center; min-inline-size: 0; min-block-size: 0; background: radial-gradient(ellipse at 52% 48%, #8b5cf635, #30245538 52%, transparent 74%); }
+  .qa-media :global(.image-viewer) { max-inline-size: 40rem; animation: qa-reveal var(--lf-motion-enter) var(--lf-motion-ease) both; }
+  .qa-media :global(.frames img) { box-shadow: 0 10px 26px #08080d8c; }
+  .qa-caption { justify-self: start; font-size: var(--lf-supporting); color: var(--lf-muted); }
+  .qa-caption p { margin: 0 0 .2rem; }
+  .qa-guide { color: var(--lf-lunar-glow); text-underline-offset: .2em; }
+  [data-ready] .qa-panels { display: grid; }
+  [data-ready] .qa-panel { grid-area: 1 / 1; }
+  [data-ready] .qa-panel[hidden] { display: grid !important; visibility: hidden; opacity: 0; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: var(--lf-gap); min-block-size: 17rem; box-sizing: border-box; padding: var(--lf-space-panel); border: 1px solid transparent; }
+  @media (min-width: 681px) {
+    .qa-media { min-block-size: 16rem; }
+    .qa-media :global(.frames img) { max-block-size: 19rem; object-fit: contain; }
+  }
+  @keyframes qa-reveal { from { opacity: .8; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .qa-tabs button { transition: none; } .qa-media :global(.image-viewer) { animation: none; } }
+  @media (max-width: 680px) {
+    .qa-tabs:not([hidden]) { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .qa-panel:not([hidden]) { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto; align-content: start; gap: .7rem; min-block-size: 0; }
+    .qa-media { block-size: auto; min-block-size: 3rem; place-items: start center; }
+    [data-ready] .qa-panel, [data-ready] .qa-panel[hidden] { grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto; align-content: start; gap: .7rem; padding: calc(var(--lf-space-panel) - .25rem) var(--lf-space-panel); border: 1px solid transparent; }
+    [data-ready] .qa-panel:not([hidden]) { border-color: var(--lf-control-border); }
+  }
+</style>

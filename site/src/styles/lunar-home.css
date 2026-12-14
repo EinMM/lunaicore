@@ -1,0 +1,128 @@
+/* Keep the English Hero facts on the same number of lines during the Inter swap. */
+@font-face {
+  font-family: "Lunar Hero Facts Fallback";
+  src: local("Segoe UI");
+  font-weight: 400;
+  size-adjust: 104%;
+  ascent-override: 93.27%;
+  descent-override: 23.08%;
+  line-gap-override: 0%;
+}
+
+.lf-opening:lang(en) .lf-facts {
+  font-family: "Lunar Inter", "Lunar Hero Facts Fallback", system-ui, sans-serif;
+}
+
+.lf-site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  background: #101019ed;
+  border-block-end: 1px solid var(--lf-border);
+  backdrop-filter: blur(12px);
+}
+
+.lf-site-header .lf-header-row,
+.lf-site-header .lf-main-links,
+.lf-site-header .lf-header-actions,
+.lf-site-header .lf-wordmark {
+  display: flex;
+  align-items: center;
+  gap: clamp(.65rem, 2vw, 1.75rem);
+}
+
+.lf-site-header .lf-header-row { justify-content: space-between; min-block-size: 72px; max-inline-size: 80rem; }
+.lf-site-header .lf-wordmark { gap: .45rem; font-size: .9375rem; font-weight: 700; white-space: nowrap; }
+.lf-site-header .lf-wordmark img { display: block; }
+.lf-site-header .lf-main-links a, .lf-site-header .lf-language { color: var(--lf-secondary); padding-block: .55rem; }
+.lf-site-header .lf-main-links a:hover, .lf-site-header .lf-language:hover { color: var(--lf-text); text-decoration: underline; text-underline-offset: .3em; }
+.lf-site-header .lf-header-actions { position: relative; gap: .75rem; font-size: .875rem; }
+.lf-site-header .lf-mobile-menu { display: none; }
+.lf-site-header .lf-mobile-menu summary { display: flex; align-items: center; min-block-size: 44px; padding-inline: .65rem; border: 1px solid var(--lf-control-border); border-radius: var(--lf-radius-control); cursor: pointer; }
+.lf-site-header .lf-mobile-menu summary::marker { content: ""; }
+.lf-site-header .lf-mobile-menu summary::-webkit-details-marker { display: none; }
+.lf-site-header .lf-mobile-menu nav { position: absolute; inset-inline-end: 0; inset-block-start: calc(100% + .65rem); inline-size: min(14rem, 80vw); padding: .5rem; background: var(--lf-surface); border: 1px solid var(--lf-border); border-radius: var(--lf-radius-control); box-shadow: var(--lf-shadow); }
+.lf-site-header .lf-mobile-menu nav a { display: flex; align-items: center; padding-inline: .8rem; min-block-size: 44px; border-radius: .5rem; }
+.lf-site-header .lf-mobile-menu nav a:hover { background: var(--lf-hover); }
+.lf-site-header ~ main #principles { scroll-margin-block-start: 88px; }
+
+.lf-opening .lf-cinematic {
+  padding-block: clamp(2.25rem, 5vw, 5rem) 0;
+  overflow: clip;
+  background: radial-gradient(ellipse 45% 60% at 50% 82%, #292043, transparent 100%), var(--lf-void);
+}
+
+.lf-opening .lf-editorial { max-inline-size: 65rem; margin-inline: auto; text-align: center; }
+.lf-opening .lf-intro { margin: 0 0 .75rem; color: var(--lf-lunar-glow); font-size: var(--lf-supporting); font-weight: 700; }
+.lf-opening #lunar-title { margin: 0; font-size: var(--lf-display); line-height: var(--lf-heading-leading); letter-spacing: var(--lf-tracking); }
+.lf-opening .lf-hero-support { margin: .75rem 0 .35rem; color: var(--lf-text); font-size: clamp(1.15rem, 2.35vw, 1.85rem); font-weight: 700; line-height: var(--lf-heading-leading); }
+.lf-opening .lf-description { max-inline-size: 51ch; margin: .65rem auto 0; color: var(--lf-secondary); text-wrap: pretty; }
+.lf-opening .lf-hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .625rem; margin-block-start: 1.35rem; }
+.lf-opening .lf-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem .7rem; list-style: none; margin: .95rem 0 0; padding: 0; color: var(--lf-muted); font-size: var(--lf-supporting); }
+.lf-opening .lf-facts li + li::before { content: ""; display: inline-block; vertical-align: middle; inline-size: 3px; block-size: 3px; border-radius: 50%; background: var(--lf-lunar-glow); margin-inline-end: .7rem; }
+.lf-opening .lf-product-frame { position: relative; isolation: isolate; max-inline-size: 64rem; margin: clamp(1.7rem, 5vw, 3.75rem) auto 0; padding-block-end: clamp(1.1rem, 3vw, 2.75rem); }
+.lf-opening .lf-orbits { position: absolute; z-index: -1; pointer-events: none; inset-block-start: 12%; inset-inline-start: -12%; inline-size: 124%; color: #b494ff68; stroke: currentColor; stroke-width: 1; transform-origin: 50% 50%; }
+.lf-opening .lf-window { box-shadow: 0 0 0 7px #b190ff09, 0 0 58px #8b5cf638, 0 30px 75px #0009; border: 1px solid #8e75aa; border-radius: clamp(10px, 1.6vw, 22px); overflow: hidden; }
+.lf-opening .lf-window img { display: block; inline-size: 100%; block-size: auto; }
+.lf-opening .lf-product-note { position: absolute; inset-inline-end: clamp(-1.25rem, -1vw, -.5rem); inset-block-end: clamp(2rem, 6vw, 5rem); max-inline-size: 20ch; padding: .65rem .9rem; border: 1px solid var(--lf-control-border); border-radius: 12px; background: var(--lf-elevated); box-shadow: var(--lf-shadow); color: var(--lf-text); font-size: .875rem; line-height: 1.5; }
+.lf-opening .lf-trust { background: var(--lf-midnight); border-block: 1px solid var(--lf-border); }
+.lf-opening .lf-trust ul { margin-block: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); list-style: none; max-inline-size: 74rem; }
+.lf-opening .lf-trust li { display: flex; align-items: center; justify-content: center; gap: .55rem; min-block-size: 70px; padding: .65rem; color: var(--lf-secondary); font-size: .875rem; }
+.lf-opening .lf-trust li + li { border-inline-start: 1px solid var(--lf-border); }
+.lf-opening .lf-trust-icon { flex: 0 0 20px; block-size: 20px; background: var(--lf-lunar-glow); mask: var(--lf-icon) center / contain no-repeat; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lf-opening .lf-orbits { animation: lf-orbit-settle 780ms var(--lf-motion-ease) both; }
+  .lf-opening .lf-product-frame { animation-duration: 580ms; }
+}
+
+@keyframes lf-orbit-settle {
+  from { opacity: .65; transform: rotate(-2deg); }
+  to { opacity: 1; transform: rotate(0); }
+}
+
+@media (max-width: 760px) {
+  .lf-site-header .lf-header-row { min-block-size: 64px; }
+  .lf-site-header .lf-main-links, .lf-site-header .lf-header-download { display: none; }
+  .lf-site-header .lf-mobile-menu { display: block; }
+  .lf-site-header .lf-wordmark img { inline-size: 34px; block-size: 34px; }
+  .lf-site-header .lf-wordmark { font-size: .8rem; }
+  .lf-site-header .lf-header-actions { gap: .5rem; }
+  .lf-opening .lf-product-note { position: static; margin-block-start: .75rem; max-inline-size: none; width: fit-content; margin-inline: auto; box-shadow: none; }
+  .lf-opening .lf-orbits { opacity: .55; }
+  .lf-opening .lf-trust ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .lf-opening .lf-trust li { min-block-size: 54px; justify-content: flex-start; padding-inline: .35rem; }
+  .lf-opening .lf-trust li:nth-child(3) { border-inline-start: 0; }
+  .lf-opening .lf-trust li:nth-child(n+3) { border-block-start: 1px solid var(--lf-border); }
+}
+
+.lf-opening .lf-vision-frame { max-inline-size: 60rem; }
+.lf-opening:lang(ar) .lf-vision-frame { max-inline-size: 68rem; }
+.lf-opening .lf-vision-frame .lf-product-note {
+  position: relative;
+  inset: auto;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  inline-size: fit-content;
+  max-inline-size: min(100%, 25rem);
+  box-sizing: border-box;
+  margin-block: -.2rem 0;
+  margin-inline: auto 1.25rem;
+  text-align: start;
+}
+.lf-opening .lf-vision-frame .lf-product-note img {
+  flex: none;
+  inline-size: clamp(4rem, 9vw, 6.5rem);
+  block-size: auto;
+  border-radius: 6px;
+}
+@media (max-width: 760px) {
+  .lf-opening .lf-vision-frame .lf-product-note { margin-block-start: .8rem; margin-inline: auto; }
+  .lf-opening .lf-vision-frame .lf-orbits { opacity: .42; }
+}
+
+/* Let enlarged text reflow on compact homepages without changing font sizes. */
+@media (max-width: 430px) {
+  main { overflow-wrap: anywhere; }
+}

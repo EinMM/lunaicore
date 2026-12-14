@@ -1,0 +1,34 @@
+---
+import { navigation } from "../data/navigation";
+import { ui, type Lang } from "../i18n/page";
+import { navigationAnchors } from "../data/navigation";
+interface Props { lang: Lang; context: "home" | "inner" | "docs" | "start"; path: string; alt: string; articleAnchors?: string[] }
+const { lang, context, path, alt, articleAnchors } = Astro.props;
+const fallback = path === "/404.html";
+const anchors = fallback ? [] : [...navigationAnchors(lang, path).map(id => id + ":" + id), ...(articleAnchors ?? [])];
+const languageLabel = fallback ? "Arabic homepage / الرئيسية بالعربية" : undefined;
+const t = ui[lang as "en" | "ar"];
+const { home, links, download, menu, brand } = navigation(lang, path);
+---
+<header class="ln-header" data-ln-context={context} data-ln-path={path} data-ln-anchors={anchors.join(" ")}>
+  <div class="ln-row">
+    <a class="ln-brand" href={home} aria-label={brand} aria-current={path === home ? "page" : undefined}>
+      <img src="/assets/logo/luna-core.png" width="42" height="42" alt="" />
+      <span lang="en" dir="ltr">Luna AI Core</span>
+    </a>
+    <nav class="ln-primary" aria-label={t.navAria}>
+      {links.map(l => <a href={l.href} data-ln-id={l.id} data-ln-parent={l.parent ? "true" : undefined} aria-current={l.exact ? "page" : undefined}>{l.label}</a>)}
+    </nav>
+    <div class="ln-actions">
+      <a class="ln-language" data-ln-language href={alt} aria-label={languageLabel} hreflang={t.switchLang} lang={t.switchLang}>{fallback ? "الرئيسية بالعربية" : t.switchText}</a>
+      <a class="ln-download ln-desktop-cta" href={download.href} aria-current={download.exact ? "page" : undefined}>{download.label}</a>
+      <details class="ln-mobile">
+        <summary>{menu}<span aria-hidden="true"></span></summary>
+        <nav aria-label={t.navAria}>
+          {links.map(l => <a href={l.href} data-ln-id={l.id} data-ln-parent={l.parent ? "true" : undefined} aria-current={l.exact ? "page" : undefined}>{l.label}</a>)}
+          <a class="ln-download" href={download.href} aria-current={download.exact ? "page" : undefined}>{download.label}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

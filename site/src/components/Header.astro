@@ -1,16 +1,19 @@
 ---
 // Subpage header (skip link + navbar + language link). One language per page.
 import { ui } from "../i18n/page";
+import { routes } from "../data/routes";
 
 const { lang, path, altPath } = Astro.props;
-const t = ui[lang as "en" | "ar"];
+const locale = lang as "en" | "ar";
+const t = ui[locale];
+const isHome = path === routes.home[locale];
 const other = ui[t.switchLang as "en" | "ar"];
 ---
   <a class="skip-link" href="#main">{t.skip}</a>
-  <header class="navbar">
+  <header class:list={["navbar", { "lunar-navbar": isHome }]}>
     <div class="container nav-inner">
       <a class="brand" href={t.home} aria-label={t.brandAria}>
-        <img src="/assets/logo/luna-logo-flat.png" alt="Luna">
+        <img src="/assets/logo/luna-core.png" width="46" height="46" alt="">
       </a>
 
       <nav class="page-nav" aria-label={t.navAria}>
@@ -24,3 +27,12 @@ const other = ui[t.switchLang as "en" | "ar"];
       </div>
     </div>
   </header>
+
+<style>
+  .lunar-navbar { background: #0c0a16e8; border-block-end-color: #353045; }
+  .page-nav a { display: inline-flex; align-items: center; min-block-size: 34px; }
+  .navbar a:focus-visible { outline: 2px solid #d6bcff; outline-offset: 3px; }
+  @media (max-width: 850px) {
+    .page-nav { gap: 4px 14px; }
+  }
+</style>

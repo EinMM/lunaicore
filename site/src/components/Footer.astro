@@ -1,19 +1,58 @@
 ---
-// Subpage footer. The landing keeps its own footer (data-en/data-ar text, social links, #year filled by site.js).
-import { ui } from "../i18n/page";
-
-const { lang } = Astro.props;
-const t = ui[lang as "en" | "ar"];
+import { brand, footerNavigation } from "../data/orbital-footer";
+interface Props { lang: "en" | "ar"; context: "home" | "inner" }
+const { lang, context } = Astro.props;
+const data = footerNavigation(lang);
+const copy = brand[lang];
 const year = new Date().getFullYear();
 ---
-  <footer>
-    <div class="container footer-inner">
-      <span class="footer-brand"><img class="footer-logo" src="/assets/logo/luna-logo-mono.png" alt="" aria-hidden="true">© {year} Luna AI Core</span>
-      <span>{t.builtBy}</span>
-      <a href="https://github.com/EinMM/lunaicore">GitHub ↗</a>
+<footer class="orbital-footer" data-context={context}>
+  <div class="orbital-main">
+    <div class="orbital-brand">
+      <div class="orbital-mark" aria-hidden="true">
+        <svg viewBox="0 0 214 126" width="214" height="126" focusable="false">
+          <defs>
+            <mask id="orbital-clear"><rect width="214" height="126" fill="white"/><ellipse cx="107" cy="63" rx="44" ry="32" fill="black"/></mask>
+            <linearGradient id="orbital-stroke"><stop stop-color="#62539a" stop-opacity=".24"/><stop offset=".54" stop-color="#a58bf2" stop-opacity=".65"/><stop offset="1" stop-color="#6753a6" stop-opacity=".28"/></linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#orbital-stroke)" mask="url(#orbital-clear)">
+            <ellipse cx="107" cy="63" rx="94" ry="35" transform="rotate(-20 107 63)"/>
+            <ellipse cx="107" cy="63" rx="85" ry="39" transform="rotate(19 107 63)" opacity=".56"/>
+          </g>
+          <circle cx="189" cy="35" r="2" fill="#c4b5fd" opacity=".77"/>
+          <circle cx="38" cy="91" r="1.4" fill="#a78bfa" opacity=".61"/>
+        </svg>
+        <img src="/assets/logo/luna-core.png" width="82" height="82" alt="" decoding="async" loading="lazy" />
+      </div>
+      <p class="orbital-wordmark" lang="en" dir="ltr">Luna AI Core</p>
+      <p class="orbital-tagline">{copy.tagline}</p>
+      <p class="orbital-description">{copy.description}</p>
     </div>
-
-    <nav class="container footer-links" aria-label={t.footerAria}>
-      {t.footerLinks.map((item) => <a href={item.href}>{item.text}</a>)}
-    </nav>
-  </footer>
+    {(["explore", "resources", "community"] as const).map(group => (
+      <nav class:list={["orbital-group", "orbital-" + group]} aria-labelledby={"orbital-" + group + "-title"}>
+        <h2 id={"orbital-" + group + "-title"}>{data.labels[group]}</h2>
+        {group === "community" && (
+          <ul class="orbital-social">
+            {data.social.map(link => (
+              <li><a href={link.href} lang="en" dir={lang === "ar" ? "rtl" : "ltr"} rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d={link.icon}/></svg>
+                <span dir={lang === "ar" ? "ltr" : undefined}>{link.text}</span></a></li>
+            ))}
+          </ul>
+        )}
+        <ul class:list={["orbital-links",group==="community"&&"orbital-participation"]}>
+          {data[group].map(link => <li><a href={link.href}>{link.text}</a></li>)}
+        </ul>
+      </nav>
+    ))}
+  </div>
+  <div class="orbital-foundation">
+    <div class="orbital-foundation-inner">
+      <div class="orbital-credit"><span dir="ltr" lang="en">© {year} Luna AI Core</span><span>{data.byline}</span></div>
+      <nav aria-label={data.labels.policies}><ul class="orbital-policies">
+        {data.policies.map(link => <li><a href={link.href}>{link.text}</a></li>)}
+      </ul></nav>
+      <a class="orbital-top" href="#top"><span aria-hidden="true">↑</span>{data.labels.top}</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,58 @@
+---
+import FusionButton from "./lunar-fusion/FusionButton.astro";
+import { routes } from "../data/routes";
+import { ui, type Lang } from "../i18n/page";
+
+interface Props { lang: Lang; altPath: string }
+const { lang, altPath } = Astro.props;
+const locale = ui[lang];
+const labels = lang === "ar"
+  ? { products: "المنتجات", about: "عن لونا", support: "الدعم", menu: "القائمة", download: "التنزيلات", brand: "Luna AI Core — الرئيسية" }
+  : { products: "Products", about: "About", support: "Support", menu: "Menu", download: "Downloads", brand: "Luna AI Core home" };
+const links = [
+  { label: labels.products, href: routes.productsDesktop[lang] },
+  { label: labels.about, href: "#principles" },
+  { label: labels.support, href: routes.support[lang] },
+];
+---
+<a class="skip-link" href="#main">{locale.skip}</a>
+<header class="lunar-fusion lf-site-header">
+  <div class="lf-container lf-header-row">
+    <a class="lf-wordmark" href={routes.home[lang]} aria-label={labels.brand} aria-current="page">
+      <img src="/assets/logo/luna-core.png" width="42" height="42" alt="" />
+      <span lang="en" dir="ltr">Luna AI Core</span>
+    </a>
+    <nav class="lf-main-links" aria-label={locale.navAria}>
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="lf-header-actions">
+      <a class="lf-language" href={altPath} hreflang={locale.switchLang} lang={locale.switchLang}>{locale.switchText}</a>
+      <div class="lf-header-download"><FusionButton href={routes.downloads[lang]} variant="secondary">{labels.download}</FusionButton></div>
+      <details class="lf-mobile-menu">
+        <summary>{labels.menu}</summary>
+        <nav aria-label={locale.navAria}>
+          {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+          <a href={routes.downloads[lang]}>{labels.download}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".lf-mobile-menu");
+  const about = menu?.querySelector<HTMLAnchorElement>('a[href="#principles"]');
+  const summary = menu?.querySelector("summary");
+
+  if (menu) {
+    about?.addEventListener("click", () => {
+      menu.open = false;
+      document.querySelector<HTMLElement>("#principles")?.focus({ preventScroll: true });
+    });
+  }
+  menu?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    summary?.focus();
+  });
+</script>

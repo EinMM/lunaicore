@@ -1,0 +1,62 @@
+---
+const stars = [[84,102,1],[192,197,1],[261,63,1],[356,139,1.35],[486,89,.8],[533,184,.8],[633,45,.85],[756,111,.8],[913,64,1],[992,128,.85],[1097,86,.8],[1191,192,1.2],[1255,108,.8],[1341,161,1],[1428,71,1],[1518,198,1.25],[1591,115,.8],[298,217,.75],[116,250,.75],[1282,245,.85],[1460,248,.7],[552,59,.5],[1036,36,.65],[427,38,.65]];
+const whisper = new Map([
+  [3, [5.2, .35]], [6, [6.4, .8]], [7, [4.8, 1.25]],
+  [8, [7.6, .15]], [9, [5.9, 1.5]], [13, [6.9, .55]],
+]);
+const craters = [[226,560,128,27,-17],[353,618,76,20,-8],[440,541,52,12,-12],[533,502,89,18,-8],[650,566,94,22,3],[785,482,51,10,1],[869,610,126,27,-7],[1002,523,75,15,7],[1077,579,136,29,13],[1192,512,51,14,14],[1281,606,66,18,17],[1440,604,81,16,20]];
+---
+<div class="horizon-art" aria-hidden="true">
+  <svg viewBox="0 0 1680 760" preserveAspectRatio="xMidYMid slice" focusable="false" aria-hidden="true">
+    <defs>
+      <radialGradient id="lh-atmos">
+        <stop stop-color="#9470dd" stop-opacity=".52" />
+        <stop offset=".45" stop-color="#6644ac" stop-opacity=".24" />
+        <stop offset="1" stop-color="#32205b" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="lh-rock" cx=".52" cy="0" r=".82">
+        <stop stop-color="#4c395f" />
+        <stop offset=".22" stop-color="#332641" />
+        <stop offset=".52" stop-color="#171327" />
+        <stop offset="1" stop-color="#080b19" />
+      </radialGradient>
+      <linearGradient id="lh-edge">
+        <stop stop-color="#2e214c" stop-opacity="0" />
+        <stop offset=".24" stop-color="#7052aa" stop-opacity=".58" />
+        <stop offset=".5" stop-color="#c8aaf8" stop-opacity=".84" />
+        <stop offset=".76" stop-color="#7654a9" stop-opacity=".55" />
+        <stop offset="1" stop-color="#2e214c" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="lh-crater" x2="0" y2="1">
+        <stop stop-color="#171024" />
+        <stop offset=".66" stop-color="#2b203b" />
+        <stop offset="1" stop-color="#77618f" />
+      </linearGradient>
+      <filter id="lh-soft" x="-20%" y="-80%" width="140%" height="270%"><feGaussianBlur stdDeviation="11" /></filter>
+      <clipPath id="lh-surface-clip"><path d="M-220 760Q120 435 840 428Q1560 435 1900 760Z" /></clipPath>
+    </defs>
+    <g fill="#dcd2fa">
+      {stars.map(([x, y, r], i) => {
+        const rest = i % 3 === 0 ? ".52" : ".27";
+        const cycle = whisper.get(i);
+        return <circle cx={x} cy={y} r={r} opacity={rest} data-whisper-star={cycle ? i : undefined}
+          style={cycle ? `--stellar-rest:${rest};--stellar-duration:${cycle[0]}s;--stellar-delay:${cycle[1]}s` : undefined} />;
+      })}
+    </g>
+    <ellipse class="horizon-dawn" cx="840" cy="414" rx="805" ry="208" fill="url(#lh-atmos)" />
+    <path d="M-220 760Q120 435 840 428Q1560 435 1900 760Z" fill="url(#lh-rock)" />
+    <g clip-path="url(#lh-surface-clip)">
+      <path d="M-50 695Q270 535 543 519T933 509Q1333 536 1700 712M80 735Q268 624 545 602T996 583Q1334 614 1610 736" fill="none" stroke="#856b9b" stroke-opacity=".15" stroke-width="16" filter="url(#lh-soft)" />
+      {craters.map(([x,y,rx,ry,angle], i) => (
+        <ellipse cx={x} cy={y} rx={rx} ry={ry} transform={`rotate(${angle} ${x} ${y})`} fill="url(#lh-crater)" opacity={i % 2 ? ".25" : ".38"} />
+      ))}
+      <path d="M-68 704Q295 561 609 552M907 543Q1230 560 1610 720" fill="none" stroke="#9075ab" stroke-opacity=".10" stroke-width="2" />
+    </g>
+    <g class="horizon-rim" fill="none" stroke="url(#lh-edge)">
+      <path d="M-220 760Q120 435 840 428Q1560 435 1900 760" stroke-width="12" filter="url(#lh-soft)" />
+      <path d="M-220 760Q120 435 840 428Q1560 435 1900 760" stroke-width="1.6" />
+    </g>
+  </svg>
+</div>
+
+

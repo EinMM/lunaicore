@@ -1,0 +1,239 @@
+---
+interface Props { lang: "en" | "ar" }
+const { lang } = Astro.props;
+const copy = {
+  en: {
+    eyebrow: "Freedom of Intelligence", title: "Your intelligence. Your choice.", subtitle: "Three ways to run AI. You decide.",
+    switchLabel: "العربية", modes: ["Local", "Cloud", "Hybrid"], device: "Your Windows PC", local: "Local AI", luna: "Luna", cloud: "Cloud AI",
+    note: "The diagram shows your processing options.",
+    descriptions: [
+      ["Intelligence on your device.", "Run a compatible model on your Windows PC. Once the model is installed and configured for local use, you can chat offline.", "Cloud and web features require internet access."],
+      ["Connect to cloud intelligence.", "Luna runs on your PC while your chosen provider processes eligible requests. Connect Google Gemini or OpenAI with your own API key and an internet connection.", "Provider charges may apply."],
+      ["The freedom to combine both.", "Use local and cloud AI in one workspace. Choose the engine for individual messages, or let your configured priority guide eligible requests, with privacy safeguards.", "Private conversations stay local. Certain cloud transfers, such as images, require your permission."],
+    ],
+    diagrams: [
+      "Luna and Local AI are inside your Windows PC. The local processing path is highlighted. Cloud AI is outside your PC and its path is dimmed.",
+      "Luna stays inside your Windows PC. The highlighted path leads to Cloud AI, outside your PC. The Local AI path is dimmed.",
+      "Luna and Local AI are inside your Windows PC. Cloud AI is outside. Both paths are highlighted to show available choices. Your settings help determine which one is used.",
+    ],
+  },
+  ar: {
+    eyebrow: "حرية الذكاء", title: "ذكاؤك. اختيارك.", subtitle: "ثلاثة أوضاع تشغيل. أنت من يختار.",
+    switchLabel: "English", modes: ["محلي", "سحابي", "هجين"], device: "جهازك بنظام Windows", local: "الذكاء المحلي", luna: "لونا", cloud: "الذكاء السحابي",
+    note: "يوضّح الرسم خيارات المعالجة المتاحة لك.",
+    descriptions: [
+      ["ذكاء يعمل على جهازك.", "شغّل نموذجًا متوافقًا على جهازك بنظام Windows. بعد تثبيت النموذج وإعداده للتشغيل المحلي، يمكنك المحادثة دون اتصال بالإنترنت.", "تتطلّب ميزات السحابة والويب اتصالًا بالإنترنت."],
+      ["اتصل بالذكاء السحابي.", "تعمل لونا على جهازك بينما يعالج المزوّد الذي تختاره الطلبات المؤهّلة. اتصل بـ Google Gemini أو OpenAI باستخدام مفتاح API الخاص بك واتصال بالإنترنت.", "قد يفرض المزوّد رسومًا."],
+      ["حرية الجمع بين العالمين.", "استخدم الذكاء المحلي والسحابي في مساحة عمل واحدة. اختر المحرك لكل رسالة عند الحاجة، أو دع أولوية التشغيل التي حددتها توجّه الطلبات المؤهلة، مع مراعاة ضوابط الخصوصية.", "تبقى المحادثات الخاصة على جهازك. وتتطلّب بعض عمليات الإرسال إلى السحابة، مثل إرسال الصور، إذنك."],
+    ],
+    diagrams: [
+      "تظهر لونا والذكاء المحلي داخل جهازك بنظام Windows. المسار المحلي بارز، ومسار الذكاء السحابي خارج الجهاز خافت.",
+      "تبقى لونا داخل جهازك بنظام Windows. يبرز المسار المؤدي إلى الذكاء السحابي خارج جهازك، ويخفت المسار المحلي.",
+      "تظهر لونا والذكاء المحلي داخل جهازك بنظام Windows، والذكاء السحابي خارجه. يبرز المساران لإظهار الخيارات المتاحة، وتساعد إعداداتك في تحديد المسار المستخدم.",
+    ],
+  },
+};
+const t = copy[lang];
+const ids = ["local", "cloud", "hybrid"] as const;
+const icons = {
+  local: '<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8m-4-3.5V20m-4-9.5 2 2 4-4"/>',
+  cloud: '<path d="M7 18a4 4 0 0 1-.35-7.98 5.75 5.75 0 0 1 11.13 1.22h.72a3.38 3.38 0 0 1 0 6.76Z"/>',
+  hybrid: '<circle cx="12" cy="12" r="2.2"/><circle cx="4.5" cy="5" r="1.6"/><circle cx="19.5" cy="19" r="1.6"/><path d="m6 6.4 4.4 4.1m3.2 3 4.3 4.1"/>',
+};
+---
+<freedom-modes class="freedom" dir={lang === "ar" ? "rtl" : "ltr"}>
+  <section class="freedom-inner" aria-labelledby="freedom-heading">
+    <header class="intro">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 id="freedom-heading">{t.title}</h2>
+      <p class="subtitle">{t.subtitle}</p>
+    </header>
+    <div class="modes" role="tablist" aria-label={t.eyebrow} hidden>
+      {ids.map((id, i) => (
+        <button type="button" role="tab" id={`freedom-mode-${id}`} data-mode={id} aria-controls={`freedom-panel-${id}`} aria-selected={i === 0} tabindex={i === 0 ? 0 : -1}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[id]} />
+          <span>{t.modes[i]}</span>
+        </button>
+      ))}
+    </div>
+    <div class="stage" data-mode="local">
+      <figure class="visual">
+        <div class="network" role="img" aria-label={t.diagrams[0]}>
+          <svg class="network-art" viewBox="0 0 620 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="freedom-dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c4b5fd" opacity=".19"/></pattern>
+              <radialGradient id="freedom-dot-mask"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+              <mask id="freedom-grid-fade"><rect width="620" height="360" fill="url(#freedom-dot-mask)"/></mask>
+              <linearGradient id="freedom-device-fill" x2="1" y2="1"><stop stop-color="#27203d"/><stop offset="1" stop-color="#151322"/></linearGradient>
+            </defs>
+            <rect width="620" height="360" fill="url(#freedom-dots)" mask="url(#freedom-grid-fade)"/>
+            <g class="geometry">
+              <ellipse cx="310" cy="184" rx="223" ry="99" fill="none" stroke="#a992ec" stroke-opacity=".14" stroke-dasharray="3 8" transform="rotate(-13 310 184)"/>
+              <rect class="device" x="25" y="56" width="363" height="251" rx="34" fill="url(#freedom-device-fill)" stroke="#695491" stroke-width="1"/>
+              <path d="M31 107v-16a29 29 0 0 1 29-29h23m251 239h20a29 29 0 0 0 29-29v-15" fill="none" stroke="#a88df8" stroke-opacity=".45"/>
+              <path class="path local-path" d="M126 184H310"/>
+              <path class="path cloud-path" d="M310 184H509"/>
+              <circle class="junction" cx="387" cy="184" r="4"/>
+            </g>
+          </svg>
+          <span class="device-label" aria-hidden="true">{t.device}</span>
+          <div class="node local-node" aria-hidden="true"><span class="node-disc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons.local} /></span><span class="node-label">{t.local}</span></div>
+          <div class="node luna-node" aria-hidden="true"><span class="node-disc"><img src="/assets/logo/luna-core.png" width="58" height="58" alt=""></span><span class="node-label">{t.luna}</span></div>
+          <div class="node cloud-node" aria-hidden="true"><span class="node-disc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons.cloud} /></span><span class="node-label">{t.cloud}</span></div>
+        </div>
+        <figcaption>{t.note}</figcaption>
+      </figure>
+      <div class="panels">
+        {ids.map((id, i) => (
+          <section class="panel" id={`freedom-panel-${id}`} aria-labelledby={`freedom-title-${id}`} data-diagram={t.diagrams[i]}>
+            <h3 id={`freedom-title-${id}`}>{t.descriptions[i][0]}</h3>
+            <p>{t.descriptions[i][1]}</p>
+            <p class="qualification">{t.descriptions[i][2]}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</freedom-modes>
+
+<style>
+.freedom { display: block; padding-block: clamp(3rem, 7vw, 6rem); color: var(--freedom-white); background: radial-gradient(ellipse at 50% 24%, #22172f 0%, #101019 55%, #08080d 92%); --freedom-soft: #c4b5fd; --freedom-white: #f5f3ff; --freedom-muted: #c6bfd4; --freedom-pace: 220ms; --freedom-ease: cubic-bezier(.22,1,.36,1); font: 400 1rem/1.6 "Lunar Inter", system-ui, sans-serif; }
+.freedom:lang(ar) { font-family: "Lunar Plex Arabic", system-ui, sans-serif; line-height: 1.75; }
+.freedom-inner { max-inline-size: 83rem; margin-inline: auto; padding-inline: clamp(1rem,4vw,3rem); }
+.freedom :focus-visible { outline: 2px solid #ded0ff; outline-offset: 4px; }
+.freedom [hidden] { display: none; }
+
+.intro { text-align: center; margin-inline: auto; }
+.eyebrow { margin: 0 0 .5rem; color: var(--freedom-soft); font-size: .875rem; font-weight: 700; }
+h2 { margin: 0; font-size: clamp(2.1rem,5.1vw,4.7rem); line-height: 1.09; letter-spacing: -.05em; text-wrap: balance; }
+:lang(ar) h2 { line-height: 1.27; letter-spacing: normal; }
+.subtitle { color: var(--freedom-muted); margin: .65rem 0 0; font-size: clamp(1rem,1.8vw,1.25rem); }
+.modes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; inline-size: min(100%,31rem); margin: clamp(1.15rem,3vw,2rem) auto clamp(1.15rem,2.6vw,1.9rem); padding: .3rem; border: 1px solid #4f405f; border-radius: 16px; background: #0b0a13b5; }
+.modes button { min-inline-size: 0; min-block-size: 48px; padding: .35rem .45rem; display: flex; align-items: center; justify-content: center; gap: .38rem; border: 1px solid transparent; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-weight: 650; cursor: pointer; transition: background var(--freedom-pace),color var(--pace),border-color var(--pace); }
+.modes button svg { inline-size: 1.04rem; block-size: 1.04rem; flex: 0 0 auto; }
+.modes button:hover { background: #29203a; color: var(--freedom-white); }
+.modes button[aria-selected="true"] { background: #382854; border-color: #8063ad; color: var(--white); box-shadow: inset 0 1px #c4b5fd21; }
+.stage { display: grid; grid-template-areas: "visual" "copy"; align-items: center; gap: 1rem; padding: clamp(.75rem,2.1vw,1.65rem); border: 1px solid #473550; border-radius: clamp(18px,2.5vw,30px); background: radial-gradient(ellipse at 85% 4%, #21182f 0%, transparent 67%), #101019; box-shadow: 0 18px 48px #05040970; }
+.modes[hidden] + .stage { margin-block-start: 1.4rem; }
+.visual { grid-area: visual; margin: 0; min-inline-size: 0; }
+.network { position: relative; isolation: isolate; aspect-ratio: 620 / 360; min-block-size: 12.5rem; border: 1px solid #3d3051; border-radius: 20px; overflow: clip; background: radial-gradient(ellipse at 51% 46%, #322244 0%, #161323 48%, #0b0a13 84%); }
+.network { inline-size: 100%; }
+.network-art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: -1; }
+.freedom[dir="rtl"] .network-art { transform: scaleX(-1); }
+.path { fill: none; stroke: #74678c; stroke-width: 2; stroke-dasharray: 3 8; opacity: .68; transition: opacity var(--pace),stroke var(--pace),filter var(--pace); }
+.junction { fill: #a094bd; }
+.node { position: absolute; inset-block-start: 51.11%; transform: translateY(-50%); display: grid; justify-items: center; inline-size: 28%; }
+.local-node { inset-inline-start: 6.3226%; }
+.luna-node { inset-inline-start: 36%; }
+.cloud-node { inset-inline-start: 68.0968%; }
+.node-disc { inline-size: clamp(2.45rem,6vw,4.45rem); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #191525; color: #b8abc9; border: 1px solid #6f5e86; box-shadow: 0 0 0 .3rem #a184da10; transition: color var(--pace),background var(--pace),border-color var(--pace),box-shadow 330ms var(--freedom-ease); }
+.node-disc svg { inline-size: 49%; block-size: 49%; }
+.luna-node .node-disc { inline-size: clamp(2.85rem,7.4vw,5.25rem); background: #27203e; border-color: #a78ce0; box-shadow: 0 0 0 .35rem #b796f524,0 0 30px #ac7cf243; }
+.node-disc img { inline-size: 74%; block-size: auto; }
+.node-label { position: absolute; inset-block-start: calc(100% + .42rem); color: var(--muted); font-size: clamp(.66rem,1.5vw,.98rem); font-weight: 700; text-align: center; line-height: 1.3; }
+.luna-node .node-label { color: var(--white); }
+.device-label { position: absolute; inset-block-start: 21%; inset-inline-start: 7.7%; font-size: clamp(.66rem,1.48vw,.9rem); color: #cbbce9; font-weight: 700; }
+[data-mode="local"] .local-path, [data-mode="cloud"] .cloud-path, [data-mode="hybrid"] .path { opacity: 1; stroke: #c4b5fd; stroke-dasharray: none; filter: drop-shadow(0 0 5px #9d77ffb0); }
+[data-mode="local"] .local-node .node-disc, [data-mode="cloud"] .cloud-node .node-disc, [data-mode="hybrid"] :is(.local-node,.cloud-node) .node-disc { color: var(--white); border-color: var(--soft); background: #34234d; box-shadow: 0 0 0 .3rem #b796f521,0 0 20px #9a6ff04a; }
+[data-mode="local"] .local-node .node-label, [data-mode="cloud"] .cloud-node .node-label, [data-mode="hybrid"] .node-label { color: var(--white); }
+figcaption { margin-block-start: .45rem; color: var(--muted); font-size: .8rem; text-align: center; }
+.panels { grid-area: copy; min-inline-size: 0; padding: .35rem clamp(.35rem,2vw,1.4rem) .9rem; }
+.panel + .panel { margin-block-start: 1.2rem; }
+.stage[data-ready] .panels { display: grid; }
+.stage[data-ready] .panel { grid-area: 1 / 1; margin: 0; align-self: center; }
+.stage[data-ready] .panel[hidden] { display: block !important; visibility: hidden; opacity: 0; }
+.stage[data-ready] .panel:not([hidden]) { animation: freedom-reveal var(--pace) var(--ease) both; }
+h3 { font-size: clamp(1.55rem,3.2vw,2.8rem); line-height: 1.18; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+:lang(ar) h3 { letter-spacing: normal; line-height: 1.32; }
+.panel p { margin: .6rem 0 0; color: var(--muted); max-inline-size: 50ch; }
+.panel .qualification { margin-block-start: .9rem; border-inline-start: 2px solid #a583da; padding-inline-start: .7rem; color: #ddd1f2; font-size: .92rem; }
+@keyframes freedom-reveal { from { opacity: .84; } }
+@media (min-width: 1024px) {
+  .stage { grid-template-columns: minmax(0,.83fr) minmax(0,1.17fr); grid-template-areas: "copy visual"; }
+  .panels { padding: 1.35rem 1.35rem 1.35rem clamp(1.1rem,3vw,2.5rem); padding-inline-start: clamp(1.1rem,3vw,2.5rem); padding-inline-end: 1.35rem; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .stage { max-inline-size: 46rem; margin-inline: auto; }
+}
+@media (max-width: 420px) {
+  .modes button { font-size: .9rem; }
+  .node-label, .device-label { font-size: .68rem; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  main { padding-block-start: 1.25rem; }
+  .topbar { padding-block: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modes button, .path, .node-disc { transition: none; }
+  .stage[data-ready] .panel:not([hidden]) { animation: none; }
+}
+
+
+</style>
+
+<script is:inline>
+  // Classic inline script on purpose: the compact layout must exist before first paint
+  // and before the browser resolves a #fragment. Plain JS only (is:inline skips TypeScript).
+  (() => {
+    class FreedomModes extends HTMLElement {
+      connectedCallback() {
+        if (this.dataset.initialized !== void 0) return;
+        this.dataset.initialized = "";
+        const direction = this.dir;
+        const tabs = [...this.querySelectorAll('[role="tab"]')];
+        const list = this.querySelector('[role="tablist"]');
+        const stage = this.querySelector(".stage");
+        const network = this.querySelector(".network");
+        const panels = tabs.map((tab) => this.querySelector("#" + tab.getAttribute("aria-controls")));
+        function select(index) {
+          stage.dataset.mode = tabs[index].dataset.mode ?? "local";
+          network.setAttribute("aria-label", panels[index].dataset.diagram ?? "");
+          tabs.forEach((tab, i) => {
+            const selected = i === index;
+            tab.setAttribute("aria-selected", String(selected));
+            panels[i].hidden = panels[i].inert = !selected;
+            panels[i].tabIndex = selected ? 0 : -1;
+          });
+        }
+        function focusTab(index) {
+          tabs.forEach((tab, i) => {
+            tab.tabIndex = i === index ? 0 : -1;
+          });
+          tabs[index].focus();
+        }
+        tabs.forEach((tab, i) => {
+          panels[i].setAttribute("role", "tabpanel");
+          panels[i].setAttribute("aria-labelledby", tab.id);
+          tab.addEventListener("click", () => {
+            focusTab(i);
+            select(i);
+          });
+          tab.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              select(i);
+              return;
+            }
+            const step = direction === "rtl" ? -1 : 1;
+            const keys = { ArrowRight: i + step, ArrowLeft: i - step, Home: 0, End: tabs.length - 1 };
+            const next = keys[event.key];
+            if (next === void 0) return;
+            event.preventDefault();
+            focusTab((next + tabs.length) % tabs.length);
+          });
+        });
+        list.addEventListener("focusout", (event) => {
+          if (!list.contains(event.relatedTarget)) {
+            tabs.forEach((tab) => {
+              tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+            });
+          }
+        });
+        select(0);
+        stage.dataset.ready = "";
+        list.hidden = false;
+      }
+    }
+    if (!customElements.get("freedom-modes")) customElements.define("freedom-modes", FreedomModes);
+  })();
+</script>

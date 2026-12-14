@@ -1,0 +1,119 @@
+---
+import foundationStyles from "../../../styles/lunar-fusion.css?raw";
+import FusionButton from "../../../components/lunar-fusion/FusionButton.astro";
+import FusionSurface from "../../../components/lunar-fusion/FusionSurface.astro";
+import { ui, type Lang } from "../../../i18n/page";
+
+// The style showcase exists only in the local development server.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { lang: "en" } }, { params: { lang: "ar" } }] : [];
+}
+
+const lang = Astro.params.lang as Lang;
+const locale = ui[lang];
+const text = lang === "ar" ? {
+  title: "أساس التصميم",
+  intro: "الألوان والخطوط والمسافات والمكوّنات الأساسية لموقع Luna AI Core.",
+  palette: "لوحة الألوان",
+  colors: ["الأسود العميق", "منتصف الليل", "السطح القمري", "بنفسجي لونا", "التوهّج القمري", "ضوء القمر"],
+  type: "الخطوط",
+  scale: "ذكاء اصطناعي يبقى بيدك.",
+  body: "نص أساسي بخط IBM Plex Sans Arabic، مع مسافات عمودية مناسبة للحروف العربية.",
+  components: "الأزرار والأسطح",
+  standard: "سطح أساسي",
+  lifted: "سطح مرتفع",
+  focus: "استخدم Tab لمراجعة مؤشر التركيز، أو جرّب حالة المرور على الأزرار.",
+  home: "العودة إلى الرئيسية الحالية",
+  status: ["نجاح", "تنبيه", "خطأ"],
+  motion: "الحركة المخفّضة متاحة حسب إعداد الجهاز.",
+} : {
+  title: "Design foundation",
+  intro: "The colors, typography, spacing, and core components for Luna AI Core.",
+  palette: "Color palette",
+  colors: ["Void Black", "Midnight", "Lunar Surface", "Core Violet", "Lunar Glow", "Moonlight"],
+  type: "Typography",
+  scale: "AI that stays yours.",
+  body: "Body copy in Inter, with a comfortable line height for reading at different screen sizes.",
+  components: "Buttons and surfaces",
+  standard: "Base surface",
+  lifted: "Elevated surface",
+  focus: "Use Tab to check focus, or hover to preview button states.",
+  home: "Back to the current homepage",
+  status: ["Success", "Warning", "Error"],
+  motion: "Motion follows your device’s reduced-motion preference.",
+};
+const palette = ["void", "midnight", "lunar-surface", "core-violet", "lunar-glow", "moonlight"];
+const values = ["#08080D", "#101019", "#191625", "#8B5CF6", "#C4B5FD", "#F5F3FF"];
+---
+<!doctype html>
+<html lang={locale.lang} dir={locale.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{text.title} · Lunar Fusion v1.0</title>
+    <style is:inline set:html={foundationStyles}></style>
+  </head>
+  <body class="lunar-fusion">
+    <header class="lf-container showcase-header">
+      <span lang="en" dir="ltr">Lunar Fusion v1.0</span>
+      <FusionButton href={`/design-preview/lunar-fusion/${locale.switchLang}/`} variant="secondary" hreflang={locale.switchLang} lang={locale.switchLang}>{locale.switchText}</FusionButton>
+    </header>
+    <main class="lf-container showcase">
+      <div class="lf-enter">
+        <h1 class="lf-display">{text.title}</h1>
+        <p>{text.intro}</p>
+      </div>
+      <section aria-labelledby="palette-title">
+        <h2 class="lf-heading" id="palette-title">{text.palette}</h2>
+        <ul class="palette">
+          {palette.map((token, i) => (
+            <li><div class="swatch" style={`--swatch:var(--lf-${token})`} aria-hidden="true"></div><strong>{text.colors[i]}</strong><code dir="ltr">{values[i]}</code></li>
+          ))}
+        </ul>
+      </section>
+      <section aria-labelledby="type-title">
+        <h2 class="lf-heading" id="type-title">{text.type}</h2>
+        <FusionSurface>
+          <p class="lf-display">{text.scale}</p>
+          <p>{text.body}</p>
+          <p class="lf-muted">{text.motion}</p>
+        </FusionSurface>
+      </section>
+      <section aria-labelledby="components-title">
+        <h2 class="lf-heading" id="components-title">{text.components}</h2>
+        <div class="surfaces">
+          <FusionSurface>
+            <h3 class="lf-subheading">{text.standard}</h3>
+            <p>{text.focus}</p>
+            <FusionButton href={locale.home}>{text.home}</FusionButton>
+          </FusionSurface>
+          <FusionSurface variant="elevated">
+            <h3 class="lf-subheading">{text.lifted}</h3>
+            <ul class="statuses">
+              {(["success", "warning", "error"] as const).map((state, i) => (
+                <li style={`color:var(--lf-${state})`}>{text.status[i]}</li>
+              ))}
+            </ul>
+            <FusionButton href="#palette-title" variant="secondary">{text.palette}</FusionButton>
+          </FusionSurface>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:inline>
+  body { margin: 0; }
+  .showcase-header { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding-block: 1rem; }
+  .showcase { padding-block: var(--lf-space-section); }
+  .showcase > section { margin-block-start: var(--lf-space-section); }
+  .showcase h2 { margin-block-end: var(--lf-gap); }
+  p { color: var(--lf-secondary); }
+  .palette, .surfaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--lf-gap); }
+  .surfaces { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .palette, .statuses { list-style: none; margin: 0; padding: 0; }
+  .swatch { min-block-size: 4rem; margin-block-end: .5rem; border-radius: var(--lf-radius-control); border: 1px solid var(--lf-border); background: var(--swatch); }
+  .palette code { display: block; width: fit-content; color: var(--lf-muted); }
+  .statuses { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 1rem; }
+</style>

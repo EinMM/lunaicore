@@ -1,0 +1,13 @@
+/* Metric-matched local fallbacks for Arabic Downloads. IBM Plex Arabic remains the primary face. */
+@font-face { font-family: "Downloads Arabic Fallback"; src: local("Segoe UI"); font-weight: 400; size-adjust: 93.5735%; ascent-override: 113.9924%; descent-override: 45.8005%; line-gap-override: 0%; }
+@font-face { font-family: "Downloads Arabic Fallback"; src: local("Segoe UI Semibold"); font-weight: 600; size-adjust: 97.0231%; ascent-override: 110.4302%; descent-override: 44.1721%; line-gap-override: 0%; }
+@font-face { font-family: "Downloads Arabic Fallback"; src: local("Segoe UI Bold"); font-weight: 700; size-adjust: 99.4217%; ascent-override: 107.4590%; descent-override: 42.9836%; line-gap-override: 0%; }
+@font-face { font-family: "Downloads Arabic Heading Fallback"; src: local("Segoe UI Bold"); font-weight: 700; size-adjust: 98.7455%; ascent-override: 111.3975%; descent-override: 40.5082%; line-gap-override: 0%; }
+main { font-family: "IBM Plex Arabic", "Downloads Arabic Fallback", sans-serif; }
+main h1 { font-family: "IBM Plex Arabic", "Downloads Arabic Heading Fallback", "Downloads Arabic Fallback", sans-serif; }
+@font-face { font-family: "Downloads Arabic Tahoma Fallback"; src: local("Tahoma"); font-weight: 400; size-adjust: 92.1902%; ascent-override: 115.7028%; descent-override: 46.4877%; line-gap-override: 0%; }
+@font-face { font-family: "Downloads Arabic Tahoma Fallback"; src: local("Tahoma Bold"); font-weight: 600; size-adjust: 85.4623%; ascent-override: 125.3686%; descent-override: 50.1474%; line-gap-override: 0%; }
+@font-face { font-family: "Downloads Arabic Tahoma Fallback"; src: local("Tahoma Bold"); font-weight: 700; size-adjust: 88.7359%; ascent-override: 120.3996%; descent-override: 48.1598%; line-gap-override: 0%; }
+@media (max-width: 560px) { main .page-meta, main .narrow.prose.page-block { font-family: "IBM Plex Arabic", "Downloads Arabic Tahoma Fallback", "Downloads Arabic Fallback", sans-serif; } }
+/* Let existing wrapping rules work at large text sizes in the single-column FAQ. */
+@media (max-width: 560px) { main #faq .feature-card { min-inline-size: 0; } }

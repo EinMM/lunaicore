@@ -1,0 +1,82 @@
+---
+import FusionButton from "./lunar-fusion/FusionButton.astro";
+import { routes } from "../data/routes";
+import { release } from "../data/release";
+import type { Lang } from "../i18n/page";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const copy = lang === "ar" ? {
+  intro: "لونا · مساعدك الذكي لسطح المكتب",
+  title: "ذكاء اصطناعي يبقى لك.",
+  support: "ذكاء يعمل بشروطك.",
+  description: "تعرّف على مساعدك الذكي لسطح المكتب. ذكاء محلي، وإمكانات سحابية، وحرية الاختيار.",
+  download: "تحميل لويندوز",
+  explore: "شاهد لونا في العمل",
+  facts: ["ويندوز", "التشغيل المحلي أولًا", "العربية والإنجليزية"],
+  image: "واجهة لونا بالعربية تعرض تحليلًا فنيًا لصورة طائر بالأبيض والأسود",
+  caption: "تحليل فني للتكوين والإضاءة والملمس",
+  trust: ["ذكاء محلي أولًا", "الخصوصية في التصميم", "العربية والإنجليزية", "التحكم بيدك"],
+} : {
+  intro: "Meet Luna AI Desktop Assistant",
+  title: "AI that stays yours.",
+  support: "Intelligence on your terms.",
+  description: "Meet your personal AI desktop assistant. Local intelligence, cloud capabilities, and the freedom to choose.",
+  download: "Download for Windows",
+  explore: "See it in action",
+  facts: ["Windows", "Local-first", "Arabic & English"],
+  image: "The Luna desktop app in English analyzing a black-and-white bird photograph",
+  caption: "An artistic reading of texture and tone",
+  trust: ["Local-first intelligence", "Privacy by design", "Arabic & English", "User control"],
+};
+const vision = lang === "ar"
+  ? { name: "luna-vision-ar", width: 1920, height: 1032, photoWidth: 105, photoHeight: 65 }
+  : { name: "luna-vision", width: 1129, height: 672, photoWidth: 104, photoHeight: 66 };
+const trustIcons = ["computer", "shield", "languages", "settings"];
+---
+<div class="lunar-fusion lf-opening">
+  <section class="lf-cinematic" aria-labelledby="lunar-title">
+    <div class="lf-container lf-hero-content">
+      <div class="lf-editorial lf-enter">
+        <p class="lf-intro">{copy.intro}</p>
+        <h1 class="lf-display" id="lunar-title">{copy.title}</h1>
+        <p class="lf-hero-support">{copy.support}</p>
+        <p class="lf-description">{copy.description}</p>
+        <div class="lf-hero-actions">
+          <FusionButton href={routes.downloads[lang]}>{copy.download}</FusionButton>
+          <FusionButton href={routes.productsDesktop[lang]} variant="secondary">{copy.explore}</FusionButton>
+        </div>
+        <ul class="lf-facts" aria-label={lang === "ar" ? "معلومات المنتج" : "Product information"}>
+          {copy.facts.map((fact) => <li>{fact}</li>)}
+          <li><bdi>{lang === "ar" ? release.betaLabelAr : release.betaLabel}</bdi></li>
+        </ul>
+      </div>
+
+      <figure class="lf-product-frame lf-vision-frame lf-enter">
+        <svg class="lf-orbits" viewBox="0 0 1100 380" aria-hidden="true" focusable="false">
+          <g fill="none" vector-effect="non-scaling-stroke">
+            <ellipse cx="550" cy="190" rx="540" ry="108" transform="rotate(-12 550 190)" />
+            <ellipse cx="550" cy="190" rx="490" ry="132" transform="rotate(10 550 190)" />
+          </g>
+        </svg>
+        <div class="lf-window">
+          <img src={`/assets/screenshots/${vision.name}.webp`} alt={copy.image}
+            width={vision.width} height={vision.height} fetchpriority="high" decoding="async" />
+        </div>
+        <figcaption class="lf-product-note">
+          <img src={`/assets/screenshots/${vision.name}-photo.webp`} width={vision.photoWidth}
+            height={vision.photoHeight} alt="" decoding="async" />
+          <span>{copy.caption}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="lf-trust">
+    <ul class="lf-container" aria-label={lang === "ar" ? "مبادئ لونا" : "Luna principles"}>
+      {copy.trust.map((label, i) => (
+        <li><span class="lf-trust-icon" aria-hidden="true" style={`--lf-icon:url('/assets/icons/${trustIcons[i]}.svg')`}></span>{label}</li>
+      ))}
+    </ul>
+  </div>
+</div>
