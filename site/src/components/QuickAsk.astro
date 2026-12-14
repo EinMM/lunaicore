@@ -61,7 +61,7 @@ const order = [1, 0, 2, 3];
               <p>{description}</p>
             </div>
             <div class="qa-media">
-              <ReviewImage {lang} {frames} hold={index !== 1} />
+              <ReviewImage {lang} {frames} hold />
               {index >= 2 && <div class="qa-caption">
                 <p>{copy.captions[index - 2]}</p>
                 <a class="qa-guide" href={`${ar ? "/ar" : ""}/docs/desktop/${guideRoutes[index - 2]}/`}>{copy.links[index - 2]}</a>
@@ -85,8 +85,10 @@ const order = [1, 0, 2, 3];
         image.removeAttribute("data-hold-src");
       }
     };
+    // No screenshot request may start before the load event (LF-04E-002); tab clicks still release at once.
+    const afterLoad = (task) => document.readyState === "complete" ? task() : addEventListener("load", task, { once: true });
     for (const showcase of document.querySelectorAll("[data-quick-ask]")) {
-      let select2 = function(index) {
+      let select2 = function(index, initial = false) {
         tabs.forEach((tab, i) => {
           tab.tabIndex = i === index ? 0 : -1;
           tab.setAttribute("aria-selected", String(i === index));
@@ -98,7 +100,7 @@ const order = [1, 0, 2, 3];
           panel.hidden = i !== index;
           panel.inert = i !== index;
           panel.tabIndex = i === index ? 0 : -1;
-          if (i === index) release(panel);
+          if (i === index && !initial) release(panel);
         });
       };
       var select = select2;
@@ -123,7 +125,7 @@ const order = [1, 0, 2, 3];
           tabs[next].focus();
         });
       });
-      select2(1);
+      select2(1, true);
       list.hidden = false;
       showcase.dataset.ready = "";
       // Fetch the other tabs' screenshots once the tabs are actually on screen, so switching has no wait.
@@ -131,9 +133,9 @@ const order = [1, 0, 2, 3];
         new IntersectionObserver((entries, observer) => {
           if (!entries.some((entry) => entry.isIntersecting)) return;
           observer.disconnect();
-          release(showcase);
+          afterLoad(() => release(showcase));
         }, { rootMargin: "400px 0px" }).observe(list);
-      } else release(showcase);
+      } else afterLoad(() => release(showcase));
     }
   })();
 </script>
