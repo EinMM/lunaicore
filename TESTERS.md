@@ -1,6 +1,6 @@
 # Luna — Beta Tester Guide
 
-> **Beta 0.3.4** · Recommended: Windows 11 (64-bit) · Not tested on Windows 10 · [العربية](TESTERS.ar.md)
+> **Beta 0.3.5** · Recommended: Windows 11 (64-bit) · Not tested on Windows 10 · [العربية](TESTERS.ar.md)
 
 Thank you for helping test Luna! Luna is a desktop AI assistant for Windows that runs **locally on your PC** unless you choose a cloud model, with optional cloud models (OpenAI / Google Gemini) and optional web search, using your own API keys.
 
@@ -30,7 +30,7 @@ This is an **early Beta**. Things will break — that is exactly why you are her
 
 ## 2. Installing Luna
 
-1. Download [LunaSetup-0.3.4.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.4/LunaSetup-0.3.4.exe). SHA-256: `d3ed30f567625267423c51637812539191fcde3d6d10cc3bd74d6dd413efb99c`.
+1. Download [LunaSetup-0.3.5.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.5/LunaSetup-0.3.5.exe). SHA-256: `18fe606e40ddffded9543f54f4718749a760e8ebbeb9b33b485b49afb48bac13`.
 2. Run it and accept the Terms of Use and Privacy Policy pages. Luna installs **per user** (no administrator rights needed) into:
    `%LOCALAPPDATA%\Programs\Luna`
 3. Start Luna and follow the **welcome / setup screen**.

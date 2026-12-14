@@ -2,7 +2,7 @@
 
 # Luna — دليل المجرّبين
 
-> **Beta 0.3.4** · الموصى به: Windows 11 ‏(64 بت) · لم يُختبر على Windows 10 · [English](TESTERS.md)
+> **Beta 0.3.5** · الموصى به: Windows 11 ‏(64 بت) · لم يُختبر على Windows 10 · [English](TESTERS.md)
 
 شكرًا لمساعدتك في تجربة Luna! ‏Luna مساعدة ذكاء اصطناعي لسطح المكتب على Windows، تعمل **محليًا على جهازك** ما لم تختر نموذجًا سحابيًا، مع إمكانية استخدام نماذج سحابية (OpenAI / Google Gemini) والبحث في الويب الاختياري، بمفاتيحك الخاصة.
 
@@ -32,7 +32,7 @@
 
 ## 2. تثبيت Luna
 
-1. نزّل [LunaSetup-0.3.4.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.4/LunaSetup-0.3.4.exe). بصمة SHA-256 هي `d3ed30f567625267423c51637812539191fcde3d6d10cc3bd74d6dd413efb99c`.
+1. نزّل [LunaSetup-0.3.5.exe](https://github.com/EinMM/lunaicore/releases/download/desktop-win-v0.3.5/LunaSetup-0.3.5.exe). بصمة SHA-256 هي `18fe606e40ddffded9543f54f4718749a760e8ebbeb9b33b485b49afb48bac13`.
 2. شغّله ووافق على صفحتي شروط الاستخدام وسياسة الخصوصية. تُثبَّت Luna **لكل مستخدم** (دون صلاحيات المسؤول) في:
    `%LOCALAPPDATA%\Programs\Luna`
 3. شغّل Luna واتبع **شاشة الترحيب والإعداد**.
