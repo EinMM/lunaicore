@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.3.5",
+    "date": "2026-12-14",
+    "notes": {
+      "en": "Luna can now scan your Start-menu shortcuts and show you the programs they point to, so you can choose several at once and add them to your program list. The scan runs only when you press its button, on your PC; its list is not saved and not sent. Luna also tells you when a name is already used. The Privacy Policy is updated and the Terms of Use carry a new date: Luna shows them once for you to accept.",
+      "ar": "صار بإمكان لونا مسح اختصارات قائمة «ابدأ» وعرض البرامج التي تشير إليها، لتختار عدة برامج معًا وتضيفها إلى قائمتك. لا يجري المسح إلا حين تضغط زره، وعلى جهازك، ولا تُحفظ قائمته ولا تُرسل. وتخبرك لونا إذا كان الاسم مستخدمًا. حُدِّثت سياسة الخصوصية وصار لشروط الاستخدام تاريخ جديد، وستعرضهما لونا مرة واحدة لتوافق عليهما."
+    }
+  },
+  {
     "version": "0.3.4",
     "date": "2026-12-13",
     "notes": {
