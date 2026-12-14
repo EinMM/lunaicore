@@ -1,17 +1,17 @@
 {
   "product": "desktop-windows",
   "channel": "stable",
-  "version": "0.3.4",
-  "release_date": "2026-12-13",
-  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.4",
+  "version": "0.3.5",
+  "release_date": "2026-12-14",
+  "release_page": "https://github.com/EinMM/lunaicore/releases/tag/desktop-win-v0.3.5",
   "notes": {
-    "ar": "أصبح للونا قائمة برامج تديرها من الإعدادات ← البرامج والصلاحيات: أضف برامجك الخاصة، وتتحقق لونا من الناشر والتوقيع قبل كل تشغيل. ولا تُرسل القائمة إلى نموذج الذكاء الاصطناعي. حُدِّثت سياسة الخصوصية وصار لشروط الاستخدام تاريخ جديد، وستعرضهما لونا مرة واحدة لتوافق عليهما.",
-    "en": "Luna now has a program list you manage in Settings, Programs and permissions: add your own programs, and Luna checks the publisher and signature before each start. The list is not sent to the AI model. The Privacy Policy is updated and the Terms of Use carry a new date: Luna shows them once for you to accept."
+    "ar": "صار بإمكان لونا مسح اختصارات قائمة «ابدأ» وعرض البرامج التي تشير إليها، لتختار عدة برامج معًا وتضيفها إلى قائمتك. لا يجري المسح إلا حين تضغط زره، وعلى جهازك، ولا تُحفظ قائمته ولا تُرسل. وتخبرك لونا إذا كان الاسم مستخدمًا. حُدِّثت سياسة الخصوصية وصار لشروط الاستخدام تاريخ جديد، وستعرضهما لونا مرة واحدة لتوافق عليهما.",
+    "en": "Luna can now scan your Start-menu shortcuts and show you the programs they point to, so you can choose several at once and add them to your program list. The scan runs only when you press its button, on your PC; its list is not saved and not sent. Luna also tells you when a name is already used. The Privacy Policy is updated and the Terms of Use carry a new date: Luna shows them once for you to accept."
   },
   "installer": {
-    "name": "LunaSetup-0.3.4.exe",
-    "sha256": "d3ed30f567625267423c51637812539191fcde3d6d10cc3bd74d6dd413efb99c",
-    "size": 57543129
+    "name": "LunaSetup-0.3.5.exe",
+    "sha256": "18fe606e40ddffded9543f54f4718749a760e8ebbeb9b33b485b49afb48bac13",
+    "size": 57660967
   },
-  "signature": "pBQ23RqSqjYu3rg9dNZf4pxM3Aufab4KKx4YoWvkq4k00b2w0Tz6RqWW7hF1AUklliyzpm5phA222T5wY+V2CA=="
+  "signature": "qWX/09foZBLG+Pk0lTxHHESkQJpdMz84oyGA1TJVfosY4HQthZCHRi3Akg8IV0FO6jCsJjFAERCJXvFgSIqRAA=="
 }
