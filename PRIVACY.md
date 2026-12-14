@@ -1,4 +1,4 @@
-<!-- luna-doc-version: 2026-12-13 -->
+<!-- luna-doc-version: 2026-12-14 -->
 # Privacy Policy · سياسة الخصوصية
 
 [English](#english) · [العربية](#arabic)
@@ -7,7 +7,7 @@
 
 ## English
 
-**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 13 December 2026
+**Applies to:** Luna AI Desktop Assistant for Windows, Beta 0.1 and later · **Effective:** 14 December 2026
 
 ### The short version
 
@@ -24,11 +24,11 @@
 | Your workspace files | `Documents\Luna Workspace`, or the folder you choose |
 | Cloud API keys and web search keys | Windows Credential Manager (never written to a file) |
 
-Luna reads or changes files **only in the folders you allow**, with the permission you set for each folder (read only or full access), and asks you to confirm every file operation.
+Luna reads or changes your files **only in the folders you allow**, with the permission you set for each folder (read only or full access), and asks you to confirm every file operation.
 
-Luna can also, if you turn each ability on in Settings, open a document or picture in the app Windows has chosen for that file type (only a file in your workspace or in a folder you allow), or start a program from your program list. The list begins with four Windows programs (Notepad, Calculator, Paint and Snipping Tool); you can remove them, and add programs that you choose yourself. Both abilities are off until you turn them on, and Luna asks you before each use. Luna does not read the file it opens and does not observe a program it starts: it learns only whether the start worked. It passes a program no file and no option. Luna does not search your PC for programs, and it does not list the programs installed on your PC. Once Luna hands a file or a program to Windows, Windows and that app handle it, and Luna cannot call it back.
+Luna can also, if you turn each ability on in Settings, open a document or picture in the app Windows has chosen for that file type (only a file in your workspace or in a folder you allow), or start a program from your program list. The list begins with four Windows programs (Notepad, Calculator, Paint and Snipping Tool); you can remove them, and add programs that you choose yourself. Both abilities are off until you turn them on, and Luna asks you before each use. Luna does not read the file it opens and does not observe a program it starts: it learns only whether the start worked. It passes a program no file and no option. Luna looks for installed programs only when you press Scan installed programs. It then reads the shortcuts in your Start menu, and the program files they point to, on your PC only, and shows you what it found so that you can choose. It starts and changes nothing and sends nothing. What it found is not saved: it is gone when you close that window. Only the programs you add are kept in your program list. Luna does not look for programs at any other time. Once Luna hands a file or a program to Windows, Windows and that app handle it, and Luna cannot call it back.
 
-Your program list stays on your PC, in Luna's data folder, with a safety copy. For a program you add it holds the names you gave it, the location of its file (and of the shortcut, if you chose one), and what Luna uses to recognise it again: publisher, product name, file size and time, and for an unsigned program a fingerprint of the file. Luna checks signatures with Windows on your PC, without going online. The list is not sent to the AI model or to any server. A program name that you type in a message travels with that message, like any other text. When you choose a file in the Windows file window, Windows may remember it in its own Recent items and last-used folder; Luna cannot prevent that.
+Your program list stays on your PC, in Luna's data folder, with a safety copy. For a program you add it holds the names you gave it, the location of its file (and of its shortcut, if it was added from one), and what Luna uses to recognise it again: publisher, product name, file size and time, and for an unsigned program a fingerprint of the file. Luna checks signatures with Windows on your PC, without going online. The list is not sent to the AI model or to any server. A program name that you type in a message travels with that message, like any other text. When you choose a file in the Windows file window, Windows may remember it in its own Recent items and last-used folder; Luna cannot prevent that.
 
 In **Local** mode, AI processing runs on your PC. Luna Engine only accepts connections from your own computer (`127.0.0.1`).
 
@@ -128,7 +128,7 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 
 ## العربية
 
-**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 13 ديسمبر 2026
+**ينطبق على:** Luna AI Desktop Assistant لنظام Windows، الإصدار التجريبي 0.1 وما بعده · **سارية اعتبارًا من:** 14 ديسمبر 2026
 
 ### باختصار
 
@@ -145,11 +145,11 @@ Hussain (EinMM) · [contact@lunaicore.com](mailto:contact@lunaicore.com)
 | ملفات مجلد العمل | `Documents\Luna Workspace` أو المجلد الذي تختاره |
 | مفاتيح API للخدمات السحابية ومفاتيح البحث في الويب | مدير بيانات الاعتماد في Windows (ولا تُكتب في أي ملف) |
 
-لا تقرأ لونا الملفات أو تعدّلها **إلا في المجلدات التي تسمح بها**، وبالصلاحية التي تحددها لكل مجلد (قراءة فقط أو وصول كامل)، وتطلب تأكيدك قبل كل عملية على الملفات.
+لا تقرأ لونا ملفاتك أو تعدّلها **إلا في المجلدات التي تسمح بها**، وبالصلاحية التي تحددها لكل مجلد (قراءة فقط أو وصول كامل)، وتطلب تأكيدك قبل كل عملية على الملفات.
 
-وتستطيع لونا أيضًا، إذا فُعِّلت كل قدرة من الإعدادات، فتح مستند أو صورة بالتطبيق الذي اختاره Windows لنوع ذلك الملف (ولا تفتح إلا ملفًا في مساحة العمل أو في مجلد مسموح به)، أو تشغيل برنامج من قائمة برامجك. وتبدأ القائمة بأربعة برامج من Windows (المفكرة والآلة الحاسبة والرسام وأداة القطع)، ويمكن إزالة أي منها وإضافة برامج تختارها بنفسك. وكلتا القدرتين مغلقتان حتى تفعّلهما، وتسألك لونا قبل كل استخدام. ولا تقرأ لونا الملف الذي تفتحه، ولا تراقب البرنامج الذي تشغّله: كل ما تعرفه هو هل بدأ أم لا. ولا تمرّر إلى البرنامج أي ملف ولا أي خيار. ولا تبحث لونا في جهازك عن البرامج، ولا تعرض قائمة بالبرامج المثبّتة على جهازك. وبعد أن تسلّم لونا الملف أو البرنامج إلى Windows يتولى Windows والتطبيق أمره، ولا تستطيع لونا استرجاعه.
+وتستطيع لونا أيضًا، إذا فُعِّلت كل قدرة من الإعدادات، فتح مستند أو صورة بالتطبيق الذي اختاره Windows لنوع ذلك الملف (ولا تفتح إلا ملفًا في مساحة العمل أو في مجلد مسموح به)، أو تشغيل برنامج من قائمة برامجك. وتبدأ القائمة بأربعة برامج من Windows (المفكرة والآلة الحاسبة والرسام وأداة القطع)، ويمكن إزالة أي منها وإضافة برامج تختارها بنفسك. وكلتا القدرتين مغلقتان حتى تفعّلهما، وتسألك لونا قبل كل استخدام. ولا تقرأ لونا الملف الذي تفتحه، ولا تراقب البرنامج الذي تشغّله: كل ما تعرفه هو هل بدأ أم لا. ولا تمرّر إلى البرنامج أي ملف ولا أي خيار. ولا تبحث لونا عن البرامج المثبّتة إلا حين تضغط «مسح البرامج المثبّتة». عندها تقرأ اختصارات قائمة «ابدأ» وملفات البرامج التي تشير إليها، على جهازك فقط، وتعرض عليك ما وجدته لتختار منه. ولا تشغّل شيئًا ولا تغيّره ولا ترسل شيئًا. ولا يُحفظ ما وجدته: يزول حين تغلق تلك النافذة. ولا يُحفظ منه إلا ما تضيفه، في قائمة برامجك. ولا تبحث لونا عن البرامج في أي وقت آخر. وبعد أن تسلّم لونا الملف أو البرنامج إلى Windows يتولى Windows والتطبيق أمره، ولا تستطيع لونا استرجاعه.
 
-تبقى قائمة برامجك على جهازك، في مجلد بيانات لونا، مع نسخة احتياطية. وهي تحفظ للبرنامج المضاف: الأسماء المعطاة له، وموضع ملفه (وموضع الاختصار إن اختير اختصار)، وما تتعرف به لونا عليه من جديد: الناشر واسم المنتج وحجم الملف وتاريخه، وبصمة الملف إن كان البرنامج غير موقَّع. وتتحقق لونا من التوقيع بوساطة Windows على جهازك، دون اتصال بالإنترنت. ولا تُرسل القائمة إلى نموذج الذكاء الاصطناعي ولا إلى أي خادم. أما اسم البرنامج الذي يُكتب في رسالة فيُرسل مع الرسالة كأي نص آخر. وعند اختيار ملف في نافذة الملفات في Windows قد يحتفظ Windows به في «العناصر الأخيرة» وفي آخر مجلد استُخدم، ولا تستطيع لونا منع ذلك.
+تبقى قائمة برامجك على جهازك، في مجلد بيانات لونا، مع نسخة احتياطية. وهي تحفظ للبرنامج المضاف: الأسماء المعطاة له، وموضع ملفه (وموضع اختصاره إن أُضيف من اختصار)، وما تتعرف به لونا عليه من جديد: الناشر واسم المنتج وحجم الملف وتاريخه، وبصمة الملف إن كان البرنامج غير موقَّع. وتتحقق لونا من التوقيع بوساطة Windows على جهازك، دون اتصال بالإنترنت. ولا تُرسل القائمة إلى نموذج الذكاء الاصطناعي ولا إلى أي خادم. أما اسم البرنامج الذي يُكتب في رسالة فيُرسل مع الرسالة كأي نص آخر. وعند اختيار ملف في نافذة الملفات في Windows قد يحتفظ Windows به في «العناصر الأخيرة» وفي آخر مجلد استُخدم، ولا تستطيع لونا منع ذلك.
 
 في الوضع **المحلي** تتم المعالجة على جهازك، ولا يقبل محرّك لونا الاتصال إلا من جهازك نفسه (`127.0.0.1`).
 
