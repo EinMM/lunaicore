@@ -5,7 +5,6 @@
 import css from "../styles/site.css?raw";
 import prose from "../styles/prose.css?raw";
 import downloadsArFonts from "../styles/downloads-ar-fonts.css?raw";
-import downloadsEnFonts from "../styles/downloads-en-fonts.css?raw";
 import Head from "../components/Head.astro";
 import footerStyles from "../styles/orbital-footer.css?raw";
 import footerWordmark from "../styles/orbital-wordmark.css?raw";
@@ -26,6 +25,10 @@ const t = ui[lang as "en" | "ar"];
 const enPath = lang === "en" ? path : altPath;
 const arPath = lang === "ar" ? path : altPath;
 const isHome = path === "/" || path === "/ar/";
+// D2: Downloads pages must not swap fonts after first paint (CLS gate <= 0.01).
+// AR keeps IBM Plex Arabic with font-display: optional; EN uses the system UI font on this page only.
+const isArDownloads = path === "/ar/downloads/";
+const enDownloadsFont = "body, main, main .narrow.prose.page-block { font-family: system-ui, \"Segoe UI\", Roboto, Arial, sans-serif; }";
 const navContext = isHome ? "home" : /^\/(?:ar\/)?docs(?:\/|$)/.test(path) ? "docs" : "inner";
 const styles = css.replaceAll('url("assets/', 'url("/assets/') + "\n" + prose + (isHome ? "\n" + foundation + "\n" + lunarHome : "");
 ---
@@ -42,7 +45,7 @@ const styles = css.replaceAll('url("assets/', 'url("/assets/') + "\n" + prose + 
   siteName={siteName}
   og={{ title, description, url: `${SITE}${path}`, locale: t.ogLocale }}
   iconPrefix="/"
-  styles={(isHome ? styles.replaceAll("font-display: swap", "font-display: optional") : styles) + "\n" + navStyles + "\n" + footerStyles + (lang === "ar" && !isHome ? footerWordmark : "") + (path === "/ar/downloads/" ? "\n" + downloadsArFonts : path === "/downloads/" ? "\n" + downloadsEnFonts : "")}
+  styles={(isHome || isArDownloads ? styles.replaceAll("font-display: swap", "font-display: optional") : styles) + "\n" + navStyles + "\n" + footerStyles + (lang === "ar" && !isHome ? footerWordmark : "") + (path === "/ar/downloads/" ? "\n" + downloadsArFonts : path === "/downloads/" ? "\n" + enDownloadsFont : "")}
 />
 <body dir={t.dir} id="top" tabindex="-1">
   <a class="skip-link" href="#main">{t.skip}</a>
