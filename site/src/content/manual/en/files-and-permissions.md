@@ -3,7 +3,7 @@ title: "Files and permissions"
 description: "Luna works with files only in her workspace and in folders you allow, and asks you before she changes anything."
 order: 5
 group: "use"
-verifiedFor: "0.3.4"
+verifiedFor: "0.3.5"
 ---
 ## What is the workspace?
 
@@ -91,10 +91,16 @@ Limits, shared with opening files: at most three actions of this kind in one rep
 If a program is not installed on your PC, Luna tells you so.
 
 ## Your program list
-Settings → Programs and permissions shows the programs Luna may open, 50 at most. It begins with Notepad, Calculator, Paint and Snipping Tool. You can turn a program off or remove it, and Restore built-in programs brings the Windows ones back. Luna does not search your PC for programs. The list stays on your PC and is not sent to the AI model or the cloud. A name you type in a message travels with that message. Windows 10, and editions without these four programs, have not been checked.
+Settings → Programs and permissions shows the programs Luna may open, 50 at most. It begins with Notepad, Calculator, Paint and Snipping Tool. You can turn a program off or remove it, and Restore built-in programs brings the Windows ones back. Luna looks for installed programs only when you press Scan installed programs. The list stays on your PC and is not sent to the AI model or the cloud. A name you type in a message travels with that message. Windows 10, and editions without these four programs, have not been checked.
 
 ## Adding a program
 Choose Add a program…, then pick the program file or a shortcut to it. Luna shows what it found and saves nothing until you choose Add. It refuses: system and command tools, and programs that can run commands; installers, updaters and uninstallers; programs that run in a command window; files that are not programs; an unsigned program in a folder any program can write to, or one too large to check; a shortcut that passes options or does not point to a readable program file (Store app shortcuts usually do not); and a file already in the list.
+
+## Scan installed programs
+Settings → Programs and permissions → Scan installed programs shows what your Start-menu shortcuts point to, so you can choose. Only Start-menu shortcuts are read: apps from the Microsoft Store do not appear. The list comes first, then each program is checked; Stop checking leaves the rest unchecked. Search finds a program or product name. One that cannot be added is greyed with its reason, under Cannot be added. The scan runs only when you press the button, on your PC only; its list is never sent and is gone when you close the window.
+
+## Add from the scan
+Tick the programs you want: nothing is ticked for you, and only as many as your list has room for (50 at most). Add selected opens one review screen with each program's name to show, names to use, publisher and location. Nothing is saved before you press Add. Each program is checked again as it is added; one that changed or cannot be added stays with its reason. If a name is shared the screen says so, and neither program opens by it until you choose on your list. The screen then lists what was added.
 
 ## Changed and unsigned programs
 A signed program updated by the same publisher keeps working, and Luna's question says it was updated. If the publisher or product changes, or the signature stops being valid, the program shows Needs approval: choose Review, compare Stored with There now, and Approve only if you expected the change. An unsigned program can be added only from a protected folder such as Program Files; Luna keeps a fingerprint of its file and asks for approval again if it changes. A program that is gone shows Program not found.

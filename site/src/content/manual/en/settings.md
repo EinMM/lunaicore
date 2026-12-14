@@ -3,7 +3,7 @@ title: "Settings"
 description: "Changes are applied only when you press Save; Cancel discards them. Programs and permissions changes are saved at once."
 order: 8
 group: "use"
-verifiedFor: "0.3.4"
+verifiedFor: "0.3.5"
 ---
 ## How are settings saved?
 
@@ -13,7 +13,7 @@ Changes are applied only when you press Save; Cancel discards them. The Programs
 
 - **General**: interface language, appearance (theme, side panel), date and time, updates, first-run setup.
 - **Files & access**: workspace, external folders, Read only / Full access, and the Let Luna open files switch.
-- **Programs and permissions**: the Let Luna open programs switch and your program list (see Files and permissions).
+- **Programs and permissions**: the Let Luna open programs switch and your program list, with the buttons Add a program… and Scan installed programs (see Files and permissions).
 - **Model & engine**: Luna Engine, models, speed mode, sleep mode, meaning search, cloud AI, priority, Advanced.
 - **Knowledge**: About you, memories, document index.
 - **Data & privacy**: what Luna stores and where; Open data folder; the Web setting (Off, Ask first, Allowed); the Web search card (service, key, option to try your other services).
