@@ -102,7 +102,7 @@ const ar = lang === "ar";
             </g>
             <circle cx="160" cy="165" r="54" fill="#191625" fill-opacity=".75" stroke="#c4b5fd" stroke-opacity=".55"/>
             <circle cx="160" cy="165" r="64" fill="none" stroke="#c4b5fd" stroke-opacity=".25" stroke-dasharray="1 6"/>
-            {["unified", ...ids].map(id => <svg class="central-icon" data-icon={id} x="128" y="133" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" set:html={icons[id]} />)}
+            {["unified", ...ids, "scan"].map(id => <svg class="central-icon" data-icon={id} x="128" y="133" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" set:html={icons[id]} />)}
           </svg>
         </figure>
         <ol class="pillars" role="list">
@@ -122,13 +122,17 @@ const ar = lang === "ar";
           ))}
         </ol>
       </div>
-      <div class="privacy-note">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={icons.scan} />
-        <div>
-          <h3>{text.note[0]}</h3>
-          <p>{text.note[1]}</p>
-          <p>{text.note[2]}</p>
-        </div>
+      <div class="pillar privacy-note" data-pillar="scan">
+        <h3>
+          <span class="static-title"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.scan} />{text.note[0]}</span>
+          <button type="button" data-toggle="scan" aria-pressed="false" aria-describedby="description-scan" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons.scan} />
+            <span>{text.note[0]}</span>
+            <span class="indicator" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <p id="description-scan">{text.note[1]}</p>
+        <p>{text.note[2]}</p>
       </div>
       <div class="link-row"><a class="privacy-link" data-privacy-link href={routes.privacySecurity[lang]}>{text.link}<span aria-hidden="true">{ar ? "↖" : "↗"}</span></a></div>
   </div>
@@ -159,8 +163,9 @@ const ar = lang === "ar";
 [data-mode="files"] { --light-x: 74px; --light-y: -72px; }
 [data-mode="consent"] { --light-x: -74px; --light-y: 72px; }
 [data-mode="memory"] { --light-x: 74px; --light-y: 72px; }
+[data-mode="scan"] { --light-x: 0px; --light-y: 92px; }
 .central-icon { color: var(--lf-text); opacity: 0; transition: opacity 240ms var(--lf-motion-ease); }
-[data-mode="unified"] [data-icon="unified"], [data-mode="private"] [data-icon="private"], [data-mode="files"] [data-icon="files"], [data-mode="consent"] [data-icon="consent"], [data-mode="memory"] [data-icon="memory"] { opacity: 1; }
+[data-mode="unified"] [data-icon="unified"], [data-mode="private"] [data-icon="private"], [data-mode="files"] [data-icon="files"], [data-mode="consent"] [data-icon="consent"], [data-mode="memory"] [data-icon="memory"], [data-mode="scan"] [data-icon="scan"] { opacity: 1; }
 [data-mode="private"] [data-path="private"], [data-mode="files"] [data-path="files"], [data-mode="consent"] [data-path="consent"], [data-mode="memory"] [data-path="memory"] { stroke: url(#path-light); stroke-dasharray: none; opacity: 1; }
 .pillars { display: contents; list-style: none; margin: 0; padding: 0; }
 .pillar { position: relative; min-inline-size: 0; border: 1px solid var(--lf-control-border); border-radius: var(--lf-radius-panel); padding: .82rem clamp(.86rem,1.45vw,1.28rem) 1rem; color: var(--lf-text); background: linear-gradient(145deg,#211c31,#191625 70%); box-shadow: var(--lf-edge); transition: border-color 200ms,box-shadow 200ms,background-color 200ms; }
@@ -177,11 +182,7 @@ const ar = lang === "ar";
 .pillar h3 button svg, .static-title svg { inline-size: 1.55rem; block-size: 1.55rem; fill: none; stroke: var(--lf-lunar-glow); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .indicator { inline-size: .55rem; block-size: .55rem; border-radius: 50%; border: 1px solid var(--lf-lunar-glow); }
 [aria-pressed="true"] .indicator { background: var(--lf-lunar-glow); }
-.privacy-note { display: grid; grid-template-columns: 1.75rem minmax(0,1fr); gap: .75rem; align-items: start; max-inline-size: 46rem; margin: clamp(.85rem,2vw,1.4rem) auto 0; border: 1px solid var(--lf-control-border); border-radius: var(--lf-radius-panel); padding: .9rem clamp(.86rem,1.45vw,1.28rem) 1rem; color: var(--lf-text); background: linear-gradient(145deg,#211c31,#191625 70%); box-shadow: var(--lf-edge); }
-.privacy-note svg { inline-size: 1.55rem; block-size: 1.55rem; margin-block-start: .1rem; fill: none; stroke: var(--lf-lunar-glow); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-.privacy-note h3 { margin: 0; color: var(--lf-text); font-size: clamp(1.03rem,1.4vw,1.25rem); font-weight: 700; line-height: 1.35; }
-.privacy-note p { margin: .45rem 0 0; color: var(--lf-secondary); font-size: clamp(.9rem,1.12vw,1rem); line-height: 1.53; overflow-wrap: anywhere; }
-.privacy-section:lang(ar) .privacy-note p { line-height: 1.65; }
+.privacy-note { max-inline-size: 46rem; margin: clamp(.85rem,2vw,1.4rem) auto 0; }
 .link-row { display: flex; justify-content: center; margin-block-start: clamp(1.35rem,3.5vw,2.55rem); }
 .privacy-link { display: inline-flex; align-items: center; min-block-size: 44px; gap: .6rem; color: var(--lf-lunar-glow); font-size: 1rem; font-weight: 700; text-decoration: underline; text-underline-offset: .34rem; }
 :where(.pillar button,.privacy-link):focus-visible { outline: 2px solid var(--lf-focus); outline-offset: 4px; border-radius: .35rem; }
