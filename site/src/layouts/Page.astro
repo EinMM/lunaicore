@@ -27,8 +27,8 @@ const enPath = lang === "en" ? path : altPath;
 const arPath = lang === "ar" ? path : altPath;
 const isHome = path === "/" || path === "/ar/";
 // D2: Downloads pages must not swap fonts after first paint (CLS gate <= 0.01).
-// AR keeps IBM Plex Arabic with font-display: optional; EN uses the system UI font for text plus an inlined Space Grotesk 700 subset for headings, on this page only.
-const isArDownloads = path === "/ar/downloads/";
+// Every page uses font-display: optional (as Home): a web font never swaps in after first paint (header CLS at desktop widths).
+// EN uses the system UI font for text plus an inlined Space Grotesk 700 subset for headings, on this page only.
 const enDownloadsFont = "body, main, main .narrow.prose.page-block { font-family: system-ui, \"Segoe UI\", Roboto, Arial, sans-serif; }";
 const navContext = isHome ? "home" : /^\/(?:ar\/)?docs(?:\/|$)/.test(path) ? "docs" : "inner";
 const styles = css.replaceAll('url("assets/', 'url("/assets/') + "\n" + prose + (isHome ? "\n" + foundation + "\n" + lunarHome : "");
@@ -46,7 +46,7 @@ const styles = css.replaceAll('url("assets/', 'url("/assets/') + "\n" + prose + 
   siteName={siteName}
   og={{ title, description, url: `${SITE}${path}`, locale: t.ogLocale }}
   iconPrefix="/"
-  styles={(isHome || isArDownloads ? styles.replaceAll("font-display: swap", "font-display: optional") : styles) + "\n" + navStyles + "\n" + footerStyles + (lang === "ar" && !isHome ? footerWordmark : "") + (path === "/ar/downloads/" ? "\n" + downloadsArFonts : path === "/downloads/" ? "\n" + enDownloadsFont + "\n" + enDisplayFont : "")}
+  styles={styles.replaceAll("font-display: swap", "font-display: optional") + "\n" + navStyles + "\n" + footerStyles + (lang === "ar" && !isHome ? footerWordmark : "") + (path === "/ar/downloads/" ? "\n" + downloadsArFonts : path === "/downloads/" ? "\n" + enDownloadsFont + "\n" + enDisplayFont : "")}
 />
 <body dir={t.dir} id="top" tabindex="-1">
   <a class="skip-link" href="#main">{t.skip}</a>
