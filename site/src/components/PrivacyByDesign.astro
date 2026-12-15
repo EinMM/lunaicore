@@ -17,6 +17,7 @@ const copy = {
       ["Explicit Consent", "Review and approve actions that require your permission before they proceed."],
       ["Memory on Your Terms", "Choose what Luna remembers through explicit requests and confirmation."],
     ],
+    note: ["Program discovery, on your terms.", "Program scanning runs only when you press the button, on your PC. Nothing is started or changed, and the scan results are neither saved nor sent.", "Opening files and starting programs stay off until you turn them on."],
     link: "Explore Privacy & Security",
   },
   ar: {
@@ -30,6 +31,7 @@ const copy = {
       ["موافقة صريحة", "راجع الإجراءات التي تتطلب إذنك ووافق عليها قبل تنفيذها."],
       ["ذاكرة بشروطك", "اختر ما تتذكره لونا عنك من خلال طلباتك الصريحة وموافقتك."],
     ],
+    note: ["اكتشاف البرامج بشروطك.", "يعمل فحص البرامج فقط عند ضغطك على الزر، ويتم على جهازك. لا يتم تشغيل أي شيء أو تغييره، ولا تُحفظ نتائج الفحص أو تُرسل.", "فتح الملفات وتشغيل البرامج يبقيان مغلقين حتى تفعّلهما."],
     link: "استكشف الخصوصية والأمان",
   },
 };
@@ -40,6 +42,7 @@ const icons = {
   files: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8.5 13h7m-3.5-2v4"/>',
   consent: '<circle cx="12" cy="12" r="8.5"/><path d="m8 12 2.5 2.5 5-5"/>',
   memory: '<path d="M8 4h8v16l-4-3-4 3Z"/><path d="M10.5 9h3"/>',
+  scan: '<rect x="2.5" y="4" width="12" height="9" rx="1.6"/><path d="M5.5 17h6m-3-4v4"/><path d="M18.5 9.5l3.2 1.3v3c0 2.5-1.4 4.2-3.2 5-1.8-.8-3.2-2.5-3.2-5v-3z"/>',
 };
 
 
@@ -119,6 +122,14 @@ const ar = lang === "ar";
           ))}
         </ol>
       </div>
+      <div class="privacy-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={icons.scan} />
+        <div>
+          <h3>{text.note[0]}</h3>
+          <p>{text.note[1]}</p>
+          <p>{text.note[2]}</p>
+        </div>
+      </div>
       <div class="link-row"><a class="privacy-link" data-privacy-link href={routes.privacySecurity[lang]}>{text.link}<span aria-hidden="true">{ar ? "↖" : "↗"}</span></a></div>
   </div>
 </section>
@@ -166,6 +177,11 @@ const ar = lang === "ar";
 .pillar h3 button svg, .static-title svg { inline-size: 1.55rem; block-size: 1.55rem; fill: none; stroke: var(--lf-lunar-glow); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .indicator { inline-size: .55rem; block-size: .55rem; border-radius: 50%; border: 1px solid var(--lf-lunar-glow); }
 [aria-pressed="true"] .indicator { background: var(--lf-lunar-glow); }
+.privacy-note { display: grid; grid-template-columns: 1.75rem minmax(0,1fr); gap: .75rem; align-items: start; max-inline-size: 46rem; margin: clamp(.85rem,2vw,1.4rem) auto 0; border: 1px solid var(--lf-control-border); border-radius: var(--lf-radius-panel); padding: .9rem clamp(.86rem,1.45vw,1.28rem) 1rem; color: var(--lf-text); background: linear-gradient(145deg,#211c31,#191625 70%); box-shadow: var(--lf-edge); }
+.privacy-note svg { inline-size: 1.55rem; block-size: 1.55rem; margin-block-start: .1rem; fill: none; stroke: var(--lf-lunar-glow); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.privacy-note h3 { margin: 0; color: var(--lf-text); font-size: clamp(1.03rem,1.4vw,1.25rem); font-weight: 700; line-height: 1.35; }
+.privacy-note p { margin: .45rem 0 0; color: var(--lf-secondary); font-size: clamp(.9rem,1.12vw,1rem); line-height: 1.53; overflow-wrap: anywhere; }
+.privacy-section:lang(ar) .privacy-note p { line-height: 1.65; }
 .link-row { display: flex; justify-content: center; margin-block-start: clamp(1.35rem,3.5vw,2.55rem); }
 .privacy-link { display: inline-flex; align-items: center; min-block-size: 44px; gap: .6rem; color: var(--lf-lunar-glow); font-size: 1rem; font-weight: 700; text-decoration: underline; text-underline-offset: .34rem; }
 :where(.pillar button,.privacy-link):focus-visible { outline: 2px solid var(--lf-focus); outline-offset: 4px; border-radius: .35rem; }
